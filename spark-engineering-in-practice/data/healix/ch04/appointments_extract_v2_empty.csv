@@ -1,0 +1,1 @@
+appointment_id,patient_id,facility_code,scheduled_start_utc,status,extracted_at_utc,care_request_id,rescheduled_from_appointment_id

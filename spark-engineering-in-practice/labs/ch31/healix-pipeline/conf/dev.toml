@@ -1,0 +1,10 @@
+# Profile dev (Chapter 31, Section 31.3): Chapter 29's six files.
+input_files = [
+    "data/healix/ch29/events-01.json",
+    "data/healix/ch29/events-02.json",
+    "data/healix/ch29/events-03.json",
+    "data/healix/ch29/events-04.json",
+    "data/healix/ch29/events-05.json",
+    "data/healix/ch29/events-06.json",
+]
+output_dir = "output/ch31/dev"

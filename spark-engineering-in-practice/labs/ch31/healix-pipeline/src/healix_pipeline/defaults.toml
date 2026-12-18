@@ -1,0 +1,7 @@
+# Packaged defaults of healix-pipeline (Chapter 31, Section 31.3). Every key the code reads has a value here.
+app_name = "healix-hourly"
+session_time_zone = "UTC"
+shuffle_partitions = 4
+clinics = ["HX-BLK", "HX-CBD", "HX-PAR"]
+input_files = []
+output_dir = ""

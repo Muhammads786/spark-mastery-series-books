@@ -1,0 +1,14 @@
+{
+  "appointments": 170,
+  "attended": 110,
+  "cancelled": 14,
+  "did_not_attend": 26,
+  "dna_rate_pct": {"HX-BLK": "17.6", "HX-BNE": "19.4", "HX-CBD": "19.4", "HX-PAR": "20.0"},
+  "duplicates": 40,
+  "outcome_not_recorded": 5,
+  "outside_week": 1,
+  "pack": "pack-1530d1fc922d",
+  "quarantined": 6,
+  "rescheduled": 15,
+  "superseded": 165
+}

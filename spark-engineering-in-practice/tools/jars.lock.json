@@ -1,0 +1,56 @@
+{
+  "_comment": "Delta Lake 4.3.1 runtime JARs not already bundled in pyspark 4.1.1/jars (resolved from io.delta:delta-spark_4.1_2.13:4.3.1 via Ivy, then diffed against pyspark/jars). Fetched by tools/fetch_jars.py into .jars/. See D-031.",
+  "repository": "https://repo1.maven.org/maven2",
+  "jars": [
+    {
+      "path": "io/delta/delta-spark_4.1_2.13/4.3.1",
+      "file": "delta-spark_4.1_2.13-4.3.1.jar",
+      "sha256": "ebf35a4383f0a653c3ee3c7882c0edcac2f846be31ac61af4b96ccfaaf36c171"
+    },
+    {
+      "path": "io/delta/delta-storage/4.3.1",
+      "file": "delta-storage-4.3.1.jar",
+      "sha256": "577c12c7e371be4c041714fb48e88ad86e3c3512beea2bdaffbe7a4debf79718"
+    },
+    {
+      "path": "io/delta/delta-kernel-api/4.3.1",
+      "file": "delta-kernel-api-4.3.1.jar",
+      "sha256": "b081b818d6f5686c7d6406588af72c9f8baf6765a41ada8197364aef90a260e8"
+    },
+    {
+      "path": "io/delta/delta-kernel-defaults/4.3.1",
+      "file": "delta-kernel-defaults-4.3.1.jar",
+      "sha256": "27471cca7dd7a36289af2c8d52d2babb37e9e5a13cdaaea76730120f4c72e62f"
+    },
+    {
+      "path": "io/delta/delta-kernel-unitycatalog/4.3.1",
+      "file": "delta-kernel-unitycatalog-4.3.1.jar",
+      "sha256": "a288342b7e53da34a608a1a227c8109aa4681fcb582da499ed19347f2193362b"
+    },
+    {
+      "path": "io/unitycatalog/unitycatalog-client/0.5.0",
+      "file": "unitycatalog-client-0.5.0.jar",
+      "sha256": "9de6812122b411e74ee06c831dac5ccd5f87d69002c29170a37a8bce5e503615"
+    },
+    {
+      "path": "io/unitycatalog/unitycatalog-hadoop/0.5.0",
+      "file": "unitycatalog-hadoop-0.5.0.jar",
+      "sha256": "baca7b2928afe2a1b1789b423ab817d5d4165218999a10ebeab4a8712683beb5"
+    },
+    {
+      "path": "com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.13.5",
+      "file": "jackson-datatype-jdk8-2.13.5.jar",
+      "sha256": "e58761751fea8a00dc626aae1c5f1be38c5cfd487aeb333d933a4ab5f5a73c55"
+    },
+    {
+      "path": "commons-logging/commons-logging/1.3.0",
+      "file": "commons-logging-1.3.0.jar",
+      "sha256": "66d3c980470b99b0c511dad3dfc0ae7b265ec1fb144e96bc0253a8a175fd34d9"
+    },
+    {
+      "path": "javax/annotation/javax.annotation-api/1.3.2",
+      "file": "javax.annotation-api-1.3.2.jar",
+      "sha256": "e04ba5195bcd555dc95650f7cc614d151e4bcd52d29a10b8aa2197f3ab89ab9b"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+--- a/tools/doctor.py
++++ b/tools/doctor.py
+@@ -140,7 +140,7 @@
+         "Delta Lake JARs (.jars/)",
+         not missing,
+         f"{len(lock['jars']) - len(missing)}/{len(lock['jars'])} present",
+-        "make setup-delta  (needed from Part 3 only; SMS_MAVEN_MIRROR for a mirror)",
++        "make setup-delta  (needed only in the later Delta chapters; SMS_MAVEN_MIRROR for a mirror)",
+         installed and "--delta" in sys.argv,
+     )
+     if publish:
+--- a/tools/fetch_jars.py
++++ b/tools/fetch_jars.py
+@@ -2,7 +2,7 @@
+ 
+   python tools/fetch_jars.py             fetch; exit 1 with a plain message on failure
+   python tools/fetch_jars.py --optional  fetch; on failure warn and exit 0 (used by make setup:
+-                                         chapters before Part 3 do not need Delta Lake)
++                                         only the later Delta chapters need Delta Lake)
+   python tools/fetch_jars.py --check     report only
+ 
+ Mirror (Artifactory, Nexus): set SMS_MAVEN_MIRROR to a Maven-layout base URL, for example
+@@ -88,7 +88,7 @@
+     print(
+         f"{level}: could not install the Delta Lake JARs: {reason}\n"
+         f"  first failing URL: {url}\n"
+-        "  You only need these from Part 3 (Delta Lake chapters). Everything else works without them.\n"
++        "  You only need these in the later Delta chapters. Everything else works without them.\n"
+         "  To fix, either:\n"
+         "    - set SMS_MAVEN_MIRROR to your Maven mirror (Artifactory/Nexus) and run: make setup-delta\n"
+         "    - or set HTTPS_PROXY if your network needs a proxy, then: make setup-delta\n"
+--- a/README.md
++++ b/README.md
+@@ -30,7 +30,7 @@
+ make test      # all reference solutions; make test-ch11 runs your own starters
+ ```
+ 
+-The Delta Lake JARs are only needed from Part 3. If `make setup` cannot fetch them (blocked Maven, proxy) it
++The Delta Lake JARs are needed only in the later Delta chapters. If `make setup` cannot fetch them (blocked Maven, proxy) it
+ finishes with a warning that names the URL; fix the network and run `make setup-delta`. Behind a proxy set
+ `HTTPS_PROXY`/`NO_PROXY`; with a Maven mirror (Artifactory, Nexus) set `SMS_MAVEN_MIRROR` to its Maven-layout
+ base URL. `make verify-core` then reports the Delta test as `SKIPPED — Delta JARs not installed`.

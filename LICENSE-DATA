@@ -1,0 +1,17 @@
+Healix synthetic teaching data
+
+Copyright (c) 2026 Muhammad Salah-ud-Din
+
+The Healix teaching data in this repository, including the files under
+spark-engineering-in-practice/data/ and the Healix rows embedded in the
+notebooks, is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+You may share and adapt the data, including for commercial use, provided you
+give appropriate credit. See the human-readable summary at
+https://creativecommons.org/licenses/by/4.0/ and the legal code at
+https://creativecommons.org/licenses/by/4.0/legalcode.
+
+The Healix data is fictional and invented for teaching. It has no clinical
+validation, no regulatory assessment, and no role in clinical or production
+systems.
