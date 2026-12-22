@@ -1,0 +1,27 @@
+{
+  "Name": "b2-ch20-weekly-glue",
+  "Role": "__ROLE_ARN__",
+  "Command": {
+    "Name": "glueetl",
+    "ScriptLocation": "s3://__BUCKET__/scripts/glue_wrapper.py",
+    "PythonVersion": "3"
+  },
+  "GlueVersion": "6.0",
+  "WorkerType": "G.1X",
+  "NumberOfWorkers": 2,
+  "Timeout": 30,
+  "MaxRetries": 0,
+  "DefaultArguments": {
+    "--extra-py-files": "s3://__BUCKET__/scripts/healix_job.py",
+    "--enable-glue-datacatalog": "true",
+    "--WEEK_START": "2026-03-30",
+    "--INPUT_PREFIX": "s3://__BUCKET__/landing/",
+    "--OUTPUT_PREFIX": "s3://__BUCKET__/gold/",
+    "--EVIDENCE_PREFIX": "s3://__BUCKET__/evidence/pack/",
+    "--CATALOG_DATABASE": "b2_ch20_healix"
+  },
+  "Tags": {
+    "lab": "b2-ch20",
+    "book": "spark-mastery-book2"
+  }
+}

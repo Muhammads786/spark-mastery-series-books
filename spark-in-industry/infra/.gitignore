@@ -1,0 +1,5 @@
+.state/
+.archive/
+.terraform/
+.terraform.lock.hcl
+__pycache__/

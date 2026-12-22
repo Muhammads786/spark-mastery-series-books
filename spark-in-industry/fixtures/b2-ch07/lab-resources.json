@@ -1,0 +1,84 @@
+{
+  "resources": [
+    {
+      "name": "compute-interactive",
+      "kind": "compute",
+      "state": "running",
+      "tags": {
+        "project": "healix",
+        "owner": "lab",
+        "keep": "no"
+      }
+    },
+    {
+      "name": "landing/",
+      "kind": "storage prefix",
+      "state": "present",
+      "tags": {
+        "project": "healix",
+        "owner": "lab",
+        "keep": "yes"
+      }
+    },
+    {
+      "name": "bronze/",
+      "kind": "storage prefix",
+      "state": "present",
+      "tags": {
+        "project": "healix",
+        "owner": "lab",
+        "keep": "yes"
+      }
+    },
+    {
+      "name": "silver/",
+      "kind": "storage prefix",
+      "state": "present",
+      "tags": {
+        "project": "healix",
+        "owner": "lab",
+        "keep": "yes"
+      }
+    },
+    {
+      "name": "gold/",
+      "kind": "storage prefix",
+      "state": "present",
+      "tags": {
+        "project": "healix",
+        "owner": "lab",
+        "keep": "yes"
+      }
+    },
+    {
+      "name": "staging/run-001/",
+      "kind": "staging folder",
+      "state": "present",
+      "tags": {
+        "project": "healix",
+        "owner": "lab",
+        "keep": "no"
+      }
+    },
+    {
+      "name": "staging/run-002/",
+      "kind": "staging folder",
+      "state": "present",
+      "tags": {
+        "project": "healix",
+        "owner": "lab",
+        "keep": "no"
+      }
+    },
+    {
+      "name": "healix_gold.weekly_pack",
+      "kind": "table",
+      "state": "present",
+      "tags": {
+        "project": "healix",
+        "owner": "lab",
+        "keep": "yes"
+      }
+    }
+  ]
+}

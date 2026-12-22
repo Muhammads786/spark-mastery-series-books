@@ -1,0 +1,50 @@
+{
+  "run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "maintenance.json": [
+    {
+      "path": "rows_before",
+      "equals": 168
+    },
+    {
+      "path": "rows_after",
+      "equals": 168
+    },
+    {
+      "path": "content_sha256_before",
+      "equals": "0de63f2dafe9822955188861c98f2f7eebe24cf2c97df23aae14649a42882c7c"
+    },
+    {
+      "path": "content_sha256_after",
+      "equals": "0de63f2dafe9822955188861c98f2f7eebe24cf2c97df23aae14649a42882c7c"
+    },
+    {
+      "path": "append_versions",
+      "equals": 14
+    },
+    {
+      "path": "files_after_optimize",
+      "less_than_path": "files_before_optimize"
+    },
+    {
+      "path": "rows_at_first_append",
+      "equals": 12
+    },
+    {
+      "path": "rows_at_first_append_after_vacuum",
+      "equals": 12
+    },
+    {
+      "path": "operations",
+      "contains": "OPTIMIZE"
+    }
+  ]
+}

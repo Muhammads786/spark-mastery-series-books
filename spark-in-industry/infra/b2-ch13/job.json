@@ -1,0 +1,65 @@
+{
+  "name": "b2-ch13-weekly",
+  "tags": {
+    "lab": "b2-ch13",
+    "book": "spark-mastery-book2",
+    "chapter": "13"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "load",
+      "max_retries": 1,
+      "min_retry_interval_millis": 60000,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch13/load.py",
+        "parameters": [
+          "--input",
+          "/Volumes/b2_ch13_lab/lake/files/landing",
+          "--silver",
+          "/Volumes/b2_ch13_lab/lake/files/silver"
+        ]
+      },
+      "environment_key": "default"
+    },
+    {
+      "task_key": "pack",
+      "depends_on": [
+        {
+          "task_key": "load"
+        }
+      ],
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch13/pack.py",
+        "parameters": [
+          "--week-start",
+          "{{job.parameters.week_start}}",
+          "--silver",
+          "/Volumes/b2_ch13_lab/lake/files/silver",
+          "--output",
+          "/Volumes/b2_ch13_lab/lake/files/gold",
+          "--evidence",
+          "/Volumes/b2_ch13_lab/lake/files/evidence/pack"
+        ]
+      },
+      "environment_key": "default"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "default",
+      "spec": {
+        "environment_version": "5"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "week_start",
+      "default": "2026-03-30"
+    }
+  ]
+}

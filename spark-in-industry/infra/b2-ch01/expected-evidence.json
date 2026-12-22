@@ -1,0 +1,55 @@
+{
+  "zones.json": [
+    {
+      "path": "zones",
+      "equals": [
+        "bronze",
+        "gold",
+        "landing",
+        "silver"
+      ]
+    }
+  ],
+  "landing-hashes.json": [
+    {
+      "path": "count",
+      "equals": 9
+    },
+    {
+      "path": "files.0",
+      "equals": "extract-2026-03-29.csv ca27b1fd844ebcac8ac35cd2ea0e5e1b4b619843b2b4bac9ab100fc83705b5bd"
+    },
+    {
+      "path": "files.1",
+      "equals": "extract-2026-03-30.csv c36911b6cd1fd8116bd5ae08e7ee675b5b325cc001428e53d83fcad266816df7"
+    },
+    {
+      "path": "files.2",
+      "equals": "extract-2026-03-31.csv 4cfd32028047345be871cb3717f45a364c0cb569cf6f4182f7fc0609be987340"
+    },
+    {
+      "path": "files.3",
+      "equals": "extract-2026-04-01.csv 93692aa9ea20001eac3fd022235f56fe1557fe4b43e6dceeec528a1975902513"
+    },
+    {
+      "path": "files.4",
+      "equals": "extract-2026-04-02.csv 0a3034ac8418bca369dff95ad8522e7ab17f4e2b5f5b86a0a6c8de318249e8d4"
+    },
+    {
+      "path": "files.5",
+      "equals": "extract-2026-04-03.csv 5089fad8623c7cb46f0d2cf4cf95b1ba3e641df7171e4676c23023a9d3fed147"
+    },
+    {
+      "path": "files.6",
+      "equals": "extract-2026-04-04.csv 6411e4365bd3926d764bb19b53d2199be031bf151e1ea37763b734a0df9e463c"
+    },
+    {
+      "path": "files.7",
+      "equals": "extract-2026-04-05.csv 608b840b6eb8f292eab5da8902405cdff5598cd7ed22d2b0804ff8bed6b54a22"
+    },
+    {
+      "path": "files.8",
+      "equals": "facilities.csv 1f6b1e7ba61df157eee0a30a90a3eb81e51b2f540d5f85cdbbf7dce07983a645"
+    }
+  ]
+}

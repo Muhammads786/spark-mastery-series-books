@@ -1,0 +1,81 @@
+{
+  "stream-1.json": [
+    {
+      "path": "rows_before",
+      "equals": 0
+    },
+    {
+      "path": "rows_after",
+      "equals": 20
+    },
+    {
+      "path": "rows_read_from_files",
+      "equals": 20
+    },
+    {
+      "path": "distinct_event_ids",
+      "equals": 20
+    },
+    {
+      "path": "copies_of_E001",
+      "equals": 1
+    }
+  ],
+  "stream-2.json": [
+    {
+      "path": "rows_before",
+      "equals": 20
+    },
+    {
+      "path": "rows_after",
+      "equals": 20
+    },
+    {
+      "path": "rows_read_from_files",
+      "equals": 20
+    },
+    {
+      "path": "distinct_event_ids",
+      "equals": 20
+    },
+    {
+      "path": "copies_of_E001",
+      "equals": 1
+    }
+  ],
+  "checkpoint.json": [
+    {
+      "path": "new_query",
+      "equals": true
+    }
+  ],
+  "overlap.json": [
+    {
+      "path": "first.result_state",
+      "equals": "SUCCESS"
+    },
+    {
+      "path": "overlapped",
+      "equals": false
+    }
+  ],
+  "overlap-job.json": [
+    {
+      "path": "settings.max_concurrent_runs",
+      "equals": 1
+    }
+  ],
+  "leftovers.json": [
+    {
+      "path": "before",
+      "equals": [
+        "part-1",
+        "part-2"
+      ]
+    },
+    {
+      "path": "after",
+      "equals": []
+    }
+  ]
+}

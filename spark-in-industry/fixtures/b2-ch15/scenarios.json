@@ -1,0 +1,28 @@
+{
+  "scenarios": [
+    {
+      "name": "pr-tests-pass",
+      "event": "pull_request",
+      "branch": "feature",
+      "tests": "pass"
+    },
+    {
+      "name": "pr-tests-fail",
+      "event": "pull_request",
+      "branch": "feature",
+      "tests": "fail"
+    },
+    {
+      "name": "main-tests-pass",
+      "event": "push",
+      "branch": "main",
+      "tests": "pass"
+    },
+    {
+      "name": "main-tests-fail",
+      "event": "push",
+      "branch": "main",
+      "tests": "fail"
+    }
+  ]
+}

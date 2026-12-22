@@ -1,0 +1,13 @@
+appointment_id,facility_code,status,seq
+A12-001,HX-BNE,booked,101
+A12-002,HX-CBD,booked,102
+A12-003,HX-PAR,booked,103
+A12-004,HX-BLK,booked,104
+A12-005,HX-BNE,booked,105
+A12-006,HX-CBD,booked,106
+A12-007,HX-PAR,booked,107
+A12-008,HX-BLK,booked,108
+A12-009,HX-BNE,booked,109
+A12-010,HX-CBD,booked,110
+A12-011,HX-PAR,booked,111
+A12-012,HX-BLK,booked,112

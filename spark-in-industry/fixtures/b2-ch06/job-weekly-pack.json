@@ -1,0 +1,40 @@
+{
+  "job": "weekly-pack",
+  "tasks": [
+    {
+      "name": "ingest",
+      "depends_on": [],
+      "retries": 1,
+      "writes": "replace"
+    },
+    {
+      "name": "validate",
+      "depends_on": [
+        "ingest"
+      ],
+      "retries": 0,
+      "writes": "replace"
+    },
+    {
+      "name": "transform",
+      "depends_on": [
+        "validate"
+      ],
+      "retries": 1,
+      "writes": "replace"
+    },
+    {
+      "name": "publish",
+      "depends_on": [
+        "transform"
+      ],
+      "retries": 1,
+      "writes": "replace"
+    }
+  ],
+  "schedule": {
+    "day": "Monday",
+    "time": "06:00",
+    "timezone": "Australia/Sydney"
+  }
+}

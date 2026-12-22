@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "principal": "mi-healix-weekly-prod",
+      "action": "read",
+      "resource": "/subscriptions/SUB/resourceGroups/RG/providers/Microsoft.Storage/storageAccounts/healixlakeprod/blobServices/default/containers/lake/prod/bronze/"
+    },
+    {
+      "principal": "mi-healix-weekly-dev",
+      "action": "read",
+      "resource": "/subscriptions/SUB/resourceGroups/RG/providers/Microsoft.Storage/storageAccounts/healixlakeprod/blobServices/default/containers/lake/prod/bronze/"
+    },
+    {
+      "principal": "mi-healix-weekly-prod",
+      "action": "delete",
+      "resource": "/subscriptions/SUB/resourceGroups/RG/providers/Microsoft.Storage/storageAccounts/healixlakeprod/blobServices/default/containers/lake/prod/landing/"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "b2-ch10-dev-probe",
+  "tags": {
+    "lab": "b2-ch10",
+    "book": "spark-mastery-book2",
+    "chapter": "10"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "probe",
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch10/probe.py",
+        "parameters": [
+          "--read-table",
+          "b2_ch10_dev.silver.appointments",
+          "--denied-table",
+          "b2_ch10_prod.silver.appointments",
+          "--evidence",
+          "/Volumes/b2_ch10_dev/lake/files/evidence/probe"
+        ]
+      },
+      "environment_key": "default"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "default",
+      "spec": {
+        "environment_version": "5"
+      }
+    }
+  ],
+  "run_as": {
+    "service_principal_name": "__SP_APPLICATION_ID__"
+  }
+}

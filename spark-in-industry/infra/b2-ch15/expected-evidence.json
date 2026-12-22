@@ -1,0 +1,56 @@
+{
+  "pr-run.json": [
+    {
+      "path": "event",
+      "equals": "pull_request"
+    },
+    {
+      "path": "conclusion",
+      "equals": "success"
+    },
+    {
+      "path": "jobs",
+      "equals": {
+        "test": "success",
+        "deploy-dev": "skipped",
+        "deploy-prod": "skipped"
+      }
+    }
+  ],
+  "main-run.json": [
+    {
+      "path": "event",
+      "equals": "push"
+    },
+    {
+      "path": "headBranch",
+      "equals": "main"
+    },
+    {
+      "path": "conclusion",
+      "equals": "success"
+    },
+    {
+      "path": "jobs",
+      "equals": {
+        "test": "success",
+        "deploy-dev": "success",
+        "deploy-prod": "success"
+      }
+    }
+  ],
+  "deployed.json": [
+    {
+      "path": "count",
+      "equals": 2
+    },
+    {
+      "path": "names.0",
+      "matches": "b2-ch15-healix-weekly$"
+    },
+    {
+      "path": "names.1",
+      "matches": "b2-ch15-healix-weekly$"
+    }
+  ]
+}

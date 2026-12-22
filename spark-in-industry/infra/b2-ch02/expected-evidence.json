@@ -1,0 +1,50 @@
+{
+  "setup-run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "identity.json": [
+    {
+      "path": "principal_is_service_principal",
+      "equals": true
+    }
+  ],
+  "probe.json": [
+    {
+      "path": "principal",
+      "matches": "^[0-9a-f]{8}-[0-9a-f-]{27}$"
+    },
+    {
+      "path": "read.allowed",
+      "equals": true
+    },
+    {
+      "path": "read.result",
+      "equals": 171
+    },
+    {
+      "path": "denied_action.denied",
+      "equals": true
+    },
+    {
+      "path": "denied_action.message",
+      "matches": "(?i)permission|privilege|denied"
+    }
+  ]
+}

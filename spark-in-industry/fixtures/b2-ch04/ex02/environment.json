@@ -1,0 +1,9 @@
+{
+  "pinned": {
+    "pyspark": "4.1.1"
+  },
+  "installed": {
+    "pyspark": "4.1.1",
+    "unpinned_dependency": "differs from the pinned version"
+  }
+}

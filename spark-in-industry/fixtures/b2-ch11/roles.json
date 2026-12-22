@@ -1,0 +1,42 @@
+{
+  "roles": [
+    {
+      "role": "data-team",
+      "clinics": "all",
+      "sees_patient_id": true
+    },
+    {
+      "role": "manager-HX-BLK",
+      "clinics": [
+        "HX-BLK"
+      ],
+      "sees_patient_id": false
+    },
+    {
+      "role": "manager-HX-BNE",
+      "clinics": [
+        "HX-BNE"
+      ],
+      "sees_patient_id": false
+    },
+    {
+      "role": "manager-HX-CBD",
+      "clinics": [
+        "HX-CBD"
+      ],
+      "sees_patient_id": false
+    },
+    {
+      "role": "manager-HX-PAR",
+      "clinics": [
+        "HX-PAR"
+      ],
+      "sees_patient_id": false
+    },
+    {
+      "role": "analysts",
+      "clinics": "all",
+      "sees_patient_id": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Book 2, Chapter 8 lab configuration (draft v0.11). The same keys as fixtures/b2-ch08/config, with lab names.
+[job]
+name = "b2-ch08-weekly-pack"
+week_start = "2026-03-30"
+
+[paths]
+landing = "/Volumes/b2_ch08_lab/lake/files/landing"
+gold = "/Volumes/b2_ch08_lab/lake/files/gold"
+evidence = "/Volumes/b2_ch08_lab/lake/files/evidence/pack"

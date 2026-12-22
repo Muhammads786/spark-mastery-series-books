@@ -1,0 +1,66 @@
+{
+  "role-prod.json": [
+    {
+      "path": "count",
+      "equals": 1
+    },
+    {
+      "path": "role",
+      "equals": "Storage Blob Data Reader"
+    },
+    {
+      "path": "scope_is_container",
+      "equals": true
+    }
+  ],
+  "acls.json": [
+    {
+      "path": "landing",
+      "equals": "r-x"
+    },
+    {
+      "path": "bronze",
+      "equals": "r-x"
+    },
+    {
+      "path": "silver",
+      "equals": "rwx"
+    },
+    {
+      "path": "gold",
+      "equals": "rwx"
+    }
+  ],
+  "probe.json": [
+    {
+      "path": "read_bronze.allowed",
+      "equals": true
+    },
+    {
+      "path": "write_silver.allowed",
+      "equals": true
+    },
+    {
+      "path": "delete_landing.allowed",
+      "equals": false
+    },
+    {
+      "path": "delete_landing.message",
+      "matches": "(?i)AuthorizationPermissionMismatch|not authorized|do not have the required permissions"
+    },
+    {
+      "path": "write_bronze.allowed",
+      "equals": false
+    },
+    {
+      "path": "write_bronze.message",
+      "matches": "(?i)AuthorizationPermissionMismatch|not authorized|do not have the required permissions"
+    }
+  ],
+  "landing-after.json": [
+    {
+      "path": "exists",
+      "equals": true
+    }
+  ]
+}

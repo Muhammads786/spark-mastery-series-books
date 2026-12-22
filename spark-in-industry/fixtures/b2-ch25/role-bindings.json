@@ -1,0 +1,24 @@
+{
+  "note": "Each binding is made on a managed folder named after the zone prefix. Roles can be granted at project, bucket or managed folder level; managed folders need uniform bucket-level access enabled on the bucket.",
+  "uniform_bucket_level_access": true,
+  "bindings": [
+    {
+      "principal": "serviceAccount:healix-weekly-prod",
+      "role": "roles/storage.objectViewer",
+      "resource": "gs://healix-lake-prod/bronze/",
+      "resource_kind": "managed folder"
+    },
+    {
+      "principal": "serviceAccount:healix-weekly-prod",
+      "role": "roles/storage.objectAdmin",
+      "resource": "gs://healix-lake-prod/silver/",
+      "resource_kind": "managed folder"
+    },
+    {
+      "principal": "serviceAccount:healix-weekly-prod",
+      "role": "roles/storage.objectAdmin",
+      "resource": "gs://healix-lake-prod/gold/",
+      "resource_kind": "managed folder"
+    }
+  ]
+}

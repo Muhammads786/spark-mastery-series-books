@@ -1,0 +1,5 @@
+appointment_id,facility_code,status,op,seq
+A12-005,HX-BNE,attended,U,209
+A12-009,HX-BNE,cancelled,D,210
+A12-015,HX-PAR,booked,I,211
+A12-007,HX-PAR,rescheduled,U,200

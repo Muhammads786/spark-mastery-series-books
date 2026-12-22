@@ -1,0 +1,35 @@
+{
+  "name": "b2-ch03-library-check",
+  "tags": {
+    "lab": "b2-ch03",
+    "book": "spark-mastery-book2",
+    "chapter": "03"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "library_check",
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch03/library_check.py",
+        "parameters": [
+          "--evidence",
+          "/Volumes/b2_ch03_lab/libs/files/evidence/library"
+        ]
+      },
+      "environment_key": "default"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "default",
+      "spec": {
+        "environment_version": "5",
+        "dependencies": [
+          "/Volumes/b2_ch03_lab/libs/files/healix_rules-1.0.0-py3-none-any.whl"
+        ]
+      }
+    }
+  ]
+}

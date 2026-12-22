@@ -1,0 +1,89 @@
+{
+  "roles": {
+    "weekly-pack-job": {
+      "grants": [
+        {
+          "resource": "bronze/appointments/",
+          "action": "read",
+          "effect": "allow"
+        },
+        {
+          "resource": "bronze/appointments/",
+          "action": "list",
+          "effect": "allow"
+        },
+        {
+          "resource": "silver/appointments/",
+          "action": "read",
+          "effect": "allow"
+        },
+        {
+          "resource": "silver/appointments/",
+          "action": "write",
+          "effect": "allow"
+        },
+        {
+          "resource": "gold/weekly_pack/",
+          "action": "write",
+          "effect": "allow"
+        }
+      ]
+    },
+    "ingestion-job": {
+      "grants": [
+        {
+          "resource": "landing/",
+          "action": "write",
+          "effect": "allow"
+        },
+        {
+          "resource": "bronze/appointments/",
+          "action": "write",
+          "effect": "allow"
+        }
+      ]
+    },
+    "analyst-read": {
+      "grants": [
+        {
+          "resource": "gold/weekly_pack/",
+          "action": "read",
+          "effect": "allow"
+        }
+      ]
+    },
+    "engineer-broad": {
+      "grants": [
+        {
+          "resource": "*",
+          "action": "*",
+          "effect": "allow"
+        }
+      ]
+    }
+  },
+  "group_roles": {
+    "data-engineers": [
+      "engineer-broad"
+    ],
+    "analysts": [
+      "analyst-read"
+    ],
+    "weekly-jobs": [
+      "weekly-pack-job"
+    ],
+    "ingestion": [
+      "ingestion-job"
+    ]
+  },
+  "explicit_denies": [
+    {
+      "name": "zone-rule-landing-immutable",
+      "groups": [
+        "weekly-jobs"
+      ],
+      "resource": "landing/",
+      "action": "write"
+    }
+  ]
+}

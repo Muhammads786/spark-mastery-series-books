@@ -1,0 +1,5 @@
+{
+  "job": "healix-weekly",
+  "run_as": "priya",
+  "fallback_token": "FAKE-TEACHING-TOKEN-ch02-do-not-use"
+}

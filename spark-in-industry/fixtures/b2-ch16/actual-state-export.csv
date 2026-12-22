@@ -1,0 +1,6 @@
+principal,object,privilege
+svc-healix-dev,healix_dev.silver.appointments,SELECT
+svc-healix-dev,healix_dev.silver.appointments,MODIFY
+svc-healix-prod,healix_prod.gold.weekly_pack,MODIFY
+analysts,healix_prod.gold.weekly_pack,SELECT
+clinic-managers,healix_prod.silver.appointments,SELECT

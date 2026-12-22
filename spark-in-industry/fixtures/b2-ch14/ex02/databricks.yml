@@ -1,0 +1,26 @@
+bundle:
+  name: healix
+variables:
+  catalog:
+    default: healix_dev
+  lake_root:
+    default: /Volumes/healix_dev/landing/files
+resources:
+  jobs:
+    healix_weekly:
+      name: healix-weekly
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: lake_root
+          default: ${var.lake_root}
+targets:
+  dev:
+    mode: development
+    variables:
+      catalog: healix_dev
+      lake_root: /Volumes/healix_dev/landing/files
+  prod:
+    mode: production
+    variables:
+      lake_root: /Volumes/healix_prod/landing/files

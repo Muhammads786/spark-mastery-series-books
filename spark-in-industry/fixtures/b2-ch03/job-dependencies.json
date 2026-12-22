@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    {
+      "endpoint": "storage.example.invalid",
+      "purpose": "storage",
+      "phase": "run"
+    },
+    {
+      "endpoint": "catalog.example.invalid",
+      "purpose": "catalog",
+      "phase": "run"
+    },
+    {
+      "endpoint": "logs.example.invalid",
+      "purpose": "logs",
+      "phase": "run"
+    },
+    {
+      "endpoint": "packages.example.invalid",
+      "purpose": "packages",
+      "phase": "deployment"
+    }
+  ]
+}

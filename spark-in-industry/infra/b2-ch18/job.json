@@ -1,0 +1,50 @@
+{
+  "name": "b2-ch18-weekly",
+  "tags": {
+    "lab": "b2-ch18",
+    "book": "spark-mastery-book2",
+    "chapter": "18"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "weekly_pack",
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch18/healix_job.py",
+        "parameters": [
+          "--week-start",
+          "2026-03-30",
+          "--input",
+          "{{job.parameters.input}}",
+          "--output",
+          "/Volumes/b2_ch18_lab/lake/files/gold",
+          "--evidence",
+          "/Volumes/b2_ch18_lab/lake/files/evidence/pack"
+        ]
+      },
+      "environment_key": "default"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "default",
+      "spec": {
+        "environment_version": "5"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "input",
+      "default": "/Volumes/b2_ch18_lab/lake/files/landing"
+    }
+  ],
+  "email_notifications": {
+    "on_failure": [
+      "__ALERT_EMAIL__"
+    ],
+    "no_alert_for_skipped_runs": true
+  }
+}

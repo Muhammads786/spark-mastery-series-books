@@ -1,0 +1,3 @@
+input_dir = "/home/laptop/healix/data"
+output_dir = "/home/laptop/healix/out"
+week_start = "2026-03-30"

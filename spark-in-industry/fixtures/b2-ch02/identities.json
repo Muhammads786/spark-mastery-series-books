@@ -1,0 +1,39 @@
+{
+  "identities": [
+    {
+      "name": "priya",
+      "kind": "user",
+      "groups": [
+        "data-engineers"
+      ]
+    },
+    {
+      "name": "arun",
+      "kind": "user",
+      "groups": [
+        "analysts"
+      ]
+    },
+    {
+      "name": "svc-healix-weekly",
+      "kind": "service",
+      "groups": [
+        "weekly-jobs"
+      ]
+    },
+    {
+      "name": "svc-healix-ingest",
+      "kind": "service",
+      "groups": [
+        "ingestion"
+      ]
+    },
+    {
+      "name": "wl-healix-compute",
+      "kind": "workload",
+      "groups": [
+        "weekly-jobs"
+      ]
+    }
+  ]
+}

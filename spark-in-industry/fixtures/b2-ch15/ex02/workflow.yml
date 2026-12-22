@@ -1,0 +1,11 @@
+name: healix-ci
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    steps:
+      - run: pytest
+  deploy-prod:
+    if: always()
+    environment: prod

@@ -1,0 +1,4 @@
+{
+  "order": "file order",
+  "note": "orders changes by file order, not by sequence"
+}

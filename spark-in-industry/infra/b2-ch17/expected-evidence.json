@@ -1,0 +1,96 @@
+{
+  "stream-1.json": [
+    {
+      "path": "rows_before",
+      "equals": 0
+    },
+    {
+      "path": "rows_after",
+      "equals": 10
+    },
+    {
+      "path": "rows_read_from_files",
+      "equals": 10
+    },
+    {
+      "path": "distinct_event_ids",
+      "equals": 10
+    },
+    {
+      "path": "copies_of_E001",
+      "equals": 1
+    }
+  ],
+  "stream-2.json": [
+    {
+      "path": "rows_before",
+      "equals": 10
+    },
+    {
+      "path": "rows_after",
+      "equals": 20
+    },
+    {
+      "path": "rows_read_from_files",
+      "equals": 10
+    },
+    {
+      "path": "distinct_event_ids",
+      "equals": 20
+    },
+    {
+      "path": "copies_of_E001",
+      "equals": 1
+    }
+  ],
+  "stream-3.json": [
+    {
+      "path": "rows_before",
+      "equals": 20
+    },
+    {
+      "path": "rows_after",
+      "equals": 20
+    },
+    {
+      "path": "rows_read_from_files",
+      "equals": 2
+    },
+    {
+      "path": "distinct_event_ids",
+      "equals": 20
+    },
+    {
+      "path": "copies_of_E001",
+      "equals": 1
+    }
+  ],
+  "stream-4.json": [
+    {
+      "path": "rows_before",
+      "equals": 20
+    },
+    {
+      "path": "rows_after",
+      "equals": 20
+    },
+    {
+      "path": "rows_read_from_files",
+      "equals": 0
+    },
+    {
+      "path": "distinct_event_ids",
+      "equals": 20
+    },
+    {
+      "path": "copies_of_E001",
+      "equals": 1
+    }
+  ],
+  "restarts.json": [
+    {
+      "path": "same_query",
+      "equals": true
+    }
+  ]
+}

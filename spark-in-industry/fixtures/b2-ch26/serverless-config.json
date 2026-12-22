@@ -1,0 +1,5 @@
+{
+  "run_type": "serverless",
+  "session_timezone": "UTC",
+  "date_parsing": "strict"
+}

@@ -1,0 +1,3 @@
+fact_id,fact,cited
+S1,Fabric Runtime 2.0 is the default for new workspaces,yes
+S2,Synapse Runtime for Apache Spark 3.5 is generally available,yes

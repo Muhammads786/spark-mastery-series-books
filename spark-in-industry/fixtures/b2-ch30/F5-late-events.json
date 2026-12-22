@@ -1,0 +1,17 @@
+{
+  "pack_built_utc": "2026-04-06T06:00:00Z",
+  "events": [
+    {
+      "event_id": "E101",
+      "arrival_utc": "2026-04-06T05:30:00Z"
+    },
+    {
+      "event_id": "E102",
+      "arrival_utc": "2026-04-06T07:15:00Z"
+    },
+    {
+      "event_id": "E103",
+      "arrival_utc": "2026-04-06T08:00:00Z"
+    }
+  ]
+}

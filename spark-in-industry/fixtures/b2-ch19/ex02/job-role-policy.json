@@ -1,0 +1,38 @@
+{
+  "role": "healix-weekly-job-prod",
+  "statements": [
+    {
+      "sid": "ReadBronze",
+      "effect": "Allow",
+      "actions": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "resources": [
+        "arn:aws:s3:::healix-lake-prod/bronze/*",
+        "arn:aws:s3:::healix-lake-prod"
+      ]
+    },
+    {
+      "sid": "WriteSilver",
+      "effect": "Allow",
+      "actions": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "resources": [
+        "arn:aws:s3:::healix-lake-prod/silver*"
+      ]
+    },
+    {
+      "sid": "WriteGold",
+      "effect": "Allow",
+      "actions": [
+        "s3:PutObject"
+      ],
+      "resources": [
+        "arn:aws:s3:::healix-lake-prod/gold/*"
+      ]
+    }
+  ]
+}

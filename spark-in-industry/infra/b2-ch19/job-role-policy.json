@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadBronze",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::__BUCKET__/bronze/*",
+        "arn:aws:s3:::__BUCKET__"
+      ]
+    },
+    {
+      "Sid": "WriteSilver",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::__BUCKET__/silver/*"
+      ]
+    },
+    {
+      "Sid": "WriteGold",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::__BUCKET__/gold/*"
+      ]
+    }
+  ]
+}

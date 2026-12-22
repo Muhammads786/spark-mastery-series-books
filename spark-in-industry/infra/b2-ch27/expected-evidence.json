@@ -1,0 +1,86 @@
+{
+  "totals.json": [
+    {
+      "path": "0",
+      "equals": {
+        "source": "pack",
+        "n": "4",
+        "attended": "110"
+      }
+    },
+    {
+      "path": "1",
+      "equals": {
+        "source": "warehouse_copy",
+        "n": "4",
+        "attended": "110"
+      }
+    }
+  ],
+  "mismatches.json": [
+    {
+      "path": "count",
+      "equals": 2
+    },
+    {
+      "path": "rows.0",
+      "equals": {
+        "clinic": "HX-BLK",
+        "pack": "30",
+        "warehouse": "25"
+      }
+    },
+    {
+      "path": "rows.1",
+      "equals": {
+        "clinic": "HX-BNE",
+        "pack": "25",
+        "warehouse": "30"
+      }
+    }
+  ],
+  "external.json": [
+    {
+      "path": "0",
+      "equals": {
+        "clinic": "HX-BLK",
+        "week": "2026-03-30",
+        "attended": "30"
+      }
+    },
+    {
+      "path": "1",
+      "equals": {
+        "clinic": "HX-BNE",
+        "week": "2026-03-30",
+        "attended": "25"
+      }
+    },
+    {
+      "path": "2",
+      "equals": {
+        "clinic": "HX-CBD",
+        "week": "2026-03-30",
+        "attended": "28"
+      }
+    },
+    {
+      "path": "3",
+      "equals": {
+        "clinic": "HX-PAR",
+        "week": "2026-03-30",
+        "attended": "27"
+      }
+    }
+  ],
+  "external-table.json": [
+    {
+      "path": "type",
+      "equals": "EXTERNAL"
+    },
+    {
+      "path": "uri",
+      "matches": "^gs://b2-ch27-lake-.+/gold/weekly_pack/"
+    }
+  ]
+}

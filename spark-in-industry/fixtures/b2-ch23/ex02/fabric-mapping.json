@@ -1,0 +1,11 @@
+{
+  "target": "fabric",
+  "input": "Files/landing-archive/",
+  "output": "gold/weekly_pack/",
+  "parameters": [
+    "week",
+    "input",
+    "output"
+  ],
+  "default_lakehouse": "healix-other"
+}

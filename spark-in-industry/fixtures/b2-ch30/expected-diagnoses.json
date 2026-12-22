@@ -1,0 +1,6 @@
+{
+  "F5": "late events",
+  "F6": "checkpoint lost or corrupted",
+  "F7": "overlapping runs",
+  "F8": "leftover staging data"
+}

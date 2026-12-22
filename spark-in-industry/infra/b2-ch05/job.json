@@ -1,0 +1,40 @@
+{
+  "name": "b2-ch05-tables",
+  "tags": {
+    "lab": "b2-ch05",
+    "book": "spark-mastery-book2",
+    "chapter": "05"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "weekly_pack",
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch05/healix_job.py",
+        "parameters": [
+          "--week-start",
+          "2026-03-30",
+          "--input",
+          "/Volumes/b2_ch05_lab/lake/files/landing",
+          "--output",
+          "/Volumes/b2_ch05_lab/lake/files/gold",
+          "--evidence",
+          "/Volumes/b2_ch05_lab/lake/files/evidence/pack",
+          "--catalog",
+          "b2_ch05_lab"
+        ]
+      },
+      "environment_key": "default"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "default",
+      "spec": {
+        "environment_version": "5"
+      }
+    }
+  ]
+}
