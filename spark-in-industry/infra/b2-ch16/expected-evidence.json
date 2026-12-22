@@ -1,0 +1,59 @@
+{
+  "plan.json": [
+    {
+      "path": "create.databricks_catalog",
+      "equals": 2
+    },
+    {
+      "path": "create.databricks_schema",
+      "equals": 2
+    },
+    {
+      "path": "create.databricks_sql_table",
+      "equals": 2
+    },
+    {
+      "path": "create.databricks_service_principal",
+      "equals": 2
+    },
+    {
+      "path": "create.databricks_sql_endpoint",
+      "equals": 1
+    },
+    {
+      "path": "other_actions",
+      "equals": 0
+    }
+  ],
+  "grants.json": [
+    {
+      "path": "dev_sp_on_dev",
+      "equals": [
+        "MODIFY",
+        "SELECT"
+      ]
+    },
+    {
+      "path": "dev_sp_on_prod",
+      "equals": []
+    },
+    {
+      "path": "prod_sp_on_prod",
+      "equals": [
+        "MODIFY"
+      ]
+    },
+    {
+      "path": "analysts_on_prod",
+      "equals": [
+        "SELECT"
+      ]
+    }
+  ],
+  "second-plan.json": [
+    {
+      "path": "second_plan_exit_code",
+      "equals": 0
+    }
+  ]
+}

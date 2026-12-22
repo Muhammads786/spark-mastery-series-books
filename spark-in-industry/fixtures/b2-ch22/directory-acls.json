@@ -1,0 +1,25 @@
+{
+  "note": "Access ACLs on ADLS Gen2 directories for the prod job identity. Permissions are the access ACL entries for that identity on the directory.",
+  "acls": [
+    {
+      "principal": "mi-healix-weekly-prod",
+      "path": "prod/landing",
+      "permissions": "r-x"
+    },
+    {
+      "principal": "mi-healix-weekly-prod",
+      "path": "prod/bronze",
+      "permissions": "r-x"
+    },
+    {
+      "principal": "mi-healix-weekly-prod",
+      "path": "prod/silver",
+      "permissions": "rwx"
+    },
+    {
+      "principal": "mi-healix-weekly-prod",
+      "path": "prod/gold",
+      "permissions": "rwx"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "objects": [
+    {
+      "name": "healix_dev",
+      "kind": "catalog"
+    },
+    {
+      "name": "healix_prod",
+      "kind": "catalog"
+    },
+    {
+      "name": "healix_dev.silver",
+      "kind": "schema"
+    },
+    {
+      "name": "healix_prod.silver",
+      "kind": "schema"
+    },
+    {
+      "name": "healix_dev.gold",
+      "kind": "schema"
+    },
+    {
+      "name": "healix_prod.gold",
+      "kind": "schema"
+    },
+    {
+      "name": "healix_dev.silver.appointments",
+      "kind": "table"
+    },
+    {
+      "name": "healix_prod.silver.appointments",
+      "kind": "table"
+    },
+    {
+      "name": "healix_dev.gold.weekly_pack",
+      "kind": "table"
+    },
+    {
+      "name": "healix_prod.gold.weekly_pack",
+      "kind": "table"
+    },
+    {
+      "name": "healix_dev.landing.files",
+      "kind": "volume"
+    },
+    {
+      "name": "healix_prod.landing.files",
+      "kind": "volume"
+    },
+    {
+      "name": "healix_dev.landing",
+      "kind": "schema"
+    },
+    {
+      "name": "healix_prod.landing",
+      "kind": "schema"
+    }
+  ]
+}

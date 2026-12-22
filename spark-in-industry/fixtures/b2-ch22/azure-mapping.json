@@ -1,0 +1,34 @@
+{
+  "environments": {
+    "dev": {
+      "account": "healixlakedev",
+      "container": "lake",
+      "zones": {
+        "landing": "dev/landing/",
+        "bronze": "dev/bronze/",
+        "silver": "dev/silver/",
+        "gold": "dev/gold/"
+      }
+    },
+    "prod": {
+      "account": "healixlakeprod",
+      "container": "lake",
+      "zones": {
+        "landing": "prod/landing/",
+        "bronze": "prod/bronze/",
+        "silver": "prod/silver/",
+        "gold": "prod/gold/"
+      }
+    }
+  },
+  "onelake": {
+    "workspace": "healix-prod",
+    "lakehouse": "healix",
+    "zones": {
+      "landing": "healix.Lakehouse/Files/landing/",
+      "bronze": "healix.Lakehouse/Files/bronze/",
+      "silver": "healix.Lakehouse/Files/silver/",
+      "gold": "healix.Lakehouse/Files/gold/"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "job": "monday-run",
+  "parameters": {
+    "week_start": "2026-03-30",
+    "environment": "dev"
+  },
+  "tasks": [
+    {
+      "name": "ingest",
+      "depends_on": []
+    },
+    {
+      "name": "cdc_apply",
+      "depends_on": [
+        "ingest"
+      ]
+    },
+    {
+      "name": "build_pack",
+      "depends_on": [
+        "cdc_apply"
+      ]
+    },
+    {
+      "name": "publish",
+      "depends_on": []
+    }
+  ]
+}

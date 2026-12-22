@@ -1,0 +1,4 @@
+database,table,location
+healix_silver,appointments,s3://healix-lake-prod/silver/appointments/
+healix_gold,weekly_pack,s3://healix-lake-prod/gold/weekly_pack/
+healix_gold,quarantine,s3://healix-lake-prod/gold/quarantine/

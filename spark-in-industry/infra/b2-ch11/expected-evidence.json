@@ -1,0 +1,74 @@
+{
+  "run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "policies.json": [
+    {
+      "path": "roles.data-team.rows",
+      "equals": 170
+    },
+    {
+      "path": "roles.data-team.masked",
+      "equals": 0
+    },
+    {
+      "path": "roles.manager-HX-BLK.rows",
+      "equals": 42
+    },
+    {
+      "path": "roles.manager-HX-BLK.masked",
+      "equals": 42
+    },
+    {
+      "path": "roles.manager-HX-BNE.rows",
+      "equals": 43
+    },
+    {
+      "path": "roles.manager-HX-BNE.masked",
+      "equals": 43
+    },
+    {
+      "path": "roles.manager-HX-CBD.rows",
+      "equals": 43
+    },
+    {
+      "path": "roles.manager-HX-CBD.masked",
+      "equals": 43
+    },
+    {
+      "path": "roles.manager-HX-PAR.rows",
+      "equals": 42
+    },
+    {
+      "path": "roles.manager-HX-PAR.masked",
+      "equals": 42
+    },
+    {
+      "path": "roles.analysts.rows",
+      "equals": 170
+    },
+    {
+      "path": "roles.analysts.masked",
+      "equals": 170
+    },
+    {
+      "path": "roles.no-role.rows",
+      "equals": 0
+    },
+    {
+      "path": "roles.no-role.masked",
+      "equals": 0
+    },
+    {
+      "path": "audit_query_saved",
+      "equals": true
+    }
+  ]
+}

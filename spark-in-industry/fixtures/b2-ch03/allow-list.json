@@ -1,0 +1,7 @@
+{
+  "allowed": [
+    "storage.example.invalid",
+    "catalog.example.invalid",
+    "logs.example.invalid"
+  ]
+}

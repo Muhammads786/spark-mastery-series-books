@@ -1,0 +1,24 @@
+{
+  "requests": [
+    {
+      "identity": "svc-healix-weekly",
+      "action": "write",
+      "resource": "landing/"
+    },
+    {
+      "identity": "svc-healix-weekly",
+      "action": "read",
+      "resource": "silver/patients/"
+    },
+    {
+      "identity": "svc-healix-weekly",
+      "action": "delete",
+      "resource": "gold/weekly_pack/"
+    },
+    {
+      "identity": "svc-healix-weekly",
+      "action": "write",
+      "resource": "bronze/appointments/"
+    }
+  ]
+}

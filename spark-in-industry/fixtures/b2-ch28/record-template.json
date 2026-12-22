@@ -1,0 +1,13 @@
+{
+  "sections": [
+    "symptom",
+    "detection",
+    "containment",
+    "cause",
+    "evidence",
+    "fix",
+    "recovery",
+    "cleanup",
+    "prevention"
+  ]
+}

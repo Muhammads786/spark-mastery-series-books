@@ -1,0 +1,24 @@
+{
+  "resources": [
+    {
+      "name": "landing/",
+      "kind": "zone"
+    },
+    {
+      "name": "bronze/appointments/",
+      "kind": "zone"
+    },
+    {
+      "name": "silver/appointments/",
+      "kind": "zone"
+    },
+    {
+      "name": "gold/weekly_pack/",
+      "kind": "zone"
+    },
+    {
+      "name": "silver/patients/",
+      "kind": "patient-level table"
+    }
+  ]
+}

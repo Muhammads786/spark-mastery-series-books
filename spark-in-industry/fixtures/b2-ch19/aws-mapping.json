@@ -1,0 +1,22 @@
+{
+  "environments": {
+    "dev": {
+      "bucket": "healix-lake-dev",
+      "zones": {
+        "landing": "s3://healix-lake-dev/landing/",
+        "bronze": "s3://healix-lake-dev/bronze/",
+        "silver": "s3://healix-lake-dev/silver/",
+        "gold": "s3://healix-lake-dev/gold/"
+      }
+    },
+    "prod": {
+      "bucket": "healix-lake-prod",
+      "zones": {
+        "landing": "s3://healix-lake-prod/landing/",
+        "bronze": "s3://healix-lake-prod/bronze/",
+        "silver": "s3://healix-lake-prod/silver/",
+        "gold": "s3://healix-lake-prod/gold/"
+      }
+    }
+  }
+}

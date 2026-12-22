@@ -1,0 +1,11 @@
+{
+  "sections": [
+    "transformations",
+    "storage",
+    "runtime",
+    "tables",
+    "operations",
+    "security",
+    "cost"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "budget.json": [
+    {
+      "path": "display_name",
+      "equals": "b2-ch07-budget"
+    },
+    {
+      "path": "threshold",
+      "equals": 10
+    },
+    {
+      "path": "period",
+      "equals": "MONTH"
+    },
+    {
+      "path": "tag.key",
+      "equals": "lab"
+    },
+    {
+      "path": "tag.value.values",
+      "equals": [
+        "b2-ch07"
+      ]
+    }
+  ],
+  "run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "job.json": [
+    {
+      "path": "settings.tags.lab",
+      "equals": "b2-ch07"
+    },
+    {
+      "path": "settings.name",
+      "equals": "b2-ch07-tagged-job"
+    }
+  ]
+}

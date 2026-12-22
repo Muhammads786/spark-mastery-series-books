@@ -1,0 +1,5 @@
+{
+  "job": "healix-dev",
+  "environment": "dev",
+  "target_schema": "healix_prod.silver"
+}

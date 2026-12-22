@@ -1,0 +1,44 @@
+{
+  "name": "b2-ch04-runtime-job",
+  "tags": {
+    "lab": "b2-ch04",
+    "book": "spark-mastery-book2",
+    "chapter": "04"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "weekly_pack",
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch04/healix_job.py",
+        "parameters": [
+          "--week-start",
+          "2026-03-30",
+          "--input",
+          "/Volumes/b2_ch04_lab/lake/files/landing",
+          "--output",
+          "/Volumes/b2_ch04_lab/lake/files/gold",
+          "--evidence",
+          "/Volumes/b2_ch04_lab/lake/files/evidence/pack"
+        ]
+      },
+      "new_cluster": {
+        "spark_version": "__SPARK_VERSION__",
+        "node_type_id": "__NODE_TYPE__",
+        "num_workers": 1,
+        "data_security_mode": "SINGLE_USER",
+        "custom_tags": {
+          "lab": "b2-ch04",
+          "book": "spark-mastery-book2"
+        }
+      },
+      "libraries": [
+        {
+          "whl": "/Volumes/b2_ch04_lab/lake/files/libs/healix_rules-1.0.0-py3-none-any.whl"
+        }
+      ]
+    }
+  ]
+}

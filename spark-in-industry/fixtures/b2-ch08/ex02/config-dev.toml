@@ -1,0 +1,7 @@
+lake_root = "output/b2-ch08/dev/lake"
+landing = "landing/appointments"
+bronze = "bronze/appointments"
+silver = "silver/appointments"
+gold = "gold/weekly_pack"
+week_start = "2026-03-30"
+input_dir = "/home/laptop/healix/data"

@@ -1,0 +1,10 @@
+{
+  "target": "synapse",
+  "input": "landing/appointments/",
+  "output": "gold/weekly_pack/",
+  "parameters": [
+    "week",
+    "input",
+    "output"
+  ]
+}

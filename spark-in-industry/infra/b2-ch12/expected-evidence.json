@@ -1,0 +1,94 @@
+{
+  "run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "cdc.json": [
+    {
+      "path": "nights.0.live",
+      "equals": [
+        "A12-001 booked",
+        "A12-002 attended",
+        "A12-004 booked",
+        "A12-005 cancelled",
+        "A12-006 booked",
+        "A12-007 booked",
+        "A12-008 booked",
+        "A12-009 booked",
+        "A12-010 booked",
+        "A12-011 booked",
+        "A12-012 booked",
+        "A12-013 booked"
+      ]
+    },
+    {
+      "path": "nights.0.deleted",
+      "equals": [
+        "A12-003"
+      ]
+    },
+    {
+      "path": "nights.1.live",
+      "equals": [
+        "A12-001 booked",
+        "A12-002 did_not_attend",
+        "A12-004 booked",
+        "A12-005 cancelled",
+        "A12-006 booked",
+        "A12-007 attended",
+        "A12-008 booked",
+        "A12-009 booked",
+        "A12-010 booked",
+        "A12-011 booked",
+        "A12-012 booked",
+        "A12-013 attended",
+        "A12-014 booked"
+      ]
+    },
+    {
+      "path": "nights.1.deleted",
+      "equals": [
+        "A12-003"
+      ]
+    },
+    {
+      "path": "nights.2.live",
+      "equals": [
+        "A12-001 booked",
+        "A12-002 did_not_attend",
+        "A12-004 booked",
+        "A12-005 attended",
+        "A12-006 booked",
+        "A12-007 attended",
+        "A12-008 booked",
+        "A12-010 booked",
+        "A12-011 booked",
+        "A12-012 booked",
+        "A12-013 attended",
+        "A12-014 booked",
+        "A12-015 booked"
+      ]
+    },
+    {
+      "path": "nights.2.deleted",
+      "equals": [
+        "A12-003",
+        "A12-009"
+      ]
+    },
+    {
+      "path": "replay_changed_rows",
+      "equals": 0
+    },
+    {
+      "path": "merge_operations",
+      "at_least": 3
+    }
+  ]
+}

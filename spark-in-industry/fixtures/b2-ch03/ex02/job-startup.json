@@ -1,0 +1,11 @@
+{
+  "job": "healix-weekly",
+  "startup": [
+    {
+      "action": "pip install",
+      "package": "example-lib",
+      "source": "packages.example.invalid",
+      "phase": "run"
+    }
+  ]
+}

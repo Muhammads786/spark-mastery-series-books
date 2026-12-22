@@ -1,0 +1,90 @@
+{
+  "landing.json": [
+    {
+      "path": "files",
+      "equals": [
+        "extract-2026-03-29.csv",
+        "extract-2026-03-30.csv",
+        "extract-2026-03-31.csv",
+        "extract-2026-04-01.csv",
+        "extract-2026-04-02.csv",
+        "extract-2026-04-03.csv",
+        "extract-2026-04-04.csv",
+        "extract-2026-04-05.csv",
+        "facilities.csv"
+      ]
+    },
+    {
+      "path": "bytes",
+      "equals": 32578
+    }
+  ],
+  "roles.json": [
+    {
+      "path": "landing",
+      "equals": []
+    },
+    {
+      "path": "bronze",
+      "equals": [
+        "roles/storage.objectViewer"
+      ]
+    },
+    {
+      "path": "silver",
+      "equals": [
+        "roles/storage.objectAdmin"
+      ]
+    },
+    {
+      "path": "gold",
+      "equals": [
+        "roles/storage.objectAdmin"
+      ]
+    }
+  ],
+  "allowed.json": [
+    {
+      "path": "read_bronze_sha256",
+      "equals": "1f6b1e7ba61df157eee0a30a90a3eb81e51b2f540d5f85cdbbf7dce07983a645"
+    },
+    {
+      "path": "wrote_silver",
+      "equals": true
+    }
+  ],
+  "denied-write.json": [
+    {
+      "path": "action",
+      "equals": "create an object in landing/"
+    },
+    {
+      "path": "denied",
+      "equals": true
+    },
+    {
+      "path": "message",
+      "matches": "(?i)403|storage\\.objects\\.|permission"
+    }
+  ],
+  "denied-delete.json": [
+    {
+      "path": "action",
+      "equals": "delete an object in bronze/"
+    },
+    {
+      "path": "denied",
+      "equals": true
+    },
+    {
+      "path": "message",
+      "matches": "(?i)403|storage\\.objects\\.|permission"
+    }
+  ],
+  "bronze-after.json": [
+    {
+      "path": "still_there",
+      "equals": true
+    }
+  ]
+}

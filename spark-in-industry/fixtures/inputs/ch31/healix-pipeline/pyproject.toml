@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healix-pipeline"
+version = "0.31.0"
+requires-python = ">=3.12"
+dependencies = ["pyspark==4.1.1"]
+
+[project.scripts]
+healix-hourly = "healix_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+healix_pipeline = ["defaults.toml"]

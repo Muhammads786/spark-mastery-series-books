@@ -1,0 +1,29 @@
+{
+  "requests": [
+    {
+      "identity": "svc-healix-weekly",
+      "action": "list",
+      "resource": "bronze/appointments/"
+    },
+    {
+      "identity": "svc-healix-weekly",
+      "action": "read",
+      "resource": "bronze/appointments/"
+    },
+    {
+      "identity": "svc-healix-weekly",
+      "action": "write",
+      "resource": "silver/appointments/"
+    },
+    {
+      "identity": "svc-healix-weekly",
+      "action": "read",
+      "resource": "silver/appointments/"
+    },
+    {
+      "identity": "svc-healix-weekly",
+      "action": "write",
+      "resource": "gold/weekly_pack/"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{"event_id": "E001", "appointment_id": "A12-002", "facility_code": "HX-BNE", "event_type": "check_in", "event_time": "2026-03-30T08:00:00Z"}
+{"event_id": "E002", "appointment_id": "A12-003", "facility_code": "HX-CBD", "event_type": "check_in", "event_time": "2026-03-30T09:00:00Z"}
+{"event_id": "E003", "appointment_id": "A12-004", "facility_code": "HX-PAR", "event_type": "no_show", "event_time": "2026-03-30T10:00:00Z"}
+{"event_id": "E004", "appointment_id": "A12-005", "facility_code": "HX-BLK", "event_type": "check_in", "event_time": "2026-03-30T11:00:00Z"}
+{"event_id": "E005", "appointment_id": "A12-006", "facility_code": "HX-BNE", "event_type": "check_in", "event_time": "2026-03-30T12:00:00Z"}
+{"event_id": "E006", "appointment_id": "A12-007", "facility_code": "HX-CBD", "event_type": "no_show", "event_time": "2026-03-30T13:00:00Z"}
+{"event_id": "E007", "appointment_id": "A12-008", "facility_code": "HX-PAR", "event_type": "check_in", "event_time": "2026-03-30T14:00:00Z"}
+{"event_id": "E008", "appointment_id": "A12-009", "facility_code": "HX-BLK", "event_type": "check_in", "event_time": "2026-03-30T15:00:00Z"}
+{"event_id": "E009", "appointment_id": "A12-010", "facility_code": "HX-BNE", "event_type": "no_show", "event_time": "2026-03-30T16:00:00Z"}
+{"event_id": "E010", "appointment_id": "A12-011", "facility_code": "HX-CBD", "event_type": "check_in", "event_time": "2026-03-30T17:00:00Z"}

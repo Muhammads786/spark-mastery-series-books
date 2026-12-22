@@ -1,0 +1,12 @@
+# Profile mutation (Chapter 31, Section 31.3): the six, events-07.json, events-08-mutation.json.
+input_files = [
+    "data/healix/ch29/events-01.json",
+    "data/healix/ch29/events-02.json",
+    "data/healix/ch29/events-03.json",
+    "data/healix/ch29/events-04.json",
+    "data/healix/ch29/events-05.json",
+    "data/healix/ch29/events-06.json",
+    "data/healix/ch30/events-07.json",
+    "data/healix/ch30/events-08-mutation.json",
+]
+output_dir = "output/ch31/mutation"

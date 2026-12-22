@@ -1,0 +1,59 @@
+{
+  "grants": [
+    {
+      "principal": "svc-healix-dev",
+      "object": "healix_dev",
+      "privilege": "USE CATALOG"
+    },
+    {
+      "principal": "svc-healix-dev",
+      "object": "healix_dev.silver",
+      "privilege": "USE SCHEMA"
+    },
+    {
+      "principal": "svc-healix-dev",
+      "object": "healix_dev.silver.appointments",
+      "privilege": "SELECT"
+    },
+    {
+      "principal": "svc-healix-dev",
+      "object": "healix_dev.silver.appointments",
+      "privilege": "MODIFY"
+    },
+    {
+      "principal": "svc-healix-dev",
+      "object": "healix_dev.gold.weekly_pack",
+      "privilege": "MODIFY"
+    },
+    {
+      "principal": "svc-healix-prod",
+      "object": "healix_prod",
+      "privilege": "USE CATALOG"
+    },
+    {
+      "principal": "svc-healix-prod",
+      "object": "healix_prod.silver",
+      "privilege": "USE SCHEMA"
+    },
+    {
+      "principal": "svc-healix-prod",
+      "object": "healix_prod.silver.appointments",
+      "privilege": "SELECT"
+    },
+    {
+      "principal": "svc-healix-prod",
+      "object": "healix_prod.silver.appointments",
+      "privilege": "MODIFY"
+    },
+    {
+      "principal": "svc-healix-prod",
+      "object": "healix_prod.gold.weekly_pack",
+      "privilege": "MODIFY"
+    },
+    {
+      "principal": "analysts",
+      "object": "healix_prod.gold.weekly_pack",
+      "privilege": "SELECT"
+    }
+  ]
+}

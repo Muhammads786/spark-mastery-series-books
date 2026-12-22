@@ -1,0 +1,142 @@
+{
+  "run-dev.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "run-prod.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "job-dev.json": [
+    {
+      "path": "settings.name",
+      "matches": "^\\[dev .+\\] b2-ch14-healix-weekly$"
+    },
+    {
+      "path": "settings.parameters.0.default",
+      "equals": "b2_ch14_dev"
+    },
+    {
+      "path": "settings.parameters.1.default",
+      "equals": "/Volumes/b2_ch14_dev/landing/files"
+    }
+  ],
+  "job-prod.json": [
+    {
+      "path": "settings.name",
+      "equals": "b2-ch14-healix-weekly"
+    },
+    {
+      "path": "settings.parameters.0.default",
+      "equals": "b2_ch14_prod"
+    },
+    {
+      "path": "settings.parameters.1.default",
+      "equals": "/Volumes/b2_ch14_prod/landing/files"
+    }
+  ],
+  "pack-dev.json": [
+    {
+      "path": "pack",
+      "equals": "pack-1530d1fc922d"
+    },
+    {
+      "path": "manifest_sha256",
+      "equals": "1530d1fc922d5f1ee2e11d981394418292486819d9a49bcc8c3e95c810a6ed65"
+    },
+    {
+      "path": "counts.appointments",
+      "equals": 170
+    },
+    {
+      "path": "counts.lines",
+      "equals": 382
+    },
+    {
+      "path": "counts.duplicates",
+      "equals": 40
+    },
+    {
+      "path": "counts.superseded",
+      "equals": 165
+    },
+    {
+      "path": "counts.outside_week",
+      "equals": 1
+    },
+    {
+      "path": "outputs.weekly_summary.sha256",
+      "equals": "40116b5b62508b1c70553a6e50f6218c474954a81e90491a7b9b89f56d6d6d87"
+    },
+    {
+      "path": "outputs.clinic_week.sha256",
+      "equals": "ee5c42c16173e3daf00ebc32fcb57a06d750febd155deebb47db315665eed5d0"
+    },
+    {
+      "path": "outputs.quarantine.sha256",
+      "equals": "227133552b208dbd3f41e9263cd6b1ffbc760201ac00cd57010c2dcc9ca377d3"
+    },
+    {
+      "path": "session_time_zone",
+      "equals": "UTC"
+    }
+  ],
+  "pack-prod.json": [
+    {
+      "path": "pack",
+      "equals": "pack-1530d1fc922d"
+    },
+    {
+      "path": "manifest_sha256",
+      "equals": "1530d1fc922d5f1ee2e11d981394418292486819d9a49bcc8c3e95c810a6ed65"
+    },
+    {
+      "path": "counts.appointments",
+      "equals": 170
+    },
+    {
+      "path": "counts.lines",
+      "equals": 382
+    },
+    {
+      "path": "counts.duplicates",
+      "equals": 40
+    },
+    {
+      "path": "counts.superseded",
+      "equals": 165
+    },
+    {
+      "path": "counts.outside_week",
+      "equals": 1
+    },
+    {
+      "path": "outputs.weekly_summary.sha256",
+      "equals": "40116b5b62508b1c70553a6e50f6218c474954a81e90491a7b9b89f56d6d6d87"
+    },
+    {
+      "path": "outputs.clinic_week.sha256",
+      "equals": "ee5c42c16173e3daf00ebc32fcb57a06d750febd155deebb47db315665eed5d0"
+    },
+    {
+      "path": "outputs.quarantine.sha256",
+      "equals": "227133552b208dbd3f41e9263cd6b1ffbc760201ac00cd57010c2dcc9ca377d3"
+    },
+    {
+      "path": "session_time_zone",
+      "equals": "UTC"
+    }
+  ]
+}

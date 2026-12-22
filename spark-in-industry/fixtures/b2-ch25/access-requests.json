@@ -1,0 +1,24 @@
+{
+  "requests": [
+    {
+      "principal": "serviceAccount:healix-weekly-prod",
+      "action": "read",
+      "resource": "gs://healix-lake-prod/bronze/x.csv"
+    },
+    {
+      "principal": "serviceAccount:healix-weekly-prod",
+      "action": "write",
+      "resource": "gs://healix-lake-prod/gold/p.parquet"
+    },
+    {
+      "principal": "serviceAccount:healix-weekly-prod",
+      "action": "write",
+      "resource": "gs://healix-lake-prod/landing/x.csv"
+    },
+    {
+      "principal": "serviceAccount:healix-weekly-prod",
+      "action": "delete",
+      "resource": "gs://healix-lake-prod/bronze/x.csv"
+    }
+  ]
+}

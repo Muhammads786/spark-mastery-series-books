@@ -1,0 +1,11 @@
+{
+  "job": "healix-weekly-glue",
+  "script": "glue_wrapper.py",
+  "role": "healix-glue-job-role",
+  "default_arguments": {
+    "--WEEK_START": "2026-03-30",
+    "--INPUT_PATH": "s3://healix-lake-prod/landing/",
+    "--OUTPUT_PREFIX": "s3://healix-lake-prod/gold/"
+  },
+  "script_default_input": "s3://healix-lake-prod/landing-default-empty/"
+}

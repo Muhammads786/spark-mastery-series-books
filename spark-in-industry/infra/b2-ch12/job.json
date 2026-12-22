@@ -1,0 +1,36 @@
+{
+  "name": "b2-ch12-cdc",
+  "tags": {
+    "lab": "b2-ch12",
+    "book": "spark-mastery-book2",
+    "chapter": "12"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "cdc",
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch12/cdc_merge.py",
+        "parameters": [
+          "--input",
+          "/Volumes/b2_ch12_lab/lake/files/landing",
+          "--table",
+          "b2_ch12_lab.silver.appointments_cdc",
+          "--evidence",
+          "/Volumes/b2_ch12_lab/lake/files/evidence/cdc"
+        ]
+      },
+      "environment_key": "default"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "default",
+      "spec": {
+        "environment_version": "5"
+      }
+    }
+  ]
+}

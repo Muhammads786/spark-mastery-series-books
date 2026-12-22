@@ -7,7 +7,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-README_PATHS = [ROOT / "README.md", ROOT / "spark-engineering-in-practice" / "README.md"]
+README_PATHS = [
+    ROOT / "README.md",
+    ROOT / "spark-engineering-in-practice" / "README.md",
+    ROOT / "spark-in-industry" / "README.md",
+]
 COLAB_PREFIX = (
     "https://colab.research.google.com/github/Muhammads786/"
     "spark-mastery-series-books/blob/main/"
@@ -97,7 +101,12 @@ def main() -> int:
     )
     found = set(notebooks)
     missing = sorted(expected - found)
-    extra = sorted(found - expected)
+    book2_root = ROOT / "spark-in-industry"
+    extra = sorted(
+        path
+        for path in found - expected
+        if book2_root not in path.parents
+    )
     for path in missing:
         errors.append(f"missing expected notebook {path.relative_to(ROOT)}")
     for path in extra:

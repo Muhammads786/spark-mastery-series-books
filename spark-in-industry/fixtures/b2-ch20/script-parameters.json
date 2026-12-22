@@ -1,0 +1,16 @@
+{
+  "reads": [
+    {
+      "name": "--WEEK_START",
+      "required": true
+    },
+    {
+      "name": "--INPUT_PREFIX",
+      "required": true
+    },
+    {
+      "name": "--OUTPUT_PREFIX",
+      "required": true
+    }
+  ]
+}

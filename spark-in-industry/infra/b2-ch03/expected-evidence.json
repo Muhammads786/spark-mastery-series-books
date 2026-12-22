@@ -1,0 +1,33 @@
+{
+  "run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "library.json": [
+    {
+      "path": "library_version",
+      "equals": "1.0.0"
+    },
+    {
+      "path": "dna_rate_check",
+      "equals": 17.6
+    },
+    {
+      "path": "outbound.target",
+      "equals": "https://pypi.org/simple/"
+    },
+    {
+      "path": "outbound.result",
+      "one_of": [
+        "reached",
+        "not reached"
+      ]
+    }
+  ]
+}

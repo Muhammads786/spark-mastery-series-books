@@ -1,0 +1,34 @@
+{
+  "requests": [
+    {
+      "principal": "svc-healix-dev",
+      "object": "healix_dev.silver.appointments",
+      "privilege": "SELECT"
+    },
+    {
+      "principal": "svc-healix-prod",
+      "object": "healix_prod.gold.weekly_pack",
+      "privilege": "MODIFY"
+    },
+    {
+      "principal": "analysts",
+      "object": "healix_prod.gold.weekly_pack",
+      "privilege": "SELECT"
+    },
+    {
+      "principal": "svc-healix-dev",
+      "object": "healix_prod.silver.appointments",
+      "privilege": "SELECT"
+    },
+    {
+      "principal": "analysts",
+      "object": "healix_prod.silver.appointments",
+      "privilege": "SELECT"
+    },
+    {
+      "principal": "svc-healix-dev",
+      "object": "healix_prod.gold.weekly_pack",
+      "privilege": "MODIFY"
+    }
+  ]
+}

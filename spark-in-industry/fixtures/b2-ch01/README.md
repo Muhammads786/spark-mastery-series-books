@@ -1,0 +1,1 @@
+Fixture b2-ch01. Inputs are the shared Book 1 Chapter 34 practice extracts and facilities file in ../inputs/ch34/ (copied unchanged; hashes in the fixture record). The lake layout, manifests and zone listings are produced by the learner's run and are recorded from that run.

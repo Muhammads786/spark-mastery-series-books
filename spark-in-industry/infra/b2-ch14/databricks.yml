@@ -1,0 +1,62 @@
+# Book 2 lab b2-ch14, draft v0.11, not run. One bundle with two targets, as in fixtures/b2-ch14/databricks.yml.
+bundle:
+  name: b2-ch14-healix
+
+variables:
+  catalog:
+    description: Unity Catalog catalog of the target
+    default: b2_ch14_dev
+  lake_root:
+    description: Volume folder that holds landing, gold and evidence
+    default: /Volumes/b2_ch14_dev/landing/files
+
+resources:
+  jobs:
+    healix_weekly:
+      name: b2-ch14-healix-weekly
+      tags:
+        lab: b2-ch14
+        book: spark-mastery-book2
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: lake_root
+          default: ${var.lake_root}
+      tasks:
+        - task_key: weekly_pack
+          environment_key: default
+          max_retries: 0
+          timeout_seconds: 1800
+          spark_python_task:
+            python_file: ./src/healix_job.py
+            parameters:
+              - --week-start
+              - "2026-03-30"
+              - --input
+              - "{{job.parameters.lake_root}}/landing"
+              - --output
+              - "{{job.parameters.lake_root}}/gold"
+              - --evidence
+              - "{{job.parameters.lake_root}}/evidence/pack"
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "5"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      root_path: /Workspace/Shared/b2-ch14/${workspace.current_user.userName}/dev
+    variables:
+      catalog: b2_ch14_dev
+      lake_root: /Volumes/b2_ch14_dev/landing/files
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/b2-ch14/${workspace.current_user.userName}/prod
+    variables:
+      catalog: b2_ch14_prod
+      lake_root: /Volumes/b2_ch14_prod/landing/files

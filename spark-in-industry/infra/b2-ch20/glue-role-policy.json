@@ -1,0 +1,68 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListLabBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "arn:aws:s3:::__BUCKET__"
+    },
+    {
+      "Sid": "ReadInputsAndScripts",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::__BUCKET__/landing/*",
+        "arn:aws:s3:::__BUCKET__/scripts/*"
+      ]
+    },
+    {
+      "Sid": "WriteOutputs",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::__BUCKET__/gold/*",
+        "arn:aws:s3:::__BUCKET__/gold_*",
+        "arn:aws:s3:::__BUCKET__/evidence/*",
+        "arn:aws:s3:::__BUCKET__/evidence_*"
+      ]
+    },
+    {
+      "Sid": "UseLabTables",
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetDatabase",
+        "glue:GetDatabases",
+        "glue:GetTable",
+        "glue:GetTables",
+        "glue:GetPartitions",
+        "glue:CreateTable",
+        "glue:UpdateTable",
+        "glue:DeleteTable"
+      ],
+      "Resource": [
+        "arn:aws:glue:__REGION__:__ACCOUNT__:catalog",
+        "arn:aws:glue:__REGION__:__ACCOUNT__:database/b2_ch20_healix",
+        "arn:aws:glue:__REGION__:__ACCOUNT__:database/default",
+        "arn:aws:glue:__REGION__:__ACCOUNT__:table/b2_ch20_healix/*"
+      ]
+    },
+    {
+      "Sid": "WriteJobLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:__REGION__:__ACCOUNT__:log-group:/aws-glue/*"
+    }
+  ]
+}

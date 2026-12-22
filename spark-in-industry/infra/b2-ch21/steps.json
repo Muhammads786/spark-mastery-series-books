@@ -1,0 +1,22 @@
+[
+  {
+    "Type": "Spark",
+    "Name": "b2-ch21-weekly-pack",
+    "ActionOnFailure": "TERMINATE_CLUSTER",
+    "Args": [
+      "--deploy-mode",
+      "cluster",
+      "--master",
+      "yarn",
+      "s3://__BUCKET__/scripts/healix_job.py",
+      "--week-start",
+      "2026-03-30",
+      "--input",
+      "s3://__BUCKET__/landing/",
+      "--output",
+      "s3://__BUCKET__/gold/",
+      "--evidence",
+      "s3://__BUCKET__/evidence/pack/"
+    ]
+  }
+]

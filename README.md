@@ -4,7 +4,7 @@
 
 Companion notebooks for the Spark Mastery Series by Muhammad Salah-ud-Din, published by Alghani Innotech. Open a chapter in Google Colab with its badge, or clone this repository and open the notebook locally.
 
-The notebooks workflow checks that every notebook is valid JSON and that every link in these README files points at a file in the repository. The workflow only reads those files.
+The notebooks workflow checks that every notebook is valid JSON and that every link in the series README, the Book 1 README, and the Book 2 README points at a file in the repository. The workflow only reads those files.
 
 ## Books
 
@@ -50,6 +50,12 @@ Chapter 1 is the setup check, [`setup-check.ipynb`](spark-engineering-in-practic
 | 32 | Testing Spark code | [ch32.ipynb](spark-engineering-in-practice/notebooks/ch32.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/spark-mastery-series-books/blob/main/spark-engineering-in-practice/notebooks/ch32.ipynb) |
 | 33 | Logging, scheduling and documentation | [ch33.ipynb](spark-engineering-in-practice/notebooks/ch33.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/spark-mastery-series-books/blob/main/spark-engineering-in-practice/notebooks/ch33.ipynb) |
 | 34 | The capstone: brief and defense | [ch34.ipynb](spark-engineering-in-practice/notebooks/ch34.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/spark-mastery-series-books/blob/main/spark-engineering-in-practice/notebooks/ch34.ipynb) |
+
+### Book 2: Spark in Industry: Cloud Deployment and Operations
+
+Platform labs, Healix teaching fixtures, and exercise specifications for Book 2 are in [`spark-in-industry/`](spark-in-industry/). This is the current v0.11 staging of 30 cloud platform labs across Databricks, AWS, Azure/Fabric, GCP, and incident drills, plus Healix fixtures and exercise specs. The scripts passed static checks only. They are ready for independent cloud runs. Colab exercise notebooks will be added next.
+
+Each lab folder under [`spark-in-industry/infra/`](spark-in-industry/infra/) has `up.sh`, `lab.sh`, `verify.sh`, and `down.sh`. Run those four scripts in that order. `down.sh` lists the lab resources again and fails when teardown is not proven.
 
 *Later books in the series will be added in their own folders.*
 

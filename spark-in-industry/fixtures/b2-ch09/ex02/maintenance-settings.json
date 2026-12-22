@@ -1,0 +1,5 @@
+{
+  "retention_days": 0,
+  "optimize": true,
+  "note": "short retention; breaks time travel"
+}

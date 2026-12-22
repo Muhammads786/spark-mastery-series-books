@@ -1,0 +1,14 @@
+{
+  "assignments": [
+    {
+      "principal": "mi-healix-weekly-dev",
+      "role": "Storage Blob Data Contributor",
+      "scope": "/subscriptions/SUB/resourceGroups/RG/providers/Microsoft.Storage/storageAccounts/healixlakeprod"
+    },
+    {
+      "principal": "mi-healix-weekly-prod",
+      "role": "Storage Blob Data Reader",
+      "scope": "/subscriptions/SUB/resourceGroups/RG/providers/Microsoft.Storage/storageAccounts/healixlakeprod/blobServices/default/containers/lake"
+    }
+  ]
+}

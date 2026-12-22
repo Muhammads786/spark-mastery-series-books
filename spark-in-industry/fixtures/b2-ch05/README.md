@@ -1,0 +1,1 @@
+Fixture b2-ch05. Inputs are the silver and gold outputs built from the shared Book 1 Chapter 34 practice extracts in ../inputs/ch34/. The expected silver contents are derived in FIXTURES-AND-DERIVATIONS-v0.5.md. The ex02 copy is an external table whose files are deleted or replaced under its path; what remains after a drop is recorded from the run.

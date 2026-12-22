@@ -1,0 +1,6 @@
+{
+  "run_type": "cluster",
+  "session_timezone": "Australia/Sydney",
+  "date_parsing": "strict",
+  "cluster_size": "small"
+}
