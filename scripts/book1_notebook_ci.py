@@ -61,6 +61,77 @@ def text_output(nb):
                     lines.append("[Rich output preserved in notebook]\n")
     return "".join(lines)
 
+ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+FAIL_MARKERS = (
+    "EXPECT MISMATCH",
+    "MISMATCH ",
+    "DIFFERS",
+    "DIFFERS FROM SPEC",
+    "Traceback (most recent call last)",
+)
+
+def strip_ansi(text):
+    return ANSI_RE.sub("", text or "")
+
+def mismatch_lines(text):
+    """Return failing check, mismatch, differs, and traceback/error lines."""
+    found = []
+    in_traceback = False
+    for raw in strip_ansi(text).splitlines():
+        line = raw.rstrip()
+        stripped = line.strip()
+        if not stripped:
+            if in_traceback:
+                in_traceback = False
+            continue
+        interesting = any(marker in stripped for marker in FAIL_MARKERS)
+        traceback_start = stripped.startswith("Traceback (most recent call last)")
+        exception_line = (
+            stripped.endswith("Error")
+            or "Error:" in stripped
+            or "Exception:" in stripped
+            or stripped.startswith("AssertionError")
+        ) and not stripped.startswith("{") and "CompletedProcess(" not in stripped
+        if interesting or traceback_start or exception_line or in_traceback:
+            if "CompletedProcess(" in stripped and not interesting:
+                continue
+            found.append(line)
+            in_traceback = traceback_start or in_traceback
+            if in_traceback and (stripped.startswith("EXPECT ") or stripped.startswith("OUTCOME ")):
+                in_traceback = False
+    # Keep order, drop exact duplicates that notebooks print twice (stdout + tally).
+    seen = set()
+    unique = []
+    for line in found:
+        key = line.strip()
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(line)
+    return unique
+
+def print_mismatch_report(name, result, cells_text, runner_error=""):
+    mismatched = result.get("mismatched")
+    status = result.get("status")
+    failed = status != "PASS" or (isinstance(mismatched, int) and mismatched > 0)
+    if not failed:
+        return
+    print("=" * 72, flush=True)
+    print(f"NOTEBOOK {name} status={status} mismatched={mismatched} execution={result.get('execution')}", flush=True)
+    if result.get("error"):
+        print(f"ERROR {result['error']}", flush=True)
+    lines = mismatch_lines(cells_text)
+    if lines:
+        print("FAILING CHECK LINES:", flush=True)
+        for line in lines:
+            print(line, flush=True)
+    else:
+        print("FAILING CHECK LINES: none extracted; inspect cells.log artifact", flush=True)
+    if runner_error:
+        print("RUNNER ERROR:", flush=True)
+        print(runner_error.rstrip(), flush=True)
+    print("=" * 72, flush=True)
+
 def result_for(index, name):
     return dict.fromkeys(FIELDS, "") | {"index": str(index).zfill(3), "notebook": name,
                                         "status": "INCOMPLETE", "execution": "NOT_STARTED",
@@ -149,6 +220,17 @@ def execute(name, index):
         result["seconds"] = round(time.monotonic() - started, 2)
         write_result(out, result)
         print(json.dumps(result, indent=2), flush=True)
+        cells_text = ""
+        cells_path = out / "cells.log"
+        if cells_path.is_file():
+            cells_text = cells_path.read_text(encoding="utf-8", errors="replace")
+        elif nb is not None:
+            cells_text = text_output(nb)
+        runner_error = ""
+        err_path = out / "runner-error.log"
+        if err_path.is_file():
+            runner_error = err_path.read_text(encoding="utf-8", errors="replace")
+        print_mismatch_report(name, result, cells_text, runner_error)
     return 0 if result["status"] == "PASS" else 1
 
 def collect(suite, chapter):
@@ -182,6 +264,15 @@ def collect(suite, chapter):
                         shutil.copyfileobj(reader, combined)
             if folder.is_dir():
                 shutil.copytree(folder, out / "runs" / f"{index}-{name}", dirs_exist_ok=True)
+            cells_text = ""
+            cells_path = folder / "cells.log"
+            if cells_path.is_file():
+                cells_text = cells_path.read_text(encoding="utf-8", errors="replace")
+            runner_error = ""
+            err_path = folder / "runner-error.log"
+            if err_path.is_file():
+                runner_error = err_path.read_text(encoding="utf-8", errors="replace")
+            print_mismatch_report(f"{index}-{name}", result, cells_text, runner_error)
     with (out / "summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()

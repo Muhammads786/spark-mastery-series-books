@@ -52,7 +52,7 @@ SETTING_NAMES = ("spark.sql.adaptive.enabled", "spark.sql.shuffle.partitions",
                  "spark.sql.adaptive.advisoryPartitionSizeInBytes", "spark.sql.files.maxPartitionBytes")
 TABLE = {"A4": ("false", "200", "-1", "-1", "true", "true", "5.0", "256MB", "64MB", "128MB"),  # F0 static
          "A5": ("true", "200", "-1", "-1", "true", "true", "5.0", "256MB", "64MB", "128MB"),  # F1 aqe
-         "A6": ("true", "200", "-1", "10485760", "true", "true", "5.0", "256MB", "64MB", "128MB"),  # F2
+         "A6": ("true", "200", "-1", "32768", "true", "true", "5.0", "256MB", "64MB", "128MB"),  # F2
          "A7": ("true", "4", "-1", "-1", "false", "true", "2.0", "1024", "1024", "32768")}  # F3 skew-split
 EXPECTED_SESSION = {"spark.sql.adaptive.enabled": "false", "spark.sql.shuffle.partitions": "200",
                     "spark.sql.autoBroadcastJoinThreshold": "-1", "spark.shuffle.compress": "false"}

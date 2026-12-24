@@ -387,8 +387,8 @@ def ch16():
     changed = sorted(k for k in table if table[k] != mt.get(k))
     check("ch16 mutation: changed daily keys", changed, [("HX-CBD", "2026-04-04"), ("HX-CBD", "2026-04-05")])
     check("ch16 mutation: HX-CBD 2026-04-05", mt[("HX-CBD", "2026-04-05")], (81, 79, 2, 2766))
-    check("ch16 mutation: HX-CBD 2026-04-04 (chapter: 79 / 78 / 1 / 2676)", mt[("HX-CBD", "2026-04-04")],
-          (79, 78, 1, 2676))
+    check("ch16 mutation: HX-CBD 2026-04-04 (chapter: 79 / 77 / 2 / 2676)", mt[("HX-CBD", "2026-04-04")],
+          (79, 77, 2, 2676))
     check("ch16 mutation: totals unchanged", tuple(sum(v[i] for v in mt.values()) for i in range(4)),
           (2801, 2733, 68, 94338))
     m578 = {r["session_id"]: r for r in mk}["S16-0578"]

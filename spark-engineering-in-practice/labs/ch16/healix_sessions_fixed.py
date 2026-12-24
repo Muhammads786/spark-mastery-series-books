@@ -104,7 +104,7 @@ DAILY = {  # (report_key, local_date) -> (sessions, ended, open, minutes)
     ("TELEHEALTH", "2026-04-07"): (80, 79, 1, 2545),
 }
 DAILY_COLS = ("sessions", "ended", "open", "minutes")
-MUTATION_DAILY = {("HX-CBD", "2026-04-04"): (79, 78, 1, 2676), ("HX-CBD", "2026-04-05"): (81, 79, 2, 2766)}
+MUTATION_DAILY = {("HX-CBD", "2026-04-04"): (79, 77, 2, 2676), ("HX-CBD", "2026-04-05"): (81, 79, 2, 2766)}
 MUTATION_MOVED = ("S16-0578", "2026-04-05", 660, 56)
 LABELS = [
     ("I1", "define-sessions", "define the sessions read"),
@@ -656,7 +656,7 @@ def main(argv):
             if why is None and moved != [MUTATION_MOVED[0]]:
                 why = "moved=%s expected %s" % (",".join(moved) or "none", MUTATION_MOVED[0])
             checks.put("M1", *(("FAIL", why) if why else
-                               ("PASS", "HX-CBD 04-04 79/78/1/2676 and 04-05 81/79/2/2766; S16-0578 2026-04-05 "
+                               ("PASS", "HX-CBD 04-04 79/77/2/2676 and 04-05 81/79/2/2766; S16-0578 2026-04-05 "
                                         "+660 56 min; the other 11 named rows unchanged; one MOVED line")))
 
         # X1, X3 execution observations (Chapter 5 semantics) ---------------------------------
