@@ -1,0 +1,49 @@
+name: Book 1 notebook job
+on:
+  workflow_call:
+    inputs:
+      notebook:
+        type: string
+        required: true
+      index:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  notebook:
+    name: ${{ inputs.index }} - ${{ inputs.notebook }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install notebook execution prerequisites
+        run: |
+          python -m pip install 'nbclient==0.11.0' 'nbformat==5.11.1' 'ipykernel==7.4.0' 'pyarrow==19.0.1' setuptools wheel
+          python -m ipykernel install --user --name book1-ci
+          python --version
+          java -version
+      - name: Run notebook in fresh kernel and workspace
+        timeout-minutes: 330
+        env:
+          NOTEBOOK: ${{ inputs.notebook }}
+          RUN_INDEX: ${{ inputs.index }}
+        run: python scripts/book1_notebook_ci.py run --notebook "$NOTEBOOK" --index "$RUN_INDEX"
+      - name: Upload individual evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: book1-run-${{ inputs.index }}
+          path: ci-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+          overwrite: true
