@@ -20,7 +20,6 @@ EXPECTED = {  # file -> (records, bytes, sha256), chapter Section 19.3
     "appointments-empty.csv": (0, 132, "682bb8bc3d1371b031ac53ff39b5ea7856e205b8b99d79347f5668cea9ee1392"),
 }
 
-
 def record(i, mutation=False):
     """Record i (1..993) after the export's defects, as one line without its line ending."""
     day = date(2026, 3, 2) + timedelta(days=(i - 1) % 4)
@@ -42,12 +41,10 @@ def record(i, mutation=False):
         fields = fields[:7]  # the last field and its comma are missing
     return ",".join(fields)
 
-
 def build(mutation=False):
     lines = [HEADER] + [record(i, mutation) for i in range(1, 994)]
     lines += [record(i, mutation) for i in (140, 280, 420, 560, 700, 840, 980)]  # the export retried seven records
     return ("\n".join(lines) + "\n").encode("utf-8")
-
 
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -67,7 +64,6 @@ def main():
             print("  expected records=%d bytes=%d sha256=%s" % want)
     print("FIXTURES OK (3 files)" if not bad else "FIXTURES DIFFER: %d of 3 (stop and report)" % bad)
     return 1 if bad else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

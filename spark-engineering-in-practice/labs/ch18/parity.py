@@ -1,8 +1,8 @@
 """Healix Chapter 18: DataFrame and SQL parity (the chapter deliverable, part 1).
 
-Reference copy for b1-hx-ch18-ex01 (spec v1), chapter Draft v2 Section 18.5.9.
+Reference copy for b1-hx-ch18-ex01, chapter Draft v2 Section 18.5.9.
 The DataFrame side reuses the Chapter 17 module labs/ch17/documents.py; the SQL side
-re-implements every rule in SQL over the raw documents view (AMB-HX-101).
+re-implements every rule in SQL over the raw documents view.
 No Spark action, no Python UDF, no collect; built-in functions only.
 """
 from pyspark.sql import functions as F
@@ -55,7 +55,6 @@ LEFT JOIN q_day q ON q.facility_code = v.facility_code AND q.visit_date = v.visi
 WHERE v.visit_date BETWEEN :first AND :last
 """
 
-
 def report_df(raw, first, last):
     """The DataFrame side: Chapter 17's functions, the quarantined documents per clinic-day, 0 for none."""
     kept, quarantine = split_quarantine(raw)
@@ -67,12 +66,10 @@ def report_df(raw, first, last):
             .filter(F.col("visit_date").between(first, last))
             .select(*REPORT_COLS))
 
-
 def report_sql(spark, raw, first, last):
     """The SQL side: the raw documents as the temporary view "documents", the week as named parameters."""
     raw.createOrReplaceTempView("documents")
     return spark.sql(REPORT_SQL, args={"first": first, "last": last})
-
 
 def schema_diff(a, b):
     """Differences of names and simpleString types, position by position (from 1); nullability not compared.
@@ -87,7 +84,6 @@ def schema_diff(a, b):
         if x != y:
             out.append((i, x, y))
     return out
-
 
 def compare(a, b):
     """(missing, extra): the rows of a not in b and of b not in a, counted with duplicates. No action."""

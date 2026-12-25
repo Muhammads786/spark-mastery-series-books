@@ -15,10 +15,8 @@ from streaming import event_stream
 
 CRASH_BATCH = 6
 
-
 class InjectedCrash(Exception):
     """The chapter's crash: raised inside foreachBatch after the sink has written."""
-
 
 def crash_after_write(write, crash_batch=CRASH_BATCH):
     """A foreachBatch function: write(df, batch_id), then raise InjectedCrash when batch_id == crash_batch."""
@@ -27,7 +25,6 @@ def crash_after_write(write, crash_batch=CRASH_BATCH):
         if int(batch_id) == int(crash_batch):
             raise InjectedCrash(f"injected crash after the sink, batch {batch_id}")
     return run
-
 
 def run_hourly(spark, incoming, checkpoint, write):
     """Chapter 29's query H on incoming/ with checkpoint and foreachBatch(write); availableNow, update mode.
@@ -46,7 +43,6 @@ def run_hourly(spark, incoming, checkpoint, write):
             q.stop()
     return list(q.recentProgress), error
 
-
 def log_facts(rows):
     """(batch_ids, rows_per_batch, duplicate_keys) over collected update-log rows: the sorted distinct batch IDs, the
     row count of each, and len(keys) - len(set(keys)) over (batch_id, hour_start_utc, facility_code, status)."""
@@ -54,18 +50,15 @@ def log_facts(rows):
     ids = sorted(set(k[0] for k in keys))
     return ids, [sum(1 for k in keys if k[0] == i) for i in ids], len(keys) - len(set(keys))
 
-
 def uncommitted(census):
     """The batch IDs in census["offsets"] and not in census["commits"], sorted."""
     return sorted(set(census["offsets"]) - set(census["commits"]))
-
 
 def offset_watermark(checkpoint, batch_id):
     """batchWatermarkMs (int) from the JSON object on line 2 of offsets/<batch_id>."""
     with open(os.path.join(checkpoint, "offsets", str(batch_id)), encoding="utf-8") as fh:
         lines = fh.read().splitlines()
     return int(json.loads(lines[1])["batchWatermarkMs"])
-
 
 def state_versions(checkpoint):
     """{operator: sorted versions} from the <n>.delta file names in partition 0 of each operator ({} if no state)."""
@@ -79,7 +72,6 @@ def state_versions(checkpoint):
             out[int(op)] = sorted(int(n[:-len(".delta")]) for n in os.listdir(part0)
                                   if n.endswith(".delta") and n[:-len(".delta")].isdigit())
     return out
-
 
 def replay_report(live, replay):
     """Full outer join of two hourly tables on (hour_local, facility_code, status), live_events and replay_events

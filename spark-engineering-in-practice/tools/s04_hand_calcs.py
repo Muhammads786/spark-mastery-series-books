@@ -5,7 +5,7 @@ chapters' own rules (derivation A of the fixtures-and-derivations document) and
 compares each with the value the chapter (or that document) states. Independent
 of Spark: it confirms the fixtures and the arithmetic, not Spark's behaviour.
     python tools/s04_hand_calcs.py ch17|ch18
-Exit 0 when every value matches, 1 otherwise (report-before-change: a mismatch
+Exit 0 when every value matches, 1 otherwise (printed difference: a mismatch
 is reported, never "fixed" by changing an expected value).
 """
 import json
@@ -20,17 +20,14 @@ FILES17 = {"normal": "visit-documents.jsonl", "mutation": "visit-documents-mutat
 CENT = D("0.01")
 RESULTS = []
 
-
 def check(label, got, want):
     ok = got == want
     RESULTS.append(ok)
     print("%s %s: %s%s" % ("MATCH" if ok else "DIFFERS", label, got, "" if ok else " (chapter: %s)" % (want,)))
 
-
 def docs17(mode):
     with open(os.path.join(D17, FILES17[mode]), encoding="utf-8") as fh:
         return [json.loads(line, parse_float=D) for line in fh]
-
 
 def reason17(doc, rule1="isnull", rule2="isnull"):
     """The ordered when of split_quarantine, with SQL three-valued logic (None = unknown)."""
@@ -47,7 +44,6 @@ def reason17(doc, rule1="isnull", rule2="isnull"):
         return "cancelled_with_items"
     return None
 
-
 def split17(docs, **kw):
     kept, q = [], {}
     for d in docs:
@@ -58,13 +54,11 @@ def split17(docs, **kw):
             q[d["visit_id"]] = r
     return kept, q
 
-
 def visits17(kept):
     return [{"visit_id": d["visit_id"], "facility_code": d["facility_code"], "visit_date": d["visit_date"],
              "status": d["status"], "patient_id": (d.get("patient") or {}).get("patient_id"),
              "postcode": (d.get("patient") or {}).get("postcode"),
              "item_count": None if d.get("items") is None else len(d["items"])} for d in kept]
-
 
 def lines17(docs, outer=False):
     out = []
@@ -81,11 +75,9 @@ def lines17(docs, outer=False):
                         "unit_fee": fee, "line_amount": amt})
     return out
 
-
 def ssum(vals):
     vals = [v for v in vals if v is not None]
     return sum(vals) if vals else None
-
 
 def daily17(vis, lin, how="two_grain"):
     """key -> (visits, cancelled, lines, billed) under each way of building the report."""
@@ -121,10 +113,8 @@ def daily17(vis, lin, how="two_grain"):
                     ssum(l["line_amount"] for _, l in rows if l) or D("0.00"))
     return t
 
-
 def totals(t):
     return tuple(sum(v[i] for v in t.values()) for i in range(4))
-
 
 def first_w2(t, ref):
     names = ("visits", "cancelled", "lines", "billed")
@@ -135,7 +125,6 @@ def first_w2(t, ref):
             if t[k][i] != ref[k][i]:
                 return "%s %s %s=%s expected %s" % (k[0], k[1], n, t[k][i], ref[k][i])
     return None
-
 
 def ch17():
     docs = docs17("normal")
@@ -266,7 +255,6 @@ def ch17():
     check("ch17 3g null-or-absent / absent only", (sorted(d["visit_id"] for d in docs if d.get("items") is None),
                                                    absent), (["V17-9001", "V17-9002"], ["V17-9002"]))
 
-
 def reason18(d, eqnull=False):
     it = d.get("items")
     if it is None:
@@ -278,7 +266,6 @@ def reason18(d, eqnull=False):
     if d["status"] == "cancelled" and len(it) > 0:
         return "cancelled_with_items"
     return None
-
 
 def report18(docs, first="2026-05-04", last="2026-05-10", coalesce_q=True, inner_q=False, eqnull=False,
              vday_from_docs=False, cancelled_star=False, last_exclusive=False, vday_from_lines=False):
@@ -312,7 +299,6 @@ def report18(docs, first="2026-05-04", last="2026-05-10", coalesce_q=True, inner
         out.append((k[0], k[1], v[k][0], v[k][1], v[k][2], lsum.get(k, D("0.00")), q.get(k, 0 if coalesce_q else None)))
     return out
 
-
 def sqlite18(path, first="2026-05-04", last="2026-05-10"):
     """Derivation (B): REPORT_SQL translated line for line to SQLite JSON1, money in integer cents."""
     import sqlite3
@@ -344,16 +330,13 @@ def sqlite18(path, first="2026-05-04", last="2026-05-10"):
     where v.visit_date between ? and ? order by 1,2"""
     return [(a, b, c_, d, e, (D(f) / 100).quantize(CENT), g) for a, b, c_, d, e, f, g in c.execute(sql, (first, last))]
 
-
 def mdiff(a, b):
     ca, cb = Counter(a), Counter(b)
     return sum((ca - cb).values()), sum((cb - ca).values())
 
-
 def tot18(r):
     return (len(r), sum(x[2] for x in r), sum(x[3] for x in r), sum((x[4] or 0) for x in r),
             sum((x[5] for x in r), D("0.00")), sum((x[6] or 0) for x in r))
-
 
 def ch18():
     want = [("HX-BLK", "2026-05-04", 72, 3, 177, "11056.55", 0), ("HX-BLK", "2026-05-05", 71, 4, 174, "11146.05", 0),
@@ -438,7 +421,6 @@ def ch18():
           (mdiff(n, sw), sw[0], sum(1 for x in n if x[3] == x[4])),
           ((21, 21), ("HX-BLK", "2026-05-04", 72, 177, 3, D("11056.55"), 0), 0))
 
-
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in CHAPTERS:
         sys.stderr.write("usage: s04_hand_calcs.py %s\n" % "|".join(CHAPTERS))
@@ -446,7 +428,6 @@ def main():
     globals()[sys.argv[1]]()
     print("HAND CALCS %s: %d of %d match the chapter" % ("OK" if all(RESULTS) else "DIFFER", sum(RESULTS), len(RESULTS)))
     return 0 if all(RESULTS) else 1
-
 
 CHAPTERS = ("ch17", "ch18")
 

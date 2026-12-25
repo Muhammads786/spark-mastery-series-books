@@ -1,7 +1,7 @@
 # labs/ch02/guided_cancelled.py
 # Scratch copy of healix_first_app.py for Chapter 2 Part 4 guided practice:
 # S8, S9 and S10 deleted (nothing is written); G1-G5 added after S7.
-# Chapter 2: appointment records by facility (b1-hx-ch02-ex01 spec v2.1).
+# Chapter 2: appointment records by facility.
 # Run from the workspace root:
 #   python labs/ch02/healix_first_app.py            normal run (10 inline rows)
 #   python labs/ch02/healix_first_app.py --empty    empty-input verification run

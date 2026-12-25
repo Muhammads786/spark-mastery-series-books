@@ -24,11 +24,9 @@ DOC_SCHEMA = StructType([
     StructField("items", ArrayType(ITEM_SCHEMA)),
 ])
 
-
 def read_documents(spark, path):
     """The declared nested schema and FAILFAST; no other option (fields are matched by name)."""
     return spark.read.schema(DOC_SCHEMA).option("mode", "FAILFAST").json(path)
-
 
 def split_quarantine(raw):
     """Return (kept, quarantine): one reason per document from an ordered when, first match wins."""
@@ -41,13 +39,11 @@ def split_quarantine(raw):
     quarantine = flagged.filter(F.col("reason").isNotNull()).select("visit_id", "reason")
     return kept, quarantine
 
-
 def visits(kept):
     """One row per kept document, no flattening; item_count = size(items)."""
     return kept.select("visit_id", "facility_code", "visit_date", "status",
                        F.col("patient.patient_id").alias("patient_id"), F.col("patient.postcode").alias("postcode"),
                        F.size("items").alias("item_count"))
-
 
 def lines(kept):
     """One row per billed line: explode (a document with an empty list has no line)."""
@@ -55,7 +51,6 @@ def lines(kept):
             .select("visit_id", "facility_code", "visit_date", "item.line_no", "item.service_code", "item.qty",
                     "item.unit_fee",
                     (F.col("item.qty") * F.col("item.unit_fee")).cast("decimal(9,2)").alias("line_amount")))
-
 
 def daily(visits_df, lines_df):
     """Each grain aggregated to (facility_code, visit_date) first, then left-joined from the visits side."""

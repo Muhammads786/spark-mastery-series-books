@@ -27,17 +27,14 @@ from datetime import datetime, timezone
 OUT = os.path.join("labs", "ch15", "scratch", "ra")
 HEADER = "appointment_id,status,status_changed_at_utc,source_sequence,source_system\n"
 
-
 def classes(exc):
     return ", ".join(dict.fromkeys(re.findall(r"\[([A-Z][A-Z_]+(?:\.[A-Z_]+)*)\]", str(exc)))) or "-"
-
 
 def plan_text(df):
     buf = io.StringIO()
     with redirect_stdout(buf):
         df.explain(mode="formatted")
     return buf.getvalue()
-
 
 def main():
     for rel in ("labs/ch15", "labs/ch12", "labs/ch11"):
@@ -131,7 +128,6 @@ def main():
     finally:
         spark.stop()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

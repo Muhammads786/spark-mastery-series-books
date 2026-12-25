@@ -18,24 +18,19 @@ HB = [("E32-0011", "HX-BLK", "attended", D + "07:59:59Z", D + "08:05:00Z"),
 LD = [("E32-0021", "HX-CBD", "rescheduled", D + "13:59:59Z", D + "14:05:00Z"),
       ("E32-0022", "HX-CBD", "rescheduled", D + "14:00:00Z", D + "14:05:00Z")]
 
-
 def labelled(df):
     return sorted(tuple(r) for r in df.select("hour_local", "facility_code", "status", "events").collect())
-
 
 def test_first_delivery_keeps_earliest(events):
     df = events(FD)
     assert first_delivery(df).count() == 3
 
-
 def test_hourly_counts_hour_boundary(events):
     got = labelled(hourly_counts(events(HB)))
     assert len(got) == 3 and sum(r[3] for r in got) == 4
 
-
 def test_hourly_counts_local_date(events):
     assert len(labelled(hourly_counts(events(LD)))) == 2
-
 
 def test_hourly_counts_schema(events):
     fields = [(f.name, f.dataType.simpleString()) for f in hourly_counts(events(HB)).schema.fields]

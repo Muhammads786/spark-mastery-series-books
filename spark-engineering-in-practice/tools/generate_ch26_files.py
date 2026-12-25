@@ -4,7 +4,7 @@ The 30 daily extracts daily/appointments-2026-04-<dd>.csv (day d has 36 + 3 * ((
 numbered n = 1 ... 1356 across the month) and appointments-2026-04-17-mutation.csv (the 17 April file with the
 facility_code of its fifth record, A26-0731, emptied). Each file's records, bytes and SHA-256, and the list digest
 of the 30 daily files, are checked against Section 26.3 and B10-CH26-v1-fixtures-and-derivations.md; a mismatch
-exits 1 (report-before-change).
+exits 1 (printed difference).
     python tools/generate_ch26_files.py
 """
 import hashlib
@@ -54,7 +54,6 @@ EXPECTED_MUTATION = (39, 3337, "edcfee3ef25dd82791f35b44685bd1fedca3c547ddaaf249
 LIST_DIGEST = "0542571cda2837012cf1c6a605c2606704f8bb5130f97ad9f118ed5aa0639eec"
 TOTAL_RECORDS, TOTAL_BYTES = 1356, 115617
 
-
 def status(n):
     if n % 11 == 0:
         return "cancelled"
@@ -63,7 +62,6 @@ def status(n):
     if n % 13 == 0:
         return "rescheduled"
     return "attended"
-
 
 def daily_records():
     """{day: [record fields]} by the rule of Section 26.3."""
@@ -81,21 +79,17 @@ def daily_records():
         out[d] = rows
     return out
 
-
 def text_of(rows):
     return HEADER + "\n" + "".join(",".join(r) + "\n" for r in rows)
-
 
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def check(path, want):
     with open(path, "rb") as fh:
@@ -106,7 +100,6 @@ def check(path, want):
     if not ok:
         print("    expected records=%d bytes=%d sha256=%s" % want)
     return ok
-
 
 def main():
     days = daily_records()
@@ -130,9 +123,8 @@ def main():
         print("MISMATCH daily totals: expected records %d bytes %d digest %s" % (TOTAL_RECORDS, TOTAL_BYTES,
                                                                                LIST_DIGEST))
         ok = False
-    print("FIXTURE OK" if ok else "FIXTURE MISMATCH (report-before-change; nothing changed)")
+    print("FIXTURE OK" if ok else "FIXTURE MISMATCH (nothing changed)")
     return 0 if ok else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

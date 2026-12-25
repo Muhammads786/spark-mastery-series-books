@@ -14,7 +14,6 @@ import sys
 
 PREDICTED = {"3a !=": 1680, "3a isNull() | !=": 2241, "3a ~eqNullSafe": 2241, "3g ~isin(HX-BNE, None)": 0}
 
-
 def main():
     sys.path.insert(1, os.path.abspath("labs/ch16"))
     from sessions import parse_times, read_facilities, read_sessions, split_quarantine
@@ -46,7 +45,6 @@ def main():
         spark.stop()
     print("NULLS AS PREDICTED" if not bad else "NULLS DIFFER: %s" % ", ".join(bad))
     return 0 if not bad else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

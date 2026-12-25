@@ -17,7 +17,6 @@ import urllib.request
 
 from spark_ui_capture import app_id_of, rest_json, save_text, screenshot
 
-
 def text_html(path, title, blocks):
     """Write a terminal-style page: each (command, output) block as a prompt line and its output."""
     body = "".join("<div style='margin-bottom:14px'><span style='color:#7ec699'>$ %s</span>\n%s</div>" % (
@@ -28,14 +27,12 @@ def text_html(path, title, blocks):
     save_text(path, text)
     return path
 
-
 def capture_text(out_dir, box, name, caption, blocks):
     page = text_html(os.path.join(out_dir, "%s-%s.html" % (box, name)), "%s %s" % (box, caption), blocks)
     return screenshot([{"url": "file://" + os.path.abspath(page), "path": os.path.join(out_dir, "%s-%s.png" % (box, name)),
                         "actions": [("wait_ms", 300)],
                         "caption": "%s %s: rendered from the commands' output (no terminal window in Colab) [observed]."
                                    % (box, caption)}])
-
 
 def streaming_runs(ui_url, timeout=5.0):
     """The finished query runs listed on the Structured Streaming tab: (name, status, id, run_id, start), oldest first.
@@ -49,7 +46,6 @@ def streaming_runs(ui_url, timeout=5.0):
         if len(cells) >= 5 and re.fullmatch(r"[0-9a-f-]{36}", cells[3]):
             runs.append(tuple(cells[:5]))
     return sorted(runs, key=lambda r: r[4]), text
-
 
 def capture(ui_url, out_dir, prefix, box, streams=(), groups=()):
     """streams: (shot name, query name, index among its runs oldest first, caption); groups: (label, job group, caption)."""

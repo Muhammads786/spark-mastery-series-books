@@ -27,7 +27,6 @@ SYDNEY_LD = """    zones = facilities.select("facility_code", "timezone")
               .drop("timezone"))
 """
 
-
 def fixed_ld(hours_expr):
     return """    zones = facilities.select("facility_code", "timezone")
     hours = %s
@@ -35,7 +34,6 @@ def fixed_ld(hours_expr):
               .withColumn("local_date", F.to_date((F.col("scheduled_start_utc").cast("long") + hours * 3600).cast("timestamp")))
               .drop("timezone"))
 """ % hours_expr
-
 
 FIXED_LD = fixed_ld('F.when(F.col("timezone") == "Australia/Sydney", 11).otherwise(10)')
 TEN_LD = fixed_ld("F.lit(10)")
@@ -76,11 +74,9 @@ VARIANTS = {
     "x2n3": (STARTER, [(FIXED_LD, SYDNEY_LD)]),
 }
 
-
 def sha(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def replace_once(path, old, new):
     with open(path, encoding="utf-8") as fh:
@@ -93,14 +89,12 @@ def replace_once(path, old, new):
         fh.write(new_text)
     sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True), path, path + " (scratch)"))
 
-
 def make_starter():
     os.makedirs(os.path.dirname(STARTER), exist_ok=True)
     shutil.copyfile(JOB, STARTER)
     replace_once(STARTER, REF_LD, FIXED_LD)
     replace_once(STARTER, '"""Adds local_date (date): the clinic\'s own named zone, row by row."""', '"""Adds local_date (date)."""')
     print("STARTER %s sha256 %s" % (STARTER, sha(STARTER)))
-
 
 def main(v):
     if v == "make-starter":
@@ -125,7 +119,6 @@ def main(v):
     replace_once(verifier, 'LAB = pathlib.Path("labs/ch34")', 'LAB = pathlib.Path("%s")' % dst)
     for p in (job, verifier):
         print("SCRATCH %s sha256 %s" % (p, sha(p)))
-
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "")

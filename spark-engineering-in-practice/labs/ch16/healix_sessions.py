@@ -1,8 +1,7 @@
 """Healix Chapter 16: every session on the right local day, in the right place.
 
-Exercise b1-hx-ch16-ex01 (spec v2), chapter Draft v2 Section 16.4.2 (S1-S11).
-Wave 2 session S03 pack (Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch16-ex01, chapter Draft v2 Section 16.4.2 (S1-S11).
+Chapter listing.
 
 Run from the workspace root. The application imports your module
 labs/ch16/sessions.py and the Chapter 11 count_records after the arguments are read:
@@ -34,11 +33,9 @@ EXPECTED_SESSIONS = ("struct<session_id:string,report_key:string,channel:string,
 EXPECTED_DAILY = "struct<report_key:string,local_date:date,sessions:bigint,ended:bigint,open:bigint,minutes:bigint>"
 EXPECTED_QUARANTINE = "struct<session_id:string,reason:string>"
 
-
 def utc_s(text):
     """Seconds since 1970-01-01 00:00 UTC of 'YYYY-MM-DD HH:MM' read as UTC (explicit UTC zone)."""
     return int(datetime.strptime(text, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc).timestamp())
-
 
 QUARANTINE = {"S16-9002": "bad_time", "S16-9003": "bad_time", "S16-9004": "bad_time",
               "S16-9005": "ends_before_start", "S16-9006": "ends_before_start",
@@ -128,7 +125,6 @@ CHECK_ORDER = ["V0", "B1", "S1", "S2", "S3", "Q1", "N1", "N2", "T1", "T2", "T3",
                "X1", "X3"]
 USAGE = "usage: healix_sessions.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -146,7 +142,6 @@ def parse_args(argv):
         else:
             return None
     return (mode or "normal", pause)
-
 
 class Checks:
     def __init__(self):
@@ -166,7 +161,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -175,26 +169,21 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def show(v):
     return "null" if v is None else str(v)
-
 
 def iso_utc(seconds):
     """Display only: the UTC instant of seconds since the epoch, written ...Z."""
     return datetime.fromtimestamp(seconds, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-
 def local_hm(seconds, offset_min):
     """Display only: the local wall clock (HH:MM) of an instant at the row's own offset."""
     return datetime.fromtimestamp(seconds + offset_min * 60, tz=timezone.utc).strftime("%H:%M")
-
 
 def expected_named(sid):
     rk, utc, ld, off, dur = NAMED[sid]
     return {"report_key": rk, "started_s": utc_s(utc), "local_date": date.fromisoformat(ld), "utc_offset_min": off,
             "duration_min": dur}
-
 
 def judge_named(by_id, sid, want):
     rows = by_id.get(sid, [])
@@ -206,7 +195,6 @@ def judge_named(by_id, sid, want):
         if rows[0][col] != want[col]:
             return "%s %s=%s expected %s" % (sid, col, show(rows[0][col]), show(want[col]))
     return None
-
 
 def judge_table(rows, expected):
     """First difference of a collected daily table from an expected one, in key order; None when equal."""
@@ -225,7 +213,6 @@ def judge_table(rows, expected):
     if extra:
         return "unexpected key %s %s" % extra[0]
     return None
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -735,7 +722,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

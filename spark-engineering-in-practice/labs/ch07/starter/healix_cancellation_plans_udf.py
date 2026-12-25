@@ -57,7 +57,6 @@ LABELS = [
 ]
 GROUP = {lab: (gid, desc) for lab, gid, desc in LABELS}
 
-
 def p3_recognition(text):
     """BR-6a: return (None, details) when recognised, else (letter, None). details = [(n, name, block_lines)]."""
     if not text.strip():
@@ -84,11 +83,9 @@ def p3_recognition(text):
         return "d", None
     return None, details
 
-
 def one_line(block, prefix):
     found = [l for l in block if l.startswith(prefix)]
     return found[0] if len(found) == 1 else (None if not found else "MANY")
-
 
 # S2 Arguments (before Spark starts)
 args = sys.argv[1:]

@@ -101,11 +101,9 @@ VARIANTS = {
 SCHEDULE_SRC = "output/ch33/normal/schedules/ok.toml"
 SCHEDULE_DST = "labs/ch33-scratch/schedule.toml"
 
-
 def sha(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def replace_once(path, old, new):
     with open(path, encoding="utf-8") as fh:
@@ -118,13 +116,11 @@ def replace_once(path, old, new):
         fh.write(new_text)
     sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True), path, path + " (scratch)"))
 
-
 def make_starter():
     """The ex02 starter from the reference runner (used once, when the pack was built)."""
     shutil.copyfile(RUNNER, STARTER)
     replace_once(STARTER, FINALLY, SUCCESS_ONLY)
     print("STARTER %s sha256 %s" % (STARTER, sha(STARTER)))
-
 
 def main(v):
     if v == "make-starter":
@@ -155,7 +151,6 @@ def main(v):
         replace_once(verifier, old, new)
     for p in (runner, verifier):
         print("SCRATCH %s sha256 %s" % (p, sha(p)))
-
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "")

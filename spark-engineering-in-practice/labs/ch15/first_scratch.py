@@ -12,7 +12,6 @@ Exit 0 (the counts are observations, not predictions), 1 only when the script it
 import os
 import sys
 
-
 def main():
     for rel in ("labs/ch15",):
         sys.path.insert(1, os.path.abspath(rel))
@@ -42,7 +41,6 @@ def main():
     finally:
         spark.stop()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

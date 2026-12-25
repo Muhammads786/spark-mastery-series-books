@@ -1,8 +1,7 @@
 """Healix Chapter 19: every record accounted for, and nothing published that failed the gate.
 
-Exercise b1-hx-ch19-ex01 (spec v3), chapter Draft v2 Section 19.4.2 (S1-S11).
-Wave 2 session S05 pack (Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch19-ex01, chapter Draft v2 Section 19.4.2 (S1-S11).
+Chapter listing.
 
 Run from the workspace root. The application imports your module
 labs/ch19/validate.py after the arguments are read:
@@ -91,7 +90,6 @@ CHECK_ORDER = ["G0", "V0", "B1", "S1", "S2", "Q1", "J1", "K1", "N1", "W1", "R1",
                "M1", "X1", "X3"]
 USAGE = "usage: healix_validate.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -110,13 +108,11 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 # S3 Input count without Spark ---------------------------------------------------
 def count_records(path):
     """The number of newline-terminated lines after the header, without Spark."""
     with open(path, "rb") as fh:
         return max(fh.read().count(b"\n") - 1, 0)
-
 
 class Checks:
     def __init__(self):
@@ -136,7 +132,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -145,14 +140,11 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def show(v):
     return "null" if v is None else str(v)
 
-
 def show_list(v):
     return "null" if v is None else "[%s]" % ", ".join(show(x) for x in v)
-
 
 def gate_text(reasons, threshold_pct):
     """The GATE CLOSED line: the threshold reason in words, the others as their check names."""
@@ -161,7 +153,6 @@ def gate_text(reasons, threshold_pct):
         m = re.fullmatch(r"threshold (\d+) of (\d+)", r)
         out.append("rejected %s of %s exceeds %d%%" % (m.group(1), m.group(2), threshold_pct) if m else r)
     return ", ".join(out)
-
 
 def judge_named(found):
     """J1: found[id] = {output: [row dicts]}. First difference in ID order, or None."""
@@ -196,7 +187,6 @@ def judge_named(found):
                         return "%s reasons=%s expected %s" % (aid, show_list(v), show_list(w))
                     return "%s %s=%s expected %s" % (aid, col, show(v), w)
     return None
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -758,7 +748,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

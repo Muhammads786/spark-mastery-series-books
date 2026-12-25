@@ -57,7 +57,6 @@ HOURLY_TABLE = ('    latest = Window.partitionBy("hour_start_utc", "facility_cod
 LOCAL_LABEL = '                    F.date_format(F.from_utc_timestamp(F.col("w.start"), zone[F.col("facility_code")]),\n'
 WINDOW = '    w = F.window("event_time_utc", "1 hour")\n'
 
-
 def v0(wm=None, single=False):
     new = V0_REF
     if single:
@@ -66,10 +65,8 @@ def v0(wm=None, single=False):
         new = new.replace('"2 hours"', '"%s"' % wm)
     return [(V0_REF, new.replace("}\n", "}  # scratch: expected values changed here only\n"))]
 
-
 def single():
     return [(UI_CONF, SINGLE_CONF)] + v0(single=True)
-
 
 def variants():
     """name -> (what it shows, module base, app edits, eventtime edits, streaming edits)."""
@@ -119,11 +116,9 @@ def variants():
                                              '                   .agg(F.sum("events").alias("events")))  # ex02 n3\n')], []),
     }
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply_edits(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -137,12 +132,10 @@ def apply_edits(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def main(argv):
     table = variants()
@@ -169,7 +162,6 @@ def main(argv):
         write(out, after)
     print("run: python %s [--empty | --mutation] [--pause]" % os.path.join(out_dir, "healix_late.py"))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

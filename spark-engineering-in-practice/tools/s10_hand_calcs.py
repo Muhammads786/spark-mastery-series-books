@@ -1,6 +1,6 @@
 """Chapter 34 hand calculations: derivation A of docs/review/B12-CH34-v1-fixtures-and-derivations.md (plain Python,
 zoneinfo and decimal; no Spark), run on the generated files and compared with the chapter and the specifications.
-Every line prints MATCH or DIFFERS; exit 1 if any differs (report-before-change: nothing is changed).
+Every line prints MATCH or DIFFERS; exit 1 if any differs (printed difference: nothing is changed).
     python tools/s10_hand_calcs.py ch34
 """
 import datetime as dt, hashlib, json, os, re, sys
@@ -102,7 +102,6 @@ def run(files, week_start, ld="zone", latest_by="sequence", quarantine=True, zer
 def files(sub):
     return sorted("%s/%s/%s" % (D, sub, f) for f in os.listdir("%s/%s" % (D, sub)))
 
-
 PR, DF = files("practice"), files("holdout")
 MUT = [p for p in PR if not p.endswith("2026-04-02.csv")] + files("practice-mutation")
 EMPTY = [D + "/extract-empty.csv"]
@@ -111,13 +110,11 @@ ZPROBE = [("Z-01", "HX-CBD", "2026-10-03T13:30:00Z"), ("Z-02", "HX-CBD", "2026-1
 Z_EXPECT = ["2026-10-03", "2026-10-05", "2026-10-04", "2027-01-01", "2026-07-01", "2026-12-31"]
 bad = []
 
-
 def check(name, got, want):
     ok = got == want
     print("HAND %s %s" % (name, "MATCH" if ok else "DIFFERS: got %r expected %r" % (got, want)))
     if not ok:
         bad.append(name)
-
 
 def main():
     p, h, e, m = run(PR, "2026-03-30"), run(DF, "2026-04-06"), run(EMPTY, "2026-03-30"), run(MUT, "2026-03-30")
@@ -161,7 +158,6 @@ def main():
     check("tie-18.75", ("HX-BLK", 6, 32) in TIES, True)
     print("HAND SUMMARY differs: %s" % (bad or "none"))
     return 1 if bad else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

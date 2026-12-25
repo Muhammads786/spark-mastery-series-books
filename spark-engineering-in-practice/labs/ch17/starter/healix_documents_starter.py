@@ -1,8 +1,7 @@
 """Healix Chapter 17: one document per visit, and the cancelled visits that must not vanish.
 
-Exercise b1-hx-ch17-ex01 (spec v2), chapter Draft v2 Section 17.4.2 (S1-S11).
-Wave 2 session S04 pack (Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch17-ex01, chapter Draft v2 Section 17.4.2 (S1-S11).
+Chapter listing.
 
 Run from the workspace root. The application imports your module
 labs/ch17/documents.py after the arguments are read:
@@ -104,7 +103,6 @@ CHECK_ORDER = ["V0", "B1", "S1", "S2", "S3", "S4", "Q1", "N1", "K1", "J1", "W1",
                "X1", "X3"]
 USAGE = "usage: healix_documents.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -123,13 +121,11 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 # S3 Input count without Spark ---------------------------------------------------
 def count_lines(path):
     """The number of newline-terminated lines (one JSON document each; no header), without Spark."""
     with open(path, "rb") as fh:
         return fh.read().count(b"\n")
-
 
 class Checks:
     def __init__(self):
@@ -149,7 +145,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -158,15 +153,12 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def show(v):
     return "null" if v is None else str(v)
-
 
 def want_row(values):
     v, c, n, b = values
     return (v, c, n, Decimal(b))
-
 
 def judge_table(rows, expected):
     """First difference of a collected daily table from an expected one, in key order; None when equal."""
@@ -183,7 +175,6 @@ def judge_table(rows, expected):
     if extra:
         return "unexpected key %s %s" % extra[0]
     return None
-
 
 def judge_named(visits_by_id, lines_by_id):
     """J1: the first difference of the named visits and their lines from the table, in ID order."""
@@ -206,7 +197,6 @@ def judge_named(visits_by_id, lines_by_id):
                 if r[col] != w:
                     return "%s line %s %s=%s expected %s" % (vid, show(r["line_no"]), col, show(r[col]), w)
     return None
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -677,7 +667,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

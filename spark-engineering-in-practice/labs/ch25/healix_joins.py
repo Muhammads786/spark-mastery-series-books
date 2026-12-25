@@ -1,9 +1,9 @@
 """Chapter 25 application: one hot key, three joins, and the evidence that every appointment was counted once.
 
-Verified listing for b1-hx-ch25-ex01 (spec v2), chapter Section 25.4.2 (S1-S10). Run from the
+Verified listing for b1-hx-ch25-ex01 , chapter Section 25.4.2 (S1-S10). Run from the
 workspace root:
     python labs/ch25/healix_joins.py [--empty | --mutation] [--pause]
-Writes no files (AMB-HX-142): its output is what it prints (counts only).
+Writes no files: its output is what it prints (counts only).
 Exit 0 OK (mutation: the planted orphan found), 1 FAIL, 2 bad arguments, 3 INCONCLUSIVE.
 """
 import contextlib
@@ -70,7 +70,6 @@ BUSINESS = ("R1", "R2", "D1", "K1", "B1", "B2", "B3", "J1")
 SQL_DEADLINE_S, SQL_POLL_S = 30.0, 0.5
 USAGE = "usage: healix_joins.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -------------------------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -88,11 +87,9 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 def count_records(path):
     with open(path, "rb") as fh:
         return max(fh.read().count(b"\n") - 1, 0)
-
 
 class Checks:
     def __init__(self):
@@ -115,15 +112,12 @@ class Checks:
     def first(self, cid, reasons, ok_text=""):
         self.put(cid, *(("FAIL", reasons[0]) if reasons else ("PASS", ok_text)))
 
-
 class RestMissing(Exception):
     """A REST object, field or value the check needs is missing or malformed (INCONCLUSIVE, never PASS)."""
-
 
 def get_json(url):
     with urllib.request.urlopen(url, timeout=5) as resp:
         return json.loads(resp.read().decode("utf-8"))
-
 
 def hash_arguments(text):
     """The Arguments lines of the blocks named exactly Exchange whose Arguments begin hashpartitioning(."""
@@ -135,16 +129,13 @@ def hash_arguments(text):
             out.append(line[len("Arguments: "):])
     return out
 
-
 def hash_keys(argument):
     """'hashpartitioning(facility_code#2, sms_consent#20, 4), ...' -> 'facility_code,sms_consent'."""
     inner = argument[len("hashpartitioning("):].split(")", 1)[0]
     return ",".join(re.sub(r"#\d+$", "", p.strip()) for p in inner.split(",")[:-1])
 
-
 def report_rows(rows):
     return sorted((r["facility_code"], r["sms_consent"], r["appointments"]) for r in rows)
-
 
 def report_exchanges(nodes):
     """The 'shuffle records written' metric text of each node named exactly Exchange, in node order."""
@@ -155,13 +146,11 @@ def report_exchanges(nodes):
             out.append(m[0] if len(m) == 1 else None)
     return out
 
-
 def data_sizes(nodes):
     """Recorded only: the 'data size' metric text of each Exchange and BroadcastExchange node."""
     return ["%s %s" % (n.get("nodeName"), str(x.get("value")).replace("\n", " ")) for n in sorted(nodes, key=lambda n: n.get("nodeId", 0))
             if n.get("nodeName") in ("Exchange", "BroadcastExchange")
             for x in n.get("metrics", []) if x.get("name") == "data size"]
-
 
 def split_exchanges(values, join_values):
     """Remove one occurrence of each expected join value; return (missing join values, the remaining values)."""
@@ -172,7 +161,6 @@ def split_exchanges(values, join_values):
         else:
             missing.append(v)
     return missing, rest
-
 
 def main(argv):
     parsed = parse_args(argv)
@@ -660,7 +648,6 @@ def main(argv):
         return code
     finally:
         spark.stop()
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

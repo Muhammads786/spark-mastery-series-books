@@ -7,10 +7,8 @@ from pathlib import Path
 
 import pytest
 
-
 def utc(text):
     return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-
 
 @pytest.fixture(scope="session")
 def spark():
@@ -24,7 +22,6 @@ def spark():
         yield s
         s.stop()
 
-
 @pytest.fixture
 def events(spark):
     from healix_pipeline.contract import EVENT_SCHEMA
@@ -33,7 +30,6 @@ def events(spark):
         return spark.createDataFrame(
             [(e, "A" + e[1:], f, s, utc(t), int(e[-4:]), utc(m)) for (e, f, s, t, m) in rows], EVENT_SCHEMA)
     return make
-
 
 def pytest_report_header(config):
     import healix_pipeline

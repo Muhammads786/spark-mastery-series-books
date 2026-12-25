@@ -32,27 +32,21 @@ EXPECTED = {
     "delta-2026-03-09-resend.csv": (20, 1780, "2e3224b04a1bf00192ea3d93d296f557737534d67c50c98475af6b588a34ff78"),
 }
 
-
 def z(t):
     return t.strftime("%Y-%m-%dT%H:%M:00Z")
-
 
 def parse(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:00Z")
 
-
 def aid(n):
     return "A20-%04d" % n
-
 
 def facts(data):
     return (data.count(b"\n") - 1, len(data), hashlib.sha256(data).hexdigest())
 
-
 def load(name):
     with open(os.path.join(C20, name), encoding="utf-8") as fh:
         return [ln.split(",") for ln in fh.read().split("\n")[1:-1]]
-
 
 def current(state, rows):
     for r in rows:
@@ -61,10 +55,8 @@ def current(state, rows):
             state[r[0]] = r
     return state
 
-
 def blob(rows):
     return (HEADER + "\n" + "".join(",".join(r) + "\n" for r in rows)).encode("utf-8")
-
 
 def catch_up(state, hist, as07):
     rows = []
@@ -122,7 +114,6 @@ def catch_up(state, hist, as07):
     rows.sort(key=lambda r: (r[0], int(r[5])))
     return rows, late, stale
 
-
 def main():
     bad = 0
     for name, want in CH20.items():
@@ -171,7 +162,6 @@ def main():
     print("out of order: %s" % ", ".join(stale))
     print("FIXTURES OK (5 + 3 files)" if not bad else "FIXTURES DIFFER: %d (stop and report)" % bad)
     return 1 if bad else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

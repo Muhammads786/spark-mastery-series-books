@@ -1,8 +1,7 @@
 """Healix Chapter 21: one table, and a way back (Delta: MERGE and time travel).
 
-Exercise b1-hx-ch21-ex01 (spec v3), chapter Draft v3 Section 21.4.2 (S1-S8).
-Wave 2 session S05 pack (Colab baseline D-143/D-144, Delta variant). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch21-ex01, chapter Draft v3 Section 21.4.2 (S1-S8).
+Chapter listing.
 
 Run from the workspace root. The application imports your module labs/ch21/table.py and your
 Chapter 20 module labs/ch20/apply.py after the arguments are read:
@@ -52,7 +51,7 @@ RERUN = {  # mode -> (start version of an accepted rerun, {batch: counts}); norm
                    "2026-03-07": (0, 0, 0, 0, 38, 2, 0), "2026-03-08": (0, 0, 0, 0, 40, 0, 0),
                    "2026-03-09": (1, 4, 0, 0, 27, 5, 0)}),
     "empty": (1, {"baseline": (0, 0, 0, 0, 500, 0, 0), "2026-03-06": _Z}),
-    # mutation at version 4: not tabulated in Section 21.3; derived by the pack's plain-Python rule (MISMATCHES)
+    # mutation at version 4: not tabulated in Section 21.3; derived by the pack's plain-Python rule ()
     "mutation": (4, {"baseline": (0, 0, 0, 0, 468, 32, 0), "2026-03-06": (0, 0, 0, 0, 38, 2, 0),
                      "2026-03-07": (0, 0, 0, 0, 38, 2, 0), "2026-03-08": (0, 0, 0, 0, 40, 0, 0),
                      "2026-03-09": (1, 3, 9, 15, 2, 5, 2)}),
@@ -124,12 +123,10 @@ CHECK_ORDER = ["G0", "V0", "B1", "S1", "B2", "K2", "Q1", "R1", "G1", "M2", "K1",
 USAGE = "usage: healix_table.py [--empty | --mutation | --recover] [--pause]"
 LABEL_KEY = "spark.databricks.delta.commitInfo.userMetadata"
 
-
 def group_id(label, batch=None):
     if batch is None:
         return "ch21-%s-%s" % (label, SLUG[label])
     return "ch21-%s-%s-%s" % (label, batch, SLUG[label])
-
 
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
@@ -149,12 +146,10 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 def count_records(path):
     """The number of newline-terminated lines after the header, without Spark."""
     with open(path, "rb") as fh:
         return max(fh.read().count(b"\n") - 1, 0)
-
 
 class Checks:
     def __init__(self):
@@ -174,7 +169,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -183,10 +177,8 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def counts_tuple(counts, outcomes):
     return tuple(counts[o] for o in outcomes)
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -226,7 +218,7 @@ def main(argv):
     out_dir = os.path.join(OUTPUT_ROOT, mode)
     table_path = os.path.join(out_dir, "appointments")
     log_path = os.path.join(out_dir, "summary_changes")
-    # Spark is given the absolute path: Delta 4.3.1 refuses a relative location in createIfNotExists (MISMATCHES)
+    # Spark is given the absolute path: Delta 4.3.1 refuses a relative location in createIfNotExists ()
     table_uri = os.path.abspath(table_path)
     checks = Checks()
     n_lines = {}
@@ -1138,7 +1130,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

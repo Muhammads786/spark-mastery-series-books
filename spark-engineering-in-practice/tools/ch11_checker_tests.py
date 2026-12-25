@@ -10,7 +10,6 @@ import tempfile
 
 LINE = "V11-99999,P,HX-CBD,06/04/2026,10,45.00,0.00,SELF"
 
-
 def main(argv):
     where = argv[0] if argv else os.path.join("labs", "ch11")
     sys.path.insert(0, os.path.abspath(where))
@@ -45,7 +44,6 @@ def main(argv):
         bad += not ok
     print("CHECKER TESTS %s: %d of %d passed" % ("OK" if not bad else "FAILED", len(results) - bad, len(results)))
     return 1 if bad else 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

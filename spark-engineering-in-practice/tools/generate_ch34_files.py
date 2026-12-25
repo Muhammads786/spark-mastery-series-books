@@ -1,6 +1,6 @@
 """Chapter 34 fixture generator: the extracts of chapter Section 34.3, written from the stated rule
 (docs/review/B12-CH34-v1-fixtures-and-derivations.md, section 1) under data/healix/ch34/, then checked by data lines,
-bytes and SHA-256 (the holdout files too). A mismatch stops the pack (exit 1, report-before-change); expected values are
+bytes and SHA-256 (the holdout files too). A mismatch stops the pack (exit 1, printed difference); expected values are
 never regenerated. facilities.csv is Chapter 16's, reused read only (its writer, tools/generate_sessions.py, runs first).
 Run from the workspace root:
 
@@ -97,7 +97,6 @@ EXPECT = {
     "holdout/extract-2026-04-12.csv": (17, 1535, "786e861fe0290c08e80967cef9d9c4b0bb928d2a501bb3e3727f13e7d3ad3f88"),
 }
 
-
 def main():
     """Write the extracts from the rule, then check every file's data lines, bytes and SHA-256 (exit 1 on any mismatch)."""
     P = build("practice")
@@ -122,7 +121,6 @@ def main():
         print("%-45s lines=%d bytes=%d sha256=%s %s" % (rel, got[0], got[1], got[2], "MATCH" if ok else "MISMATCH expected %r" % ((lines, size, sha),)))
     print("FIXTURES %d files, %d mismatches" % (len(EXPECT), bad))
     return 1 if bad else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -3,7 +3,7 @@
 Copies data/healix/ch08/{appointments.csv, appointments_empty.csv, facilities.csv}
 into data/healix/ch09/ and checks each copy's size and SHA-256 against the values
 fixed in chapter 9 Section 9.3 and b1-hx-ch09-ex01 v2 section 4. A copy whose
-checksum differs stops the pack (exit 1, report-before-change); expected values
+checksum differs stops the pack (exit 1, printed difference); expected values
 are never regenerated. Run from the workspace root after the Chapter 8 generator:
 
     python data/healix/ch09/copy_from_ch08.py
@@ -21,7 +21,6 @@ EXPECTED = {
     "facilities.csv": (177, "d9d81c772b5562e0eb1836b59398242300d89695356d9ce70a31d6f1a4e04af5"),
 }
 
-
 def main():
     os.makedirs(DST, exist_ok=True)
     bad = 0
@@ -36,10 +35,9 @@ def main():
         print("%s %s bytes=%d sha256=%s expected_bytes=%d expected_sha256=%s"
               % ("MATCH" if ok else "MISMATCH", dst, got[0], got[1], size, sha))
     if bad:
-        print("FIXTURE MISMATCH: stop and report (report-before-change); nothing was changed")
+        print("FIXTURE MISMATCH: stop and report (printed difference); nothing was changed")
         return 1
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

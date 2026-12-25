@@ -23,10 +23,8 @@ PLANS = os.path.join("labs", "ch19", "scratch", "ra")
 TS = "yyyy-MM-dd'T'HH:mm:ssX"
 HEADER = ",".join(FIELDS)
 
-
 def classes(exc):
     return ", ".join(dict.fromkeys(re.findall(r"\[([A-Z][A-Z_]+(?:\.[A-Z_]+)*)\]", str(exc)))) or "-"
-
 
 def state(exc):
     try:
@@ -34,13 +32,11 @@ def state(exc):
     except Exception:
         return "-"
 
-
 def plan_of(df):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         df.explain("formatted")
     return buf.getvalue()
-
 
 def main():
     shutil.rmtree(RA, ignore_errors=True)
@@ -147,7 +143,6 @@ def main():
         spark.stop()
     print("RA CHECKS RECORDED")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

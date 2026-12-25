@@ -1,4 +1,4 @@
-"""Healix Chapter 11: a colleague's reader (b1-hx-ch11-ex02 starter; spec v1 Section 4).
+"""Healix Chapter 11: a colleague's reader (b1-hx-ch11-ex02 starter; Section 4).
 
 The starter is never edited: copy it to labs/ch11/healix_reader_fixed.py and fix
 the copy. No Spark action and no Python UDF anywhere in this module.
@@ -41,11 +41,9 @@ READER_OPTIONS = {
 FEE_RE = re.compile(r"-?[0-9]{1,6}(\.[0-9]{1,2})?")
 DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
-
 def read_visits(spark, path):
     """Define the read with the declared schema and the options. Runs nothing."""
     return spark.read.schema(VISIT_SCHEMA).options(**READER_OPTIONS).csv(path)
-
 
 def split_visits(parsed):
     """Return (clean, quarantine) from the (cached) parsed DataFrame.
@@ -60,9 +58,8 @@ def split_visits(parsed):
     quarantine = parsed.filter(F.col(CORRUPT).isNotNull()).select(CORRUPT)
     return clean, quarantine
 
-
 def classify(raw_line):
-    """Name the first rule a quarantined raw line breaks (pure Python; AMB-HX-64)."""
+    """Name the first rule a quarantined raw line breaks (pure Python; the chapter rule)."""
     fields = raw_line.split(",")
     if len(fields) != 9:
         return "field_count"
@@ -72,9 +69,8 @@ def classify(raw_line):
         return "visit_date"
     return "unknown"
 
-
 def count_records(path):
-    """Number of newline-terminated lines after the header, counted without Spark (AMB-HX-65)."""
+    """Number of newline-terminated lines after the header, counted without Spark."""
     with open(path, "rb") as fh:
         data = fh.read()
     if not data:

@@ -15,7 +15,6 @@ import sys
 
 DEFECTS = ("d1", "d2", "d3")
 
-
 def load(path):
     path = os.path.abspath(path)
     sys.path.insert(0, os.path.dirname(path))
@@ -25,7 +24,6 @@ def load(path):
     spec.loader.exec_module(module)
     return module
 
-
 def defect_d1(m):
     F, Window = m.F, m.Window
 
@@ -34,7 +32,6 @@ def defect_d1(m):
         return versions.withColumn("_r", F.row_number().over(w)).where("_r = 1").drop("_r")
     m.latest = latest
 
-
 def defect_d2(m):
     F = m.F
 
@@ -42,14 +39,12 @@ def defect_d2(m):
         return df.withColumn("local_date", F.to_date("scheduled_start_utc"))
     m.local_dates = local_dates
 
-
 def defect_d3(m):
     F = m.F
 
     def local_dates(df, facilities):
         return df.withColumn("local_date", F.to_date(F.from_utc_timestamp("scheduled_start_utc", F.lit("Australia/Sydney"))))
     m.local_dates = local_dates
-
 
 def main(argv):
     if len(argv) < 2 or argv[0] not in DEFECTS:
@@ -68,7 +63,6 @@ def main(argv):
     module = load(rest[0])
     globals()["defect_" + d](module)
     return module.main(rest[1:])
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

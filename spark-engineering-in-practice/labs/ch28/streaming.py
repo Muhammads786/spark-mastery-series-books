@@ -21,7 +21,6 @@ EVENT_SCHEMA = T.StructType([
 ])
 EVENT_KEYS = tuple(f.name for f in EVENT_SCHEMA.fields)
 
-
 def check_lines(path):
     """(line_number, unknown_keys, missing_keys) for every line whose keys are not exactly EVENT_KEYS in order.
     A line that is not a JSON object raises ValueError."""
@@ -39,7 +38,6 @@ def check_lines(path):
             bad.append((i, sorted(set(keys) - set(EVENT_KEYS)), sorted(set(EVENT_KEYS) - set(keys))))
     return bad
 
-
 def drop_file(src, incoming, mtime):
     """Copy src to incoming/.<name>.tmp, set its modification time, rename it to incoming/<name>; the final path."""
     name = os.path.basename(src)
@@ -51,7 +49,6 @@ def drop_file(src, incoming, mtime):
     os.replace(tmp, final)
     return final
 
-
 def event_stream(spark, incoming):
     """The file source of Section 28.5.2: explicit schema, one file per micro-batch."""
     return (spark.readStream
@@ -60,18 +57,15 @@ def event_stream(spark, incoming):
             .option("timestampFormat", "yyyy-MM-dd'T'HH:mm:ssXXX")
             .json(incoming))
 
-
 def current_status(events):
     """Each appointment's latest event: max of (event time, source_sequence, status, clinic). Batch or stream."""
     latest = F.max(F.struct("event_time_utc", "source_sequence", "status", "facility_code"))
     return (events.groupBy("appointment_id").agg(latest.alias("l"))
             .select("appointment_id", "l.facility_code", "l.status", "l.event_time_utc", "l.source_sequence"))
 
-
 def status_counts(current):
     """current grouped by clinic and status: appointments = count(lit(1))."""
     return current.groupBy("facility_code", "status").agg(F.count(F.lit(1)).alias("appointments"))
-
 
 def write_current(out):
     """The foreachBatch function: overwrite current/, then counts/ computed from current/ as written."""
@@ -81,12 +75,10 @@ def write_current(out):
         status_counts(spark.read.parquet(f"{out}/current")).write.mode("overwrite").parquet(f"{out}/counts")
     return write
 
-
 def _int_names(d):
     if not os.path.isdir(d):
         return []
     return sorted(int(n) for n in os.listdir(d) if n.isdigit() and os.path.isfile(os.path.join(d, n)))
-
 
 def checkpoint_census(checkpoint):
     """The checkpoint's batch files, distinct source paths and state partition directories (plain Python)."""
@@ -105,7 +97,6 @@ def checkpoint_census(checkpoint):
     return {"offsets": _int_names(os.path.join(checkpoint, "offsets")),
             "commits": _int_names(os.path.join(checkpoint, "commits")),
             "sources": _int_names(sources), "paths": len(paths), "state": parts}
-
 
 def batch_facts(progress):
     """(batchId, numInputRows, numRowsTotal) per progress entry with a batchId; numRowsTotal of the first state

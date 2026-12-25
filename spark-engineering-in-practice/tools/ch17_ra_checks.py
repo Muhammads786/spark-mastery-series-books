@@ -33,10 +33,8 @@ DEFECTS = (("non-numeric-fee", GOOD % (1, '"2026-05-04"', '"abc"')),
            ("fee-out-of-range", GOOD % (2, '"2026-05-04"', "123456.78")),
            ("date-other-format", GOOD % (3, '"04/05/2026"', "48.25")))
 
-
 def classes(exc):
     return ", ".join(dict.fromkeys(re.findall(r"\[([A-Z][A-Z_]+(?:\.[A-Z_]+)*)\]", str(exc)))) or "-"
-
 
 def caused_by(exc):
     seen = []
@@ -45,13 +43,11 @@ def caused_by(exc):
             seen.append(m)
     return " <- ".join(seen) or "-"
 
-
 def plan_text(df):
     buf = io.StringIO()
     with redirect_stdout(buf):
         df.explain(mode="formatted")
     return buf.getvalue()
-
 
 def main():
     sys.path.insert(1, os.path.abspath(os.path.join("labs", "ch17")))
@@ -159,7 +155,6 @@ def main():
     finally:
         spark.stop()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

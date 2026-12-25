@@ -13,19 +13,16 @@ B_HOURS = {"2026-04-07 17:00": 2, "2026-04-07 18:00": 62, "2026-04-07 19:00": 65
            "2026-04-07 21:00": 66, "2026-04-07 22:00": 63, "2026-04-07 23:00": 64, "2026-04-08 00:00": 64,
            "2026-04-08 01:00": 20}
 
-
 def as_dicts(spark, out, collected):
     names = spark.read.parquet(str(out / "hourly_status_counts")).columns   # the table's column names, in order
     assert all(len(t) == len(names) for t in collected)
     return [dict(zip(names, t)) for t in collected]
-
 
 def totals(rows, key):
     out = {}
     for r in rows:
         out[r[key]] = out.get(r[key], 0) + r["events"]
     return out
-
 
 def test_run_b(spark, tmp_path):
     out = tmp_path / "b"
@@ -37,7 +34,6 @@ def test_run_b(spark, tmp_path):
     assert totals(table, "facility_code") == {"HX-BLK": 156, "HX-CBD": 158, "HX-PAR": 158}
     assert sha == B_SHA
     assert hashlib.sha256((out / "run-manifest.json").read_bytes()).hexdigest() == sha
-
 
 def test_run_c(spark, tmp_path):
     out = tmp_path / "c"

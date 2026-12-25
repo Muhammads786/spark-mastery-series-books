@@ -5,7 +5,7 @@ chapters' own rules (derivations A and B of the fixtures-and-derivations documen
 and compares each with the value the chapter (or that document) states. Independent
 of Spark: it confirms the fixtures and the arithmetic, not Spark's behaviour.
     python tools/s05_hand_calcs.py <ch19 | ch20 | ch21 | ch22>
-Exit 0 when every value matches, 1 otherwise (report-before-change: a mismatch
+Exit 0 when every value matches, 1 otherwise (printed difference: a mismatch
 is reported, never "fixed" by changing an expected value).
 """
 import calendar
@@ -18,12 +18,10 @@ from datetime import datetime
 
 RESULTS = []
 
-
 def check(label, got, want):
     ok = got == want
     RESULTS.append(ok)
     print("%s %s: %s%s" % ("MATCH" if ok else "DIFFERS", label, got, "" if ok else " (chapter: %s)" % (want,)))
-
 
 # Chapter 19 -------------------------------------------------------------------------------------
 D19 = os.path.join("data", "healix", "ch19")
@@ -31,19 +29,15 @@ STAT19 = {"booked", "attended", "cancelled", "did_not_attend", "rescheduled"}
 ORDER19 = ["malformed_row", "invalid_timestamp", "invalid_status", "missing_facility_code", "duplicate_exact",
            "test_facility"]
 
-
 def ts_ok(s):
     return s is not None and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", s) is not None
-
 
 def secs(s):
     return calendar.timegm(datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").timetuple())
 
-
 def lines19(path):
     with open(path, encoding="utf-8") as fh:
         return fh.read().split("\n")[1:-1]
-
 
 def derive19(lines, swap24=False, drop_id=None, null_safe_test=False, colleague=None):
     """Derivation (A): the rules of Section 19.5.9 with three-valued logic at every filter.
@@ -94,7 +88,6 @@ def derive19(lines, swap24=False, drop_id=None, null_safe_test=False, colleague=
             "start_sum": sum(secs(r["f"][3]) for r in included if ts_ok(r["f"][3])),
             "recs": recs, "included_rows": included, "null_clinic_included": sum(r["f"][2] is None for r in included)}
 
-
 def sqlite19(path):
     """Derivation (B): SQLite over the raw lines; the fields split in Python, the rules as one ordered CASE."""
     db = sqlite3.connect(":memory:")
@@ -122,7 +115,6 @@ def sqlite19(path):
                       % inc).fetchone()[0]
     counts = tuple(rej.get(k, 0) for k in ORDER19[:4]) + (dup, test)
     return {"counts": counts, "included": n_inc, "profile": prof, "start_sum": ssum}
-
 
 def ch19():
     normal, mutation = os.path.join(D19, "appointments.csv"), os.path.join(D19, "appointments-mutation.csv")
@@ -181,12 +173,10 @@ def ch19():
     check("ch19 ex02 n4 null-clinic statuses", dict(nulls),
           {"attended": 4, "booked": 2, "rescheduled": 2, "cancelled": 1, "did_not_attend": 1})
 
-
 # Chapter 20 -------------------------------------------------------------------------------------
 D20 = os.path.join("data", "healix", "ch20")
 B20 = ("2026-03-06", "2026-03-07", "2026-03-08")
 OUT20 = ("inserted", "updated", "unchanged", "stale", "conflict")
-
 
 def load20(name):
     with open(os.path.join(D20, name), encoding="utf-8") as fh:
@@ -194,11 +184,9 @@ def load20(name):
     assert lines[-1] == ""
     return [ln.split(",") for ln in lines[1:-1]]
 
-
 def crc20(r):
     import zlib
     return zlib.crc32("|".join([r[0], r[1], r[2], str(secs(r[3])), r[4], r[5], str(secs(r[6]))]).encode("utf-8"))
-
 
 def merge20(state, delta, rule="sequence"):
     """Derivation A: the rule of Section 20.5.4 (or 'arrival': the extract always wins; 'seqonly': n6)."""
@@ -224,10 +212,8 @@ def merge20(state, delta, rule="sequence"):
             new[r[0]] = r
     return new, c, ids
 
-
 def tup(c):
     return tuple(c[o] for o in OUT20)
-
 
 def sqlite20():
     """Derivation B: SQLite over the raw lines; crc32 borrowed from zlib."""
@@ -272,7 +258,6 @@ def sqlite20():
     load("e", "delta-empty.csv")
     out["empty"] = (merge("s0", "e", "es"), ck("es"))
     return out
-
 
 def ch20():
     base = {r[0]: r for r in load20("baseline.csv")}
@@ -345,18 +330,15 @@ def ch20():
     check("ch20 B mutation 2026-03-07", b_["mutation"], (25, 12, 2, 0, 1))
     check("ch20 B empty", b_["empty"], ((0, 0, 0, 0, 0), (500, 1026322772111)))
 
-
 # Chapter 21 -------------------------------------------------------------------------------------
 D21 = os.path.join("data", "healix", "ch21")
 OUT21 = ("duplicate", "superseded", "inserted", "updated", "unchanged", "stale", "conflict")
-
 
 def load21(name):
     with open(os.path.join(D21, name), encoding="utf-8") as fh:
         lines = fh.read().split("\n")
     assert lines[-1] == ""
     return [ln.split(",") for ln in lines[1:-1]]
-
 
 def prepare21(rows):
     """Section 21.5.4 in plain Python: (latest lines, duplicate, superseded, conflict, conflict ids)."""
@@ -376,7 +358,6 @@ def prepare21(rows):
             latest.append(list(tops[0]))
     return latest, sum(v - 1 for v in copies.values()), sup, conf, sorted(ids)
 
-
 def merge21(state, rows, cond="gt", prep=True):
     """One batch: prepare, classify (Chapter 20's rule), MERGE (cond gt = the rule; none = always update)."""
     if prep:
@@ -392,7 +373,6 @@ def merge21(state, rows, cond="gt", prep=True):
             new[r[0]] = r
     return new, tuple(out[o] for o in OUT21), sorted(ids + cids)
 
-
 def summary21(st, utc=False):
     from datetime import timedelta
     out = Counter()
@@ -401,16 +381,13 @@ def summary21(st, utc=False):
         out[(t.date().isoformat(), r[2], r[4])] += 1
     return out
 
-
 def changes21(before, after, utc=False, inner=False):
     a, b = summary21(before, utc), summary21(after, utc)
     keys = (set(a) & set(b)) if inner else (set(a) | set(b))
     return sorted((k, a.get(k, 0), b.get(k, 0)) for k in keys if a.get(k, 0) != b.get(k, 0))
 
-
 def ck21(st):
     return (len(st), sum(crc20(r) for r in st.values()))
-
 
 def ch21():
     from zoneinfo import ZoneInfo
@@ -438,7 +415,7 @@ def ch21():
         check("ch21 A rerun %s at version 5" % b, merge21(v[5], rows)[1], rerun[b])
     got = [merge21(v[4], rows)[1] for b, rows in files[:4]]
     print("derived (not tabulated in Section 21.3) mutation rerun at version 4: %s" % got)
-    check("ch21 A mutation rerun at version 4 (pack-derived, MISMATCHES)", got,
+    check("ch21 A mutation rerun at version 4 (pack-derived)", got,
           [(0, 0, 0, 0, 468, 32, 0), (0, 0, 0, 0, 38, 2, 0), (0, 0, 0, 0, 38, 2, 0), (0, 0, 0, 0, 40, 0, 0)])
     ch = {k: changes21(v[k - 1], v[k]) for k in (2, 3, 4, 5)}
     check("ch21 A summary changes per version", {k: len(x) for k, x in ch.items()}, {2: 37, 3: 34, 4: 39, 5: 27})
@@ -486,7 +463,7 @@ def ch21():
         for r in rows:
             if r[0] not in n4full or int(r[5]) > int(n4full[r[0]][5]):
                 n4full[r[0]] = r
-    print("derived n4: a full recompute over the files in effect has %d rows; the table %d (I1; MISMATCHES)"
+    print("derived n4: a full recompute over the files in effect has %d rows; the table %d (I1)"
           % (len(n4full), len(n4)))
     check("ch21 n5 restore to version 6: checksum", ck21(v6)[1], 1225915380279)
     s = {}
@@ -502,14 +479,12 @@ def ch21():
     check("ch21 ex02 starter 2026-03-06: updated rows and restored baseline", (ck21(st2), ck21(v[1])),
           ((525, 1084320155917), (500, 1026322772111)))
 
-
 def gold22(st, utc=False):
     """Chapter 22 gold: (cells, total, gold_checksum) of daily_summary(st); crc32 of 'date|clinic|status|n'."""
     import zlib
     g = summary21(st, utc)
     ck = sum(zlib.crc32(("%s|%s|%s|%d" % (k[0], k[1], k[2], n)).encode("utf-8")) for k, n in g.items())
     return (len(g), sum(g.values()), ck)
-
 
 def ch22():
     files = [("baseline", load20("baseline.csv"))] + [(b, load20("delta-%s.csv" % b)) for b in B20] + \
@@ -560,7 +535,6 @@ def ch22():
           (694, 1457876269683))
     print("derived n2 batch lines on the recovery: %d" % c2)
 
-
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in CHAPTERS:
         sys.stderr.write("usage: s05_hand_calcs.py %s\n" % "|".join(CHAPTERS))
@@ -569,7 +543,6 @@ def main():
     print("HAND CALCS %s: %d of %d match the chapter" % ("OK" if all(RESULTS) else "DIFFER", sum(RESULTS),
                                                          len(RESULTS)))
     return 0 if all(RESULTS) else 1
-
 
 CHAPTERS = ("ch19", "ch20", "ch21", "ch22")
 

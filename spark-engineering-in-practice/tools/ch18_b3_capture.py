@@ -14,7 +14,6 @@ from spark_ui_capture import app_id_of, rest_json, save_text, screenshot
 
 A4_GROUP = "ch18-A4-count-missing"
 
-
 def capture(ui_url, out_dir):
     app_id = app_id_of(ui_url)
     print("B3 application %s at %s" % (app_id, ui_url))

@@ -16,17 +16,14 @@ if os.path.exists(evidence):
     sys.exit(2)
 os.makedirs(evidence)
 
-
 def get(url):
     with urllib.request.urlopen(url, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
-
 
 def save(name, obj):
     with open(os.path.join(evidence, name), "w") as f:
         json.dump(obj, f, indent=2, sort_keys=True)
     print(f"saved {name}")
-
 
 proc = subprocess.Popen([sys.executable, program, "--hold"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                         stderr=subprocess.STDOUT, text=True, bufsize=1)

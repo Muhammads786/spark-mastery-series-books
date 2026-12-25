@@ -36,7 +36,6 @@ FINAL_FROM_P = ("                facts = initial_facts(plans[plabel])\n"
                 "                finals[lb] = (facts[\"joins\"], {\"true\": True, \"false\": False}.get(facts[\"final\"]))\n")
 COMPLETED = '                    if all(e is not None and e.get("status") == "COMPLETED" for e in found.values()):\n'
 
-
 def form_set(tag, form, changes, table=True, table_none=()):
     """Module override lines (and, if table, the matching V0 table lines) for {setting: value} in one form."""
     mod = "".join('FORMS["%s"]["%s"] = "%s"  # %s\n' % (form, k, v, tag) for k, v in changes.items())
@@ -50,7 +49,6 @@ def form_set(tag, form, changes, table=True, table_none=()):
     mod_edits = [(FORMS_END, mod + FORMS_END)] if mod else []
     app_edits = [(TABLE_END, app + TABLE_END)] if app else []
     return app_edits, mod_edits
-
 
 def variants():
     """name -> (what it shows, base application, app edits, module edits)."""
@@ -110,11 +108,9 @@ def variants():
                                              '# ex02 n3: no wait for COMPLETED\n')], [])
     return v
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply_edits(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -128,12 +124,10 @@ def apply_edits(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def main(argv):
     table = variants()
@@ -159,7 +153,6 @@ def main(argv):
         write(out, after)
     print("run: python %s [--empty | --mutation] [--pause]" % os.path.join(out_dir, "healix_adaptive.py"))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

@@ -11,7 +11,6 @@ from healix_pipeline.transforms import first_delivery, hourly_counts
 
 TABLE = "hourly_status_counts"
 
-
 def run(spark, cfg):
     """Returns (collected, sha, rows, events_sum): collected is the read-back table as a list of tuples in the
     table's column order (hour_start_utc, hour_local, facility_code, status, events); sha the manifest's SHA-256."""

@@ -21,10 +21,8 @@ SCRATCH = os.path.join("output", "ch20", "scratch")
 NORMAL = os.path.join("output", "ch20", "normal")
 EXTRACTS = ["delta-2026-03-06.csv", "delta-2026-03-07.csv", "delta-2026-03-08.csv"]
 
-
 def classes(exc):
     return ", ".join(dict.fromkeys(re.findall(r"\[([A-Z][A-Z_]+(?:\.[A-Z_]+)*)\]", str(exc)))) or "-"
-
 
 def sqlstate(exc):
     for e in (exc, getattr(exc, "__cause__", None)):
@@ -36,17 +34,14 @@ def sqlstate(exc):
     m = re.search(r"SQLSTATE: ([0-9A-Z]{5})", str(exc))
     return m.group(1) if m else "-"
 
-
 def verdict(name, ok):
     print("%s %s" % (name, "AS PREDICTED" if ok else "DIFFERS FROM THE PREDICTION (report it)"))
-
 
 def counts(classified):
     c = {o: 0 for o in OUTCOMES}
     for r in classified.groupBy("outcome").count().collect():
         c[r["outcome"]] = r["count"]
     return c
-
 
 def main(argv):
     if len(argv) != 1 or argv[0] not in ("3a-baseline", "3a", "3c", "3d", "3e", "3g"):
@@ -139,7 +134,6 @@ def main(argv):
     finally:
         spark.stop()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

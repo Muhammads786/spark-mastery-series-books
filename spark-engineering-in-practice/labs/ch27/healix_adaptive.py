@@ -1,10 +1,10 @@
 """Chapter 27 application: one report under four sets of settings, the plan Spark changed while it ran, and the
 evidence that the answer did not change.
 
-Verified listing for b1-hx-ch27-ex01 (spec v2), chapter Section 27.4.2 (S1-S9). Run from the
+Verified listing for b1-hx-ch27-ex01 , chapter Section 27.4.2 (S1-S9). Run from the
 workspace root:
     python labs/ch27/healix_adaptive.py [--empty | --mutation] [--pause]
-Writes only under output/ch27/<mode>/ (deleted and rewritten every run, AMB-HX-152): the two report layouts and
+Writes only under output/ch27/<mode>/ (deleted and rewritten every run): the two report layouts and
 rest-evidence.json (the raw /jobs, /stages and task-list JSON the checks read).
 Exit 0 OK (mutation: the planted orphan found), 1 FAIL, 2 bad arguments, 3 INCONCLUSIVE.
 """
@@ -91,7 +91,6 @@ JOIN_NAMES = ("SortMergeJoin", "BroadcastHashJoin", "ShuffledHashJoin", "Broadca
 SQL_DEADLINE_S, SQL_POLL_S = 30.0, 0.5
 USAGE = "usage: healix_adaptive.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -------------------------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -109,11 +108,9 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 def count_records(path):
     with open(path, "rb") as fh:
         return max(fh.read().count(b"\n") - 1, 0)
-
 
 class Checks:
     def __init__(self):
@@ -136,10 +133,8 @@ class Checks:
     def first(self, cid, reasons, ok_text=""):
         self.put(cid, *(("FAIL", reasons[0]) if reasons else ("PASS", ok_text)))
 
-
 class RestMissing(Exception):
     """A REST object, field or value the check needs is missing or malformed (INCONCLUSIVE, never PASS)."""
-
 
 def get_json(url, evidence=None):
     with urllib.request.urlopen(url, timeout=10) as resp:
@@ -148,10 +143,8 @@ def get_json(url, evidence=None):
         evidence.append({"url": url, "json": json.loads(raw)})
     return json.loads(raw)
 
-
 def report_rows(rows):
     return sorted((r["facility_code"], r["sms_consent"], r["appointments"]) for r in rows)
-
 
 def exchange_records(nodes):
     """The 'shuffle records written' metric text of each node named exactly Exchange, in node order."""
@@ -162,16 +155,13 @@ def exchange_records(nodes):
             out.append(m[0] if len(m) == 1 else None)
     return out
 
-
 def shown_nodes(names):
     """The join and AQE node names, in plan order (the FINAL line)."""
     return [n for n in names if n == "AQEShuffleRead" or n == "AdaptiveSparkPlan"
             or any(n.startswith(j) for j in JOIN_NAMES)]
 
-
 def compare(rule, got, bound):
     return {"==": got == bound, "<": got < bound, ">": got > bound, ">=": got >= bound}[rule]
-
 
 def main(argv):
     parsed = parse_args(argv)
@@ -732,7 +722,6 @@ def main(argv):
         return code
     finally:
         spark.stop()
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

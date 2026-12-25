@@ -1,5 +1,5 @@
 # labs/ch04/ex02_fix.py
-# Reference solution, b1-hx-ch04-ex02 spec v2.1: attributed_care_requests counts S10 winners;
+# Reference solution, the chapter exercise: attributed_care_requests counts S10 winners;
 # V1 and V4 restored; inflated grains (a) and the demand comparison (b) printed in every mode.
 #   python labs/ch04/ex02_fix.py               normal
 #   python labs/ch04/ex02_fix.py --empty       empty extract
@@ -7,7 +7,7 @@
 # Run from the workspace root:
 #   python labs/ch04/healix_changed_requirements.py            normal run
 #   python labs/ch04/healix_changed_requirements.py --empty    empty-extract run
-# Synthetic data only; not clinically validated. Late cancellation is not computed (AMB-HX-01).
+# Synthetic data only; not clinically validated. Late cancellation is not computed.
 
 # S1 Imports and constants
 import sys
@@ -108,16 +108,13 @@ facilities_schema = StructType([
     StructField("timezone", StringType()),
 ])
 
-
 class VerificationFailed(Exception):
     pass
-
 
 def report(cid, bad_rows):
     """Named read/join check line; returns True on PASS."""
     print(f"CHECK {cid} PASS" if bad_rows == 0 else f"CHECK {cid} FAIL ({bad_rows} rows)")
     return bad_rows == 0
-
 
 def compare_demand(buggy_daily, correct_daily):
     """Compare a buggy and a correct attributed-care-request column (chapter Part 5).
@@ -144,7 +141,6 @@ def compare_demand(buggy_daily, correct_daily):
         .withColumn("acr_difference", (F.col("acr_buggy") - F.col("acr_correct")).cast("long"))
         .orderBy(*keys)
     )
-
 
 # S4 Session (UTC session time zone is a required assumption of S9)
 spark = (

@@ -115,7 +115,7 @@ def main() -> int:
         lh,
         "add the line '127.0.0.1 localhost' to /etc/hosts (Chapter 1, T7)",
     )
-    hn_ok, hn_detail = hostname_bind_check()  # spec b1-ch01-tooling v1.1 T-03 rules 5-9 (AMB-3)
+    hn_ok, hn_detail = hostname_bind_check()  # hostname bind rules
     check(
         "hostname resolves to a bindable local address",
         hn_ok,

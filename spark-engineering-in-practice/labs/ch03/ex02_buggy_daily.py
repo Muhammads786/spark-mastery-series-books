@@ -57,16 +57,13 @@ facilities_schema = StructType([
     StructField("timezone", StringType()),
 ])
 
-
 class VerificationFailed(Exception):
     pass
-
 
 def report(cid, bad_rows):
     """Named read-check line; returns True on PASS."""
     print(f"CHECK {cid} PASS" if bad_rows == 0 else f"CHECK {cid} FAIL ({bad_rows} rows)")
     return bad_rows == 0
-
 
 def compare_daily(utc_daily, local_daily):
     """Compare a daily count by UTC date with a daily count by facility-local date.
@@ -88,7 +85,6 @@ def compare_daily(utc_daily, local_daily):
         .withColumn("difference", (F.col("records_by_facility_local") - F.col("records_by_utc_date")).cast("long"))
         .orderBy("report_date", "facility_code")
     )
-
 
 # S4 Session (UTC session time zone is a required assumption of S8)
 spark = (

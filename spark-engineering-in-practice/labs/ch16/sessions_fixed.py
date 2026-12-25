@@ -1,4 +1,4 @@
-"""Healix Chapter 16: a colleague's sessions module (b1-hx-ch16-ex02 starter; spec v2 Section 4).
+"""Healix Chapter 16: a colleague's sessions module (b1-hx-ch16-ex02 starter; Section 4).
 
 The starter is never edited: copy it to labs/ch16/sessions_fixed.py and fix the copy.
 No Spark action, no Python UDF, no collect; built-in functions only.
@@ -8,11 +8,10 @@ from pyspark.sql import functions as F
 SESSION_SCHEMA = "session_id STRING, facility_code STRING, channel STRING, started_at STRING, ended_at STRING"
 FACILITY_SCHEMA = "facility_code STRING, facility_name STRING, timezone STRING"
 PATTERN = "yyyy-MM-dd'T'HH:mm:ssXXX"
-TELEHEALTH_ZONE = "Australia/Sydney"  # AMB-HX-86: a null clinic is telehealth, reported in Sydney time
+TELEHEALTH_ZONE = "Australia/Sydney"  # the chapter rule: a null clinic is telehealth, reported in Sydney time
 SESSION_COLUMNS = ["session_id", "report_key", "channel", "started_utc", "ended_utc", "local_date", "utc_offset_min",
                    "duration_min"]
 DAILY_COLUMNS = ["report_key", "local_date", "sessions", "ended", "open", "minutes"]
-
 
 def _read(spark, path, schema):
     return (spark.read
@@ -22,23 +21,19 @@ def _read(spark, path, schema):
             .schema(schema)
             .csv(path))
 
-
 def read_sessions(spark, path):
     """Define the sessions read: header, enforceSchema=false, SESSION_SCHEMA (all strings), FAILFAST."""
     return _read(spark, path, SESSION_SCHEMA)
 
-
 def read_facilities(spark, path):
     """Define the lookup read: header, enforceSchema=false, FACILITY_SCHEMA, FAILFAST."""
     return _read(spark, path, FACILITY_SCHEMA)
-
 
 def parse_times(df):
     """Add started_utc and ended_utc: try_to_timestamp with the offset pattern (null, not an error, on a bad value)."""
     return (df
             .withColumn("started_utc", F.try_to_timestamp(F.col("started_at"), F.lit(PATTERN)))
             .withColumn("ended_utc", F.try_to_timestamp(F.col("ended_at"), F.lit(PATTERN))))
-
 
 def split_quarantine(parsed, facilities):
     """Return (kept, quarantine): a left join to the lookup, then one reason per row, first rule wins."""
@@ -53,7 +48,6 @@ def split_quarantine(parsed, facilities):
     quarantine = flagged.filter(F.col("reason").isNotNull()).select("session_id", "reason")
     return kept, quarantine
 
-
 def local_times(kept):
     """report_key, the local date and UTC offset in each row's own zone, and the elapsed duration."""
     tz = F.coalesce(F.col("timezone"), F.lit(TELEHEALTH_ZONE))
@@ -64,7 +58,6 @@ def local_times(kept):
             .withColumn("utc_offset_min", F.expr("(unix_seconds(local_start) - unix_seconds(started_utc)) div 60"))
             .withColumn("duration_min", F.expr("(unix_seconds(ended_utc) - unix_seconds(started_utc)) div 60"))
             .select(*SESSION_COLUMNS))
-
 
 def daily(sessions):
     """Sessions per report key and local day: sessions, ended, open and minutes (0 when nothing ended)."""

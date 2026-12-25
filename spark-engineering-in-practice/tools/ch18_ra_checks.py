@@ -28,17 +28,14 @@ OUT = os.path.join("labs", "ch18", "scratch", "ra")
 PATH = os.path.join("data", "healix", "ch17", "visit-documents.jsonl")
 FIRST, LAST = date(2026, 5, 4), date(2026, 5, 10)
 
-
 def classes(exc):
     return ", ".join(dict.fromkeys(re.findall(r"\[([A-Z][A-Z_]+(?:\.[A-Z_]+)*)\]", str(exc)))) or "-"
-
 
 def plan_text(df, mode="formatted"):
     buf = io.StringIO()
     with redirect_stdout(buf):
         df.explain(mode=mode)
     return buf.getvalue()
-
 
 def main():
     for where in (os.path.abspath(os.path.join("labs", "ch17")), os.path.abspath(os.path.join("labs", "ch18"))):
@@ -175,7 +172,6 @@ def main():
     finally:
         spark.stop()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

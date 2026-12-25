@@ -19,16 +19,13 @@ HB = [("E32-0011", "HX-BLK", "attended", D + "07:59:59Z", D + "08:05:00Z"),
 LD = [("E32-0021", "HX-CBD", "rescheduled", D + "13:59:59Z", D + "14:05:00Z"),
       ("E32-0022", "HX-CBD", "rescheduled", D + "14:00:00Z", D + "14:05:00Z")]
 
-
 def labelled(df):
     return sorted(tuple(r) for r in df.select("hour_local", "facility_code", "status", "events").collect())
-
 
 def test_first_delivery_keeps_earliest(events):
     df = events(FD)
     got = first_delivery(df).select("event_id", F.date_format("emitted_at_utc", "HH:mm").alias("t")).collect()
     assert sorted(tuple(r) for r in got) == [("E32-0001", "08:11"), ("E32-0002", "08:21"), ("E32-0003", "08:31")]
-
 
 def test_hourly_counts_hour_boundary(events):
     assert labelled(hourly_counts(events(HB))) == [
@@ -36,12 +33,10 @@ def test_hourly_counts_hour_boundary(events):
         ("2026-04-07 18:00", "HX-BLK", "attended", 2),
         ("2026-04-07 18:00", "HX-PAR", "cancelled", 1)]
 
-
 def test_hourly_counts_local_date(events):
     assert labelled(hourly_counts(events(LD))) == [
         ("2026-04-07 23:00", "HX-CBD", "rescheduled", 1),
         ("2026-04-08 00:00", "HX-CBD", "rescheduled", 1)]
-
 
 def test_hourly_counts_schema(events):
     fields = [(f.name, f.dataType.simpleString()) for f in hourly_counts(events(HB)).schema.fields]

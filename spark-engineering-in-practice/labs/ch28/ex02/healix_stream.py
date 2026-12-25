@@ -1,10 +1,10 @@
 """Chapter 28 application: stream the status events, stop, restart, and prove each file was read once.
 
-b1-hx-ch28-ex02 starter application (spec v1): the ex01 listing with one difference in S5 and S7,
+b1-hx-ch28-ex02 starter application : the ex01 listing with one difference in S5 and S7,
 not named to the learner. Module: the reference labs/ch28/streaming.py, unchanged. Run from the
 workspace root:
     python labs/ch28/ex02/healix_stream.py [--empty | --mutation] [--pause]
-Writes only under output/ch28/<mode>/ (deleted and rewritten every run, AMB-HX-157).
+Writes only under output/ch28/<mode>/ (deleted and rewritten every run).
 Exit 0 OK (mutation: the planted bad line found), 1 FAIL, 2 bad arguments, 3 INCONCLUSIVE.
 """
 import contextlib
@@ -44,10 +44,8 @@ EXPECTED_R2 = ([3, 4], [50, 50], [100, 100])
 EXPECTED_LANDING = {"normal": ((150, 150, 42011325), (250, 250, 70031375)), "empty": ((0, 0, 0), (0, 0, 0))}
 EXPECTED_CURRENT_ROWS = {"normal": (100, 100), "empty": (0, 0)}
 
-
 def _table(rows):
     return sorted(rows)
-
 
 COUNTS_RUN1 = _table([
     ("HX-BLK", "attended", 3), ("HX-BLK", "booked", 19), ("HX-BLK", "did_not_attend", 1), ("HX-BLK", "rescheduled", 10),
@@ -77,7 +75,6 @@ STREAM = ("R1", "C1", "R2", "C2", "U1")
 EMPTY_NOTE = "empty mode: a file with no rows is not evidence of a micro-batch"
 USAGE = "usage: healix_stream.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -------------------------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -94,7 +91,6 @@ def parse_args(argv):
         else:
             return None
     return (mode or "normal", pause)
-
 
 class Checks:
     def __init__(self):
@@ -117,17 +113,14 @@ class Checks:
     def first(self, cid, reasons, ok_text=""):
         self.put(cid, *(("FAIL", reasons[0]) if reasons else ("PASS", ok_text)))
 
-
 def row_key(row):
     """Sort key for rows that may hold a null clinic (3d): None sorts last, never compared with a string."""
     return tuple((v is None, "" if v is None else v) for v in row)
-
 
 def int_names(d):
     if not os.path.isdir(d):
         return []
     return sorted(int(n) for n in os.listdir(d) if n.isdigit() and os.path.isfile(os.path.join(d, n)))
-
 
 def part_sizes(root):
     out = []
@@ -137,7 +130,6 @@ def part_sizes(root):
         out.extend(os.path.getsize(os.path.join(path, f)) for f in files
                    if f.startswith("part-") and f.endswith(".parquet"))
     return sorted(out)
-
 
 def source_basenames(checkpoint):
     """The basenames of the paths in the file source's log (for 'each a file dropped')."""
@@ -149,7 +141,6 @@ def source_basenames(checkpoint):
                 if line.strip():
                     names.append(os.path.basename(json.loads(line)["path"]))
     return names
-
 
 def main(argv):
     parsed = parse_args(argv)
@@ -567,7 +558,6 @@ def main(argv):
             except Exception:
                 pass
         spark.stop()
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

@@ -1,8 +1,7 @@
 """Healix Chapter 22: one pipeline - bronze, silver, a checked gold publication, and recovery after a crash.
 
-Exercise b1-hx-ch22-ex01 (spec v2), chapter Draft v2 Section 22.4.2 (S1-S9).
-Wave 2 session S05 pack (Colab baseline D-143/D-144, Delta variant). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch22-ex01, chapter Draft v2 Section 22.4.2 (S1-S9).
+Chapter listing.
 
 Run from the workspace root. The application imports your module labs/ch22/pipeline.py, your
 Chapter 21 module labs/ch21/table.py and your Chapter 20 module labs/ch20/apply.py after the arguments are read:
@@ -106,13 +105,11 @@ CHECK_ORDER = ["G0", "V0", "S1", "B1", "K2", "Q1", "R1", "G1", "M2", "P1", "P2",
 USAGE = "usage: healix_pipeline.py [--empty | --mutation | --drill <bronze|silver|staging|publish>] [--pause]"
 LABEL_KEY = "spark.databricks.delta.commitInfo.userMetadata"
 
-
 def group_id(label, run_id=None):
     shown = label[1:] if label.startswith("s") else label
     if run_id is None:
         return "ch22-%s-%s" % (shown, SLUG[label])
     return "ch22-%s-%s-%s" % (shown, run_id, SLUG[label])
-
 
 def expected_layers(mode):
     """mode -> {layer: [(version, operation, label, rows, checksum)]} for the latest state (Section 22.3)."""
@@ -138,7 +135,6 @@ def expected_layers(mode):
     if drill in ("bronze", "silver", "staging"):
         gold[4] = (4, "WRITE", "run=" + rid09) + GOLD[5][::2]
     return {"bronze": bronze, "silver": silver, "gold": gold}
-
 
 def expected_manifests(mode):
     """mode -> {run_id: dict of the checked manifest fields} after the mode's complete story (Section 22.3)."""
@@ -175,7 +171,6 @@ def expected_manifests(mode):
         out[d + "-1"] = m
     return out
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -200,12 +195,10 @@ def parse_args(argv):
         i += 1
     return (mode or "normal", pause)
 
-
 def count_records(path):
     """The number of newline-terminated lines after the header, without Spark."""
     with open(path, "rb") as fh:
         return max(fh.read().count(b"\n") - 1, 0)
-
 
 def write_manifest(runs_dir, m):
     """S9: keys sorted, written to <run ID>.json.tmp and moved over the manifest with os.replace."""
@@ -215,14 +208,12 @@ def write_manifest(runs_dir, m):
         fh.write(json.dumps(m, sort_keys=True))
     os.replace(path + ".tmp", path)
 
-
 def read_manifests(runs_dir):
     out = []
     for p in sorted(glob.glob(os.path.join(runs_dir, "*.json"))):
         with open(p, encoding="utf-8") as fh:
             out.append(json.load(fh))
     return out
-
 
 class Checks:
     def __init__(self):
@@ -245,7 +236,6 @@ class Checks:
     def first(self, cid, reasons, ok_text):
         self.put(cid, *(("FAIL", reasons[0]) if reasons else ("PASS", ok_text)))
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -253,7 +243,6 @@ def fmt_table(header, rows):
     for r in rows:
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -299,7 +288,7 @@ def main(argv):
     paths = {"bronze": os.path.join(out_dir, "bronze", "appointments_raw"),
              "silver": os.path.join(out_dir, "silver", "appointments"),
              "gold": os.path.join(out_dir, "gold", "daily_summary")}
-    uri = {k: os.path.abspath(v) for k, v in paths.items()}  # Spark is given absolute paths (Delta 4.3.1; MISMATCHES)
+    uri = {k: os.path.abspath(v) for k, v in paths.items()}  # Spark is given absolute paths (Delta 4.3.1)
     runs_dir = os.path.join(out_dir, "runs")
     staging_dir = os.path.join(out_dir, "staging")
     checks = Checks()
@@ -1418,7 +1407,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

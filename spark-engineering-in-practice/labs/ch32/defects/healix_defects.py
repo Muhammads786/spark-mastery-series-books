@@ -18,10 +18,8 @@ DEFECTS = ("m1", "m2", "m3", "m4", "m5", "m6")
 MODULES = ("healix_pipeline.config", "healix_pipeline.cli", "healix_pipeline.contract",
            "healix_pipeline.transforms", "healix_pipeline.manifest", "healix_pipeline.jobs.hourly")
 
-
 def pytest_addoption(parser):
     parser.addoption("--defect", choices=DEFECTS, default=None, help="plant one known defect (m1 ... m6)")
-
 
 def _m1():
     from pyspark.sql import Window
@@ -31,7 +29,6 @@ def _m1():
         w = Window.partitionBy("event_id").orderBy(F.col("emitted_at_utc").desc())
         return events.withColumn("_rn", F.row_number().over(w)).where(F.col("_rn") == 1).drop("_rn")
     return "first_delivery", first_delivery
-
 
 def _m2():
     from pyspark.sql import functions as F
@@ -44,7 +41,6 @@ def _m2():
                         F.date_format(F.col("w.start"), "yyyy-MM-dd HH:mm").alias("hour_local"),
                         "facility_code", "status", "events"))
     return "hourly_counts", hourly_counts
-
 
 def _m3():
     c = importlib.import_module("healix_pipeline.config")
@@ -78,7 +74,6 @@ def _m3():
                         input_files=tuple(merged["input_files"]), output_dir=merged["output_dir"])
     return "load_config", load_config
 
-
 def _validate_copy(normalise, check_min):
     c = importlib.import_module("healix_pipeline.config")
 
@@ -110,7 +105,6 @@ def _validate_copy(normalise, check_min):
         return merged
     return "_validate", _validate
 
-
 def _m6():
     m = importlib.import_module("healix_pipeline.manifest")
     from importlib.metadata import version
@@ -125,10 +119,8 @@ def _m6():
         return (json.dumps(doc, sort_keys=True, ensure_ascii=True) + "\n").encode("ascii")
     return "manifest_bytes", manifest_bytes
 
-
 MAKERS = {"m1": _m1, "m2": _m2, "m3": _m3, "m4": lambda: _validate_copy(False, True),
           "m5": lambda: _validate_copy(True, False), "m6": _m6}
-
 
 def pytest_configure(config):
     defect = config.getoption("--defect")
@@ -146,7 +138,6 @@ def pytest_configure(config):
             replaced.append(mod.__name__)
     print("DEFECT %s: %s replaced in %s" % (defect, name, ", ".join(replaced)), file=sys.stderr)
     config.healix_defect = (defect, name, replaced)
-
 
 def pytest_report_header(config):
     d = getattr(config, "healix_defect", None)

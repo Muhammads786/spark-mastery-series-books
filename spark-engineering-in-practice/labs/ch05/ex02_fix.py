@@ -3,7 +3,7 @@
 # timer deleted, V3 restored, output paths output/ch05/ex02/fixed_*. The write timer (a real action) stays.
 # Timings are printed for discussion only and never asserted.
 # Chapter 5: understand the execution - driver, actions, jobs, stages and partitions
-# (b1-hx-ch05-ex01 spec v2.1). The Chapter 4 business logic (S7-S11) runs unchanged.
+# The Chapter 4 business logic (S7-S11) runs unchanged.
 # Run from the workspace root:
 #   python labs/ch05/healix_execution_tour.py            normal run
 #   python labs/ch05/healix_execution_tour.py --empty    empty-extract run

@@ -20,12 +20,10 @@ import streaming  # noqa: E402
 
 warnings.simplefilter("ignore", ResourceWarning)  # py4j sockets at session stop; not a test result
 
-
 def line(eid, status, t, emitted):
     return json.dumps({"event_id": eid, "appointment_id": "A29-0001", "facility_code": "HX-CBD", "status": status,
                        "event_time_utc": t, "source_sequence": 1, "emitted_at_utc": emitted},
                       separators=(",", ":")) + "\n"
-
 
 class PlainPython(unittest.TestCase):
     def test_constants(self):
@@ -65,7 +63,6 @@ class PlainPython(unittest.TestCase):
             os.makedirs(os.path.join(t, "state", "_tmp"))
             self.assertEqual(eventtime.state_census(t), {0: [0, 1, 2, 3], 1: [0, 1, 2, 3]})
 
-
 class WithSpark(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -93,7 +90,6 @@ class WithSpark(unittest.TestCase):
             self.assertTrue(eventtime.deduplicated(streaming.event_stream(self.spark, t)).isStreaming)
             self.assertEqual(self.spark.streams.active, [])
         self.assertTrue(callable(eventtime.write_updates("/nowhere")))
-
 
 if __name__ == "__main__":
     result = unittest.main(exit=False, verbosity=2).result

@@ -14,15 +14,12 @@ DO6 = len(sys.argv) == 1 or sys.argv[1] == "ch06"
 DO7 = len(sys.argv) == 1 or sys.argv[1] == "ch07"
 SYD = ZoneInfo("Australia/Sydney")
 
-
 def rows(path):
     with open(path, newline="") as f:
         return list(csv.DictReader(f))
 
-
 def local_date(ts):
     return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=ZoneInfo("UTC")).astimezone(SYD).date().isoformat()
-
 
 problems = []
 # Chapter 6 (csv module reads both the empty unquoted field and "" as ''; the null/"" distinction

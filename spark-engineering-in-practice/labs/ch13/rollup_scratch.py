@@ -21,7 +21,6 @@ SUBTOTALS = {  # chapter Section 13.3 per-clinic table: visits, patients, gross,
 }
 GRAND = (11044, 2503, D("1320022.50"), D("18810.00"), D("1301212.50"), 378028, 10936)
 
-
 def main():
     for rel in ("labs/ch13", "labs/ch12", "labs/ch11"):
         sys.path.insert(1, os.path.abspath(rel))
@@ -87,7 +86,6 @@ def main():
         return 0
     finally:
         spark.stop()
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -1,4 +1,4 @@
-"""Healix Chapter 18: a colleague's parity module (b1-hx-ch18-ex02 starter; spec v1 Section 5).
+"""Healix Chapter 18: a colleague's parity module (b1-hx-ch18-ex02 starter; Section 5).
 
 The starter is never edited: copy it to labs/ch18/parity_fixed.py and fix the copy.
 No Spark action, no Python UDF, no collect; built-in functions only.
@@ -53,7 +53,6 @@ LEFT JOIN q_day q ON q.facility_code = v.facility_code AND q.visit_date = v.visi
 WHERE v.visit_date BETWEEN :first AND :last
 """
 
-
 def report_df(raw, first, last):
     """The DataFrame side: Chapter 17's functions, the quarantined documents per clinic-day, 0 for none."""
     kept, quarantine = split_quarantine(raw)
@@ -65,12 +64,10 @@ def report_df(raw, first, last):
             .filter(F.col("visit_date").between(first, last))
             .select(*REPORT_COLS))
 
-
 def report_sql(spark, raw, first, last):
     """The SQL side: the raw documents as the temporary view "documents", the week as named parameters."""
     raw.createOrReplaceTempView("documents")
     return spark.sql(REPORT_SQL, args={"first": first, "last": last})
-
 
 def schema_diff(a, b):
     """Differences of names and simpleString types, position by position (from 1); nullability not compared.
@@ -85,7 +82,6 @@ def schema_diff(a, b):
         if x != y:
             out.append((i, x, y))
     return out
-
 
 def compare(a, b):
     """(missing, extra): the rows of a not in b and of b not in a, counted with duplicates. No action."""

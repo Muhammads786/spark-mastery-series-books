@@ -8,7 +8,6 @@ import sys
 from healix_pipeline.config import ConfigError, load_config
 from healix_pipeline.contract import check_lines, check_redeliveries
 
-
 def make_session(cfg):
     """The job's session: local[2], the configured app name, time zone and shuffle partitions, AQE off."""
     from pyspark.sql import SparkSession
@@ -17,7 +16,6 @@ def make_session(cfg):
             .config("spark.sql.shuffle.partitions", str(cfg.shuffle_partitions))
             .config("spark.sql.adaptive.enabled", "false")
             .getOrCreate())
-
 
 def contract(cfg):
     """check_lines and check_redeliveries over all the configured files together, before Spark. Returns 0 or 1."""
@@ -44,7 +42,6 @@ def contract(cfg):
               % (os.path.basename(p), i, eid, ", ".join(fields), os.path.basename(first)))
         return 1
     return 0
-
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="healix-hourly", description="Healix hourly counts (Chapter 31).")

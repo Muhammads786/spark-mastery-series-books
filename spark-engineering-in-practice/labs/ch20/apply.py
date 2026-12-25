@@ -1,6 +1,6 @@
 """Chapter 20 module: apply one night's extract to the current state, idempotently.
 
-Reference module for b1-hx-ch20-ex01 (spec v3), chapter Section 20.5.10: fourteen names.
+Reference module for b1-hx-ch20-ex01 , chapter Section 20.5.10: fourteen names.
 No Spark action, no Python UDF, no collect, no write. Built-in functions only.
 """
 from pyspark.sql import functions as F
@@ -38,11 +38,9 @@ def check_header(path):
         return "%s header column %d %s expected none" % (path, len(FIELDS) + 1, got[len(FIELDS)])
     return None
 
-
 def read_extract(spark, path):
     """The strict read of one file. It defines; it does not run."""
     return spark.read.schema(STATE_SCHEMA).options(**READER_OPTIONS).csv(path)
-
 
 def classify(current, delta):
     """Every extract record once, with its outcome (Section 20.5.5): the seven columns plus outcome."""
@@ -58,13 +56,11 @@ def classify(current, delta):
     return (d.join(c, F.col("d.appointment_id") == F.col("c.appointment_id"), "left")
             .select(*[F.col("d." + f).alias(f) for f in FIELDS], outcome.alias("outcome")))
 
-
 def next_state(current, classified):
     """The current rows not being replaced, plus the inserted and updated records, in FIELDS order."""
     winners = classified.filter(F.col("outcome").isin("inserted", "updated")).select(*FIELDS)
     return (current.join(winners.select("appointment_id"), "appointment_id", "left_anti")
             .select(*FIELDS).unionByName(winners))
-
 
 def checksum(df):
     """Sum of crc32 of each row's canonical line; 0 for an empty frame. One row, one column; no action."""
@@ -73,7 +69,6 @@ def checksum(df):
                        F.col("source_sequence").cast("string"),
                        F.unix_seconds("extracted_at_utc").cast("string"))
     return df.select(F.coalesce(F.sum(F.crc32(line)), F.lit(0)).alias("checksum"))
-
 
 def gate(prev_rows, a2, counts, a4):
     """The reasons the batch's gate is closed, or []. a2: rows, distinct, null_id, null_sequence; counts: the

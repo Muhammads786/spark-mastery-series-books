@@ -4,7 +4,7 @@ b1-hx-ch24-ex02 fixed run: the ex01 listing importing the fixed module
 labs/ch24/ex02/fixed/shuffles.py. Run from the
 workspace root:
     python labs/ch24/ex02/fixed/healix_shuffles.py [--empty | --mutation] [--pause]
-Writes no files (AMB-HX-137): its output is what it prints.
+Writes no files: its output is what it prints.
 Exit 0 OK (mutation: the planted tie found), 1 FAIL, 2 bad arguments, 3 INCONCLUSIVE.
 """
 import contextlib
@@ -463,7 +463,6 @@ CHECK_ORDER = ("G0", "V0", "S1", "R1", "R2", "T1", "Q1", "Q2", "Q3", "Q4", "B1",
 SQL_DEADLINE_S, SQL_POLL_S = 30.0, 0.5
 USAGE = "usage: healix_shuffles.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -------------------------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -481,11 +480,9 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 def count_records(path):
     with open(path, "rb") as fh:
         return max(fh.read().count(b"\n") - 1, 0)
-
 
 class Checks:
     def __init__(self):
@@ -508,15 +505,12 @@ class Checks:
     def first(self, cid, reasons, ok_text=""):
         self.put(cid, *(("FAIL", reasons[0]) if reasons else ("PASS", ok_text)))
 
-
 class RestMissing(Exception):
     """A REST object, field or value the check needs is missing or malformed (INCONCLUSIVE, never PASS)."""
-
 
 def get_json(url):
     with urllib.request.urlopen(url, timeout=5) as resp:
         return json.loads(resp.read().decode("utf-8"))
-
 
 def hash_arguments(text):
     """The Arguments lines of the blocks named exactly Exchange whose Arguments begin hashpartitioning(."""
@@ -528,22 +522,18 @@ def hash_arguments(text):
             out.append(line[len("Arguments: "):])
     return out
 
-
 def utc_text(value):
     """A collected TimestampType value (a naive local datetime in PySpark classic) as yyyy-MM-ddTHH:mm:ssZ."""
     if value is None:
         return None
     return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-
 def checksum(rows):
     return sum(int(r[2][4:]) for r in rows if r[2])
-
 
 def action_jobs(execution):
     """The action's jobs: its SQL execution's successJobIds, sorted (never the label's group; Section 24.5.6)."""
     return sorted(execution.get("successJobIds") or [])
-
 
 def stage_attempts(base, stage_id):
     """The /stages/<id> response: a list of stage-attempt objects."""
@@ -551,7 +541,6 @@ def stage_attempts(base, stage_id):
     if not isinstance(got, list):
         raise RestMissing("/stages/%d is not a list" % stage_id)
     return got
-
 
 def main(argv):
     parsed = parse_args(argv)
@@ -1003,7 +992,6 @@ def main(argv):
         return code
     finally:
         spark.stop()
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

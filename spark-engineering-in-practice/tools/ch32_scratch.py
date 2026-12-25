@@ -50,11 +50,9 @@ VARIANTS = {
 }
 IGNORE = shutil.ignore_patterns("ex02", "verify_tests.py", "__pycache__", "*.pyc", ".pytest_cache")
 
-
 def sha(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def replace_once(path, old, new):
     with open(path, encoding="utf-8") as fh:
@@ -66,7 +64,6 @@ def replace_once(path, old, new):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(new_text)
     sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True), path, path + " (scratch)"))
-
 
 def main(v):
     if v not in VARIANTS:
@@ -98,7 +95,6 @@ def main(v):
         for f in sorted(files):
             p = os.path.join(root, f)
             print("SCRATCH %s sha256 %s" % (p, sha(p)))
-
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "")

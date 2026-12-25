@@ -1,4 +1,4 @@
-"""Healix Chapter 12: a colleague's derivations (b1-hx-ch12-ex02 starter; spec v2 Section 4).
+"""Healix Chapter 12: a colleague's derivations (b1-hx-ch12-ex02 starter; Section 4).
 
 The starter is never edited: copy it to labs/ch12/derive_fixed.py and fix the copy.
 No Spark action and no Python UDF anywhere in this module.
@@ -13,7 +13,6 @@ DERIVED_TYPES = [
     ("fee_band", "string"),
     ("is_billable", "boolean"),
 ]
-
 
 def derive_columns(clean):
     """Append the six derived columns, in order, to the clean rows; the nine source columns stay as read."""

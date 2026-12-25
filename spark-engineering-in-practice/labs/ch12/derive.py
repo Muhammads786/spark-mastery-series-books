@@ -1,9 +1,9 @@
 """Healix Chapter 12: the derivations finance needs (the chapter deliverable).
 
-Reference copy for b1-hx-ch12-ex01 (spec v3), chapter Draft v3 Section 12.5.9.
+Reference copy for b1-hx-ch12-ex01, chapter Draft v3 Section 12.5.9.
 Withheld from the learner edition until after the exercise. No Spark action and
 no Python UDF anywhere in this module: built-in expressions only. Chapter 13
-imports it (AMB-HX-73).
+imports it.
 """
 from pyspark.sql import functions as F
 
@@ -15,7 +15,6 @@ DERIVED_TYPES = [
     ("fee_band", "string"),
     ("is_billable", "boolean"),
 ]
-
 
 def derive_columns(clean):
     """Append the six derived columns, in order, to the clean rows; the nine source columns stay as read."""

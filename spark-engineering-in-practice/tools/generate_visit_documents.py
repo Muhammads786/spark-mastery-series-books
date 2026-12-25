@@ -5,7 +5,7 @@ visit-documents-empty.jsonl (0 bytes) by the generation rule: a pure function of
 document number i, no random numbers. Every document is written compactly, key by key,
 so the bytes never depend on a JSON or float formatter (money is written with exactly two
 decimals). Every line is parsed back with json.loads; then each file's documents, size and
-SHA-256 are checked. A mismatch stops the pack (exit 1, report-before-change); the
+SHA-256 are checked. A mismatch stops the pack (exit 1, printed difference); the
 expected values are never regenerated. Chapter 18 reuses these files unchanged. Run from
 the workspace root:
 
@@ -32,7 +32,6 @@ EXPECTED = {  # documents (lines), bytes, SHA-256 (Section 17.3)
 }
 MUTATED = "V17-0778"
 
-
 def item(k, code, fee, qty, order=ITEM_ORDER, extra=(), fee_mode="number"):
     """One element of items. fee_mode: number, null (explicit null) or absent (no unit_fee key)."""
     values = {"line_no": str(k), "service_code": '"%s"' % code, "qty": str(qty), "unit_fee": fee}
@@ -47,7 +46,6 @@ def item(k, code, fee, qty, order=ITEM_ORDER, extra=(), fee_mode="number"):
     parts += ['"%s":"%s"' % kv for kv in extra]
     return "{" + ",".join(parts) + "}"
 
-
 def doc(vid, fac, day, status, pid, items, items_mode="array", order=DOC_ORDER, extra=()):
     """One document. items_mode: array, null (explicit null) or absent (no items key)."""
     values = {"visit_id": '"%s"' % vid, "facility_code": '"%s"' % fac, "visit_date": '"%s"' % day,
@@ -58,7 +56,6 @@ def doc(vid, fac, day, status, pid, items, items_mode="array", order=DOC_ORDER, 
     parts += ['"%s":"%s"' % kv for kv in extra]
     return "{" + ",".join(parts) + "}"
 
-
 def generated_items(i):
     out = []
     for k in range(1, 2 + (i * 3) % 4):
@@ -66,17 +63,14 @@ def generated_items(i):
         out.append(item(k, code, fee, 2 if code == "DRESS" and i % 3 == 0 else 1))
     return out
 
-
 def facility_day(i):
     return FACILITY[i % 3], (date(2026, 5, 4) + timedelta(days=(i - 1) % 7)).isoformat()
-
 
 def generated(i):
     fac, day = facility_day(i)
     cancelled = i % 20 == 0
     return doc("V17-%04d" % i, fac, day, "cancelled" if cancelled else "completed", "P17-%04d" % ((i * 7) % 600 + 1),
                [] if cancelled else generated_items(i), extra=[("source", "kiosk")] if i % 50 == 25 else ())
-
 
 def planted():
     """Documents 1 501-1 508, in this order (Section 17.3 table)."""
@@ -97,7 +91,6 @@ def planted():
             [item(1, "CONS-STD", "85.50", 1, extra=[("modifier", "after-hours")])]),
     ]
 
-
 def mutate(lines):
     """V17-0778: its line 2 sent twice (a fourth element identical to the second)."""
     i = 778
@@ -109,10 +102,8 @@ def mutate(lines):
     out[i - 1] = doc(MUTATED, fac, day, "completed", "P17-%04d" % ((i * 7) % 600 + 1), its + [its[1]])
     return out
 
-
 def text(lines):
     return "".join(ln + "\n" for ln in lines)
-
 
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -139,7 +130,6 @@ def main():
         return 1
     print("FIXTURES OK (3 files)")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

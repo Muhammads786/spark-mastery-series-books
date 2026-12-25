@@ -1,10 +1,9 @@
-"""Healix Chapter 13: a colleague's aggregations (b1-hx-ch13-ex02 starter; spec v1 Section 4).
+"""Healix Chapter 13: a colleague's aggregations (b1-hx-ch13-ex02 starter; Section 4).
 
 The starter is never edited: copy it to labs/ch13/summary_fixed.py and fix the copy.
 No Spark action, no Python UDF, and money is never cast to a float.
 """
 from pyspark.sql import functions as F
-
 
 def summarise(derived):
     """Billable visits, one row per facility_key x payer, one agg of eight columns."""
@@ -24,7 +23,6 @@ def summarise(derived):
         )
     )
 
-
 def facility_totals(derived):
     """Billable visits, one row per facility_key: visits, patients, gross, discount, net."""
     return (
@@ -39,7 +37,6 @@ def facility_totals(derived):
             F.sum("net_fee").alias("net"),
         )
     )
-
 
 def week_totals(derived):
     """One global agg over all derived rows; money, patients and durations over billable rows only."""

@@ -4,7 +4,6 @@ Plain Python: no Spark import, no file access, no printing, no globals; integer
 arithmetic only. A prediction of Spark 4.1.1's read partitions for splittable files.
 """
 
-
 def min_partitions(conf, default_parallelism):
     """spark.sql.files.minPartitionNum if set, else spark.sql.leafNodeDefaultParallelism
     if set, else the session's defaultParallelism."""
@@ -16,13 +15,11 @@ def min_partitions(conf, default_parallelism):
         return int(value)
     return default_parallelism
 
-
 def split_size(file_sizes, max_partition_bytes, open_cost, min_partitions):
     """Step 1: min(maxPartitionBytes, max(openCost, total // minPartitions)),
     total = sum of (size + openCost) over all files."""
     total = sum(size + open_cost for size in file_sizes)
     return min(max_partition_bytes, max(open_cost, total // min_partitions))
-
 
 def plan_partitions(files, max_partition_bytes, open_cost, min_partitions):
     """Steps 2 and 3: cut each file at multiples of the split, sort the pieces by length

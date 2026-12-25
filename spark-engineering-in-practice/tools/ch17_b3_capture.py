@@ -18,7 +18,6 @@ GROUPS = (("A5", "ch17-A5-line-totals",
            "A8 (per_day.collect()): two HashAggregate pairs, one over the visits and one over the lines, meeting "
            "in a join after aggregation"))
 
-
 def capture(ui_url, out_dir):
     app_id = app_id_of(ui_url)
     print("B3 application %s at %s" % (app_id, ui_url))

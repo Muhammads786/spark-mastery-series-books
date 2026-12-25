@@ -10,7 +10,6 @@ import os
 import sys
 import time
 
-
 def main(argv):
     if not argv or argv[0].startswith("-"):
         sys.stderr.write("usage: ch22_reader.py <gold path> [--seconds N]\n")
@@ -45,7 +44,6 @@ def main(argv):
         spark.stop()
     print("versions caught (recorded): %s" % sorted(set(seen)))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

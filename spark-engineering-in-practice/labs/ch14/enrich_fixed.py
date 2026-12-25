@@ -1,4 +1,4 @@
-"""Healix Chapter 14: a colleague's joins (b1-hx-ch14-ex02 starter; spec v2 Section 4).
+"""Healix Chapter 14: a colleague's joins (b1-hx-ch14-ex02 starter; Section 4).
 
 The starter is never edited: copy it to labs/ch14/enrich_fixed.py and fix the copy.
 No Spark action, no Python UDF, and money is never cast to a float.
@@ -14,7 +14,6 @@ DERIVED_COLUMNS = ["visit_id", "patient_id", "facility_code", "visit_date", "dur
                    "fee_band", "is_billable"]
 LOOKUP_COLUMNS = ["facility_name", "timezone", "payer_name", "funding"]
 
-
 def read_reference(spark, path, schema):
     """Define a lookup read: header, enforceSchema=false, the given schema, FAILFAST; no other option."""
     return (spark.read
@@ -24,11 +23,9 @@ def read_reference(spark, path, schema):
             .schema(schema)
             .csv(path))
 
-
 def duplicate_keys(df, key):
     """The keys that appear more than once: columns <key> and rows (an empty result is the proof)."""
     return df.groupBy(key).agg(F.count(F.lit(1)).alias("rows")).filter(F.col("rows") > 1)
-
 
 def enrich(derived, clinics, payers):
     """Two left joins (the clinic, then the payer), then the explicit select."""
@@ -39,7 +36,6 @@ def enrich(derived, clinics, payers):
         *[derived["facility_key"] if c == "facility_key" else c for c in DERIVED_COLUMNS],
         "facility_name", "timezone", "payer_name", "funding",
     )
-
 
 def summarise_by_funding(enriched):
     """Billable rows, one row per facility_name x funding, one agg of five columns in order."""

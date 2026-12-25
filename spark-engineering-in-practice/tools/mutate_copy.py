@@ -11,7 +11,6 @@ import hashlib
 import os
 import sys
 
-
 def main(argv):
     if len(argv) < 3 or (argv[2] != "--append-line-of" and (len(argv) - 2) % 2 != 0):
         print(__doc__.strip().splitlines()[2], file=sys.stderr)
@@ -44,7 +43,6 @@ def main(argv):
     for p in (src, dst):
         print(hashlib.sha256(open(p, "rb").read()).hexdigest(), p)
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

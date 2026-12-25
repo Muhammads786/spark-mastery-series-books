@@ -5,7 +5,7 @@ chapters' own rules and compares each with the value the chapter (or its
 fixtures-and-derivations document) states. Independent of Spark: it confirms the
 fixtures and the arithmetic, not Spark's behaviour.
     python tools/s03_hand_calcs.py ch14|ch15|ch16
-Exit 0 when every value matches, 1 otherwise (report-before-change: a mismatch
+Exit 0 when every value matches, 1 otherwise (printed difference: a mismatch
 is reported, never "fixed" by changing an expected value).
 """
 import csv
@@ -21,12 +21,10 @@ FEE_RE = re.compile(r"-?[0-9]{1,6}(\.[0-9]{1,2})?")
 DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 RESULTS = []
 
-
 def check(label, got, want):
     ok = got == want
     RESULTS.append(ok)
     print("%s %s: %s%s" % ("MATCH" if ok else "DIFFERS", label, got, "" if ok else " (chapter: %s)" % (want,)))
-
 
 def classify(line):
     f = line.split(",")
@@ -37,7 +35,6 @@ def classify(line):
     if not DATE_RE.fullmatch(f[3]):
         return "visit_date"
     return None  # a clean line under the chapter's rules
-
 
 def load(mode):
     with open(os.path.join(DATA, FILES[mode]), encoding="utf-8") as fh:
@@ -54,7 +51,6 @@ def load(mode):
                           "payer": f[7], "status": f[8]})
     return lines, clean, quarantine
 
-
 def derive(r, net_from_raw=False):
     d = dict(r)
     d["facility_key"] = r["facility_code"].strip().upper()
@@ -69,14 +65,11 @@ def derive(r, net_from_raw=False):
     d["is_billable"] = r["status"] == "attended"
     return d
 
-
 LOOK = os.path.join("data", "healix", "ch14")
-
 
 def lookup(name):
     with open(os.path.join(LOOK, name), encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh))
-
 
 def funding_summary(rows):
     out = {}
@@ -91,7 +84,6 @@ def funding_summary(rows):
         g["discount"] += r["discount_amt"]
         g["net"] += r["net_fee"]
     return {k: (v["visits"], len(v["patients"]), v["gross"], v["discount"], v["net"]) for k, v in out.items()}
-
 
 def join(derived, clinics, payers, key="facility_key", how="left"):
     """Plain-Python join: every clinic row matching the key (fan-out allowed), then the payer."""
@@ -109,7 +101,6 @@ def join(derived, clinics, payers, key="facility_key", how="left"):
             out.append(dict(r, facility_name=c["facility_name"] if c else None,
                             funding=p["funding"] if p else None))
     return out
-
 
 def ch14():
     _, clean, quarantine = load("normal")
@@ -172,16 +163,13 @@ def ch14():
            sum(v[4] for v in s1.values()), sum(v[1] for v in s1.values())),
           (11708, 10807, D("1291685.00"), D("18405.00"), D("1273280.00"), 8033))
 
-
 HIST = os.path.join("data", "healix", "ch15")
 HFILES = {"normal": "appointment-status-history.csv", "mutation": "appointment-status-history-mutation.csv",
           "empty": "appointment-status-history-empty.csv"}
 
-
 def history(mode):
     with open(os.path.join(HIST, HFILES[mode]), encoding="utf-8") as fh:
         return [tuple(line.split(",")) for line in fh.read().split("\n")[1:-1]]
-
 
 def latest(rows, key=lambda r: (r[2], int(r[3])), reject=True):
     """(current rows, rejected ids): the top of each appointment by key; a top with two statuses rejected."""
@@ -198,7 +186,6 @@ def latest(rows, key=lambda r: (r[2], int(r[3])), reject=True):
         else:
             current.extend(top if not reject else top[:1])
     return current, rejected
-
 
 def ch15():
     names = {"A15-0002": ("did_not_attend", "06:01:00", 3335), "A15-0097": ("did_not_attend", "01:36:00", 2065),
@@ -279,10 +266,8 @@ def ch15():
     check("ch15 week to date sample rows (7 of 21, as the chapter's table)",
           [t for t in table if (t[0], t[1]) in {(w[0], w[1]) for w in want}], want)
 
-
 S16 = os.path.join("data", "healix", "ch16")
 TS_RE = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)")
-
 
 def ts16(text):
     """try_to_timestamp with yyyy-MM-dd'T'HH:mm:ssXXX, mirrored: an aware UTC datetime, or None."""
@@ -290,7 +275,6 @@ def ts16(text):
     if not text or not TS_RE.fullmatch(text):
         return None
     return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(timezone.utc)
-
 
 def sessions16(name, zone_rule="lookup", inner=False, rule3_tz_only=False, wall_clock=False):
     """Section 16.5.9 in plain Python with zoneinfo. Returns (rows read, kept rows, quarantine dict)."""
@@ -339,7 +323,6 @@ def sessions16(name, zone_rule="lookup", inner=False, rule3_tz_only=False, wall_
                      local.strftime("%Y-%m-%d %H"), "zone": zone, "utc_offset_min": offset, "duration_min": dur})
     return lines, kept, quarantine
 
-
 def daily16(kept):
     out = defaultdict(lambda: [0, 0, 0, 0])
     for r in kept:
@@ -350,7 +333,6 @@ def daily16(kept):
     for d in out.values():
         d[2] = d[0] - d[1]
     return {k: tuple(v) for k, v in out.items()}
-
 
 def ch16():
     lines, kept, q = sessions16("sessions.csv")
@@ -431,7 +413,6 @@ def ch16():
     check("ch16 ex01 n8 kept / quarantined / minutes", (len(k8), len(q8), sum(r["duration_min"] or 0 for r in k8)),
           (2240, 570, 76433))
 
-
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in CHAPTERS:
         sys.stderr.write("usage: s03_hand_calcs.py %s\n" % "|".join(CHAPTERS))
@@ -439,7 +420,6 @@ def main():
     globals()[sys.argv[1]]()
     print("HAND CALCS %s: %d of %d match the chapter" % ("OK" if all(RESULTS) else "DIFFER", sum(RESULTS), len(RESULTS)))
     return 0 if all(RESULTS) else 1
-
 
 CHAPTERS = ("ch14", "ch15", "ch16")
 

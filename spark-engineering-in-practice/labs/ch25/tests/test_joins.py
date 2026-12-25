@@ -13,14 +13,11 @@ import joins  # noqa: E402
 
 warnings.simplefilter("ignore", ResourceWarning)  # py4j sockets at session stop; not a test result
 
-
 def attempt(sid, read, write):
     return {"stageId": sid, "attemptId": 0, "shuffleReadRecords": read, "shuffleWriteRecords": write}
 
-
 def task(status, read):
     return {"taskId": 1, "status": status, "taskMetrics": {"shuffleReadMetrics": {"recordsRead": read}}}
-
 
 class JoinStageTests(unittest.TestCase):
     def test_the_one_stage_that_reads_and_writes(self):
@@ -43,7 +40,6 @@ class JoinStageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             joins.join_stage([attempt(1, True, 3)])
 
-
 class TaskReadsTests(unittest.TestCase):
     def test_sorted_success_only(self):
         tl = [task("SUCCESS", 1456), task("SUCCESS", 291), task("FAILED", 9), task("SUCCESS", 306)]
@@ -58,7 +54,6 @@ class TaskReadsTests(unittest.TestCase):
     def test_non_integer_raises(self):
         with self.assertRaises(ValueError):
             joins.task_reads([task("SUCCESS", "12")])
-
 
 class FormsTests(unittest.TestCase):
     """Six appointments (hot key P-H four times, P-1 and P-2 once each) and a three-row register."""
@@ -108,7 +103,6 @@ class FormsTests(unittest.TestCase):
 
     def test_constants(self):
         self.assertEqual((joins.HOT_KEY, joins.SALTS), ("P25-0000", 4))
-
 
 if __name__ == "__main__":
     result = unittest.main(exit=False, verbosity=2).result

@@ -4,12 +4,10 @@ from pyspark.sql import functions as F
 
 from healix_pipeline.contract import CLINIC_ZONE
 
-
 def first_delivery(events):
     """For each event_id, the row with the smallest emitted_at_utc (row_number() over event_id by emitted_at_utc)."""
     w = Window.partitionBy("event_id").orderBy(F.col("emitted_at_utc"))
     return events.withColumn("_rn", F.row_number().over(w)).where(F.col("_rn") == 1).drop("_rn")
-
 
 def hourly_counts(events):
     """Count per one-hour window of event_time_utc, clinic and status; hour_local = the window start in the

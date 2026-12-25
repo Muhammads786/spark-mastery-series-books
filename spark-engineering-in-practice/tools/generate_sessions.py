@@ -4,7 +4,7 @@ Writes data/healix/ch16/facilities.csv, sessions.csv, sessions-mutation.csv and
 sessions-empty.csv by the generation rule (a pure function of the session number i;
 no random numbers; zoneinfo for every local time), asserts that every generated local
 time exists and round-trips through its zone, then checks each file's data rows, size
-and SHA-256. A mismatch stops the pack (exit 1, report-before-change); the expected
+and SHA-256. A mismatch stops the pack (exit 1, printed difference); the expected
 values are never regenerated. facilities.csv is reused unchanged by Chapter 34. Run
 from the workspace root:
 
@@ -49,16 +49,13 @@ EXPECTED = {  # data rows, bytes, SHA-256
 }
 MUTATED = "S16-0578"
 
-
 def with_offset(t, zone):
     """Local time in the zone with the offset in force at that instant: 2026-04-02T08:14:00+11:00."""
     s = t.astimezone(zone).strftime("%Y-%m-%dT%H:%M:%S%z")
     return s[:-2] + ":" + s[-2:]
 
-
 def in_utc(t):
     return t.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-
 
 def generated_rows():
     out = []
@@ -80,7 +77,6 @@ def generated_rows():
                     "" if end is None else fmt(end)])
     return out
 
-
 def mutate(rows):
     """S16-0578 written with +10:00 instead of +11:00 in both fields (winter time a day early)."""
     for r in rows:
@@ -90,10 +86,8 @@ def mutate(rows):
             return r[0]
     raise SystemExit("no mutation candidate")
 
-
 def text(rows):
     return HEADER + "\n" + "".join(",".join(r) + "\n" for r in rows)
-
 
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -119,7 +113,6 @@ def main():
         return 1
     print("FIXTURES OK (4 files)")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

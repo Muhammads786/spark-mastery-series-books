@@ -1,8 +1,7 @@
 """Healix Chapter 11: read the billing extract strictly, lose no row.
 
-Exercise b1-hx-ch11-ex01 (spec v2), chapter Draft v3 Section 11.4.2 (S1-S10).
-Wave 2 session S02 pack (Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch11-ex01, chapter Draft v3 Section 11.4.2 (S1-S10).
+Chapter listing.
 
 Run from the workspace root (the reader labs/ch11/healix_reader.py sits beside
 this file and is imported after the arguments are read):
@@ -35,10 +34,8 @@ DATA_COLUMNS = ("visit_id", "patient_id", "facility_code", "visit_date", "durati
                 "discount", "payer", "status")
 REASONS = ("field_count", "gross_fee", "visit_date")
 
-
 def _ids(rem):
     return ["V11-%05d" % (k * 1000 + rem) for k in range(12)]
-
 
 EXPECTED_QUARANTINE = {
     "normal": {"field_count": _ids(500), "gross_fee": _ids(250), "visit_date": _ids(750)},
@@ -72,7 +69,6 @@ NEEDS = {"C1": ("A1", "A2", "A3"), "C2": ("A2",), "C3": ("A3",), "C4": ("A2", "A
 CHECK_ORDER = ["V0", "S1", "C1", "C2", "C3", "C4", "C5", "E1", "M1", "X1", "X3"]
 USAGE = "usage: healix_visit_read.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -90,7 +86,6 @@ def parse_args(argv):
         else:
             return None
     return (mode or "normal", pause)
-
 
 class Checks:
     def __init__(self):
@@ -110,7 +105,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -119,11 +113,9 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def visit_id_of(raw_line):
     """The text before the first comma of a raw line."""
     return raw_line.split(",", 1)[0]
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -491,7 +483,6 @@ def main(argv):
         spark.stop()
     return code
 
-
 def judge_c(cid, mode, by_reason, a3):
     """C2-C5 for normal and mutation mode; returns (status, detail), first failing reason wins."""
     if cid == "C2":
@@ -532,7 +523,6 @@ def judge_c(cid, mode, by_reason, a3):
             if a3["%s_%s" % (column, value)] != n:
                 return "FAIL", "%s %s=%d" % (column, value, a3["%s_%s" % (column, value)])
     return "PASS", "domains, ranges and the %s counts" % mode
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

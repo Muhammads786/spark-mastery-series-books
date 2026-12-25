@@ -36,7 +36,6 @@ CENSUS = """        n = sum(1 for f in files if f.startswith("part-") and f.ends
                 and os.path.isfile(os.path.join(path, f)) and not os.path.islink(os.path.join(path, f)))
 """
 
-
 def variants():
     """name -> (what it shows, base application, app edits, module edits)."""
     return {
@@ -87,11 +86,9 @@ def variants():
                               '            pause = False\n')], []),
     }
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply_edits(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -105,12 +102,10 @@ def apply_edits(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def main(argv):
     table = variants()
@@ -136,7 +131,6 @@ def main(argv):
         write(out, after)
     print("run: python %s [--empty | --mutation] [--pause]" % os.path.join(out_dir, "healix_layout.py"))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

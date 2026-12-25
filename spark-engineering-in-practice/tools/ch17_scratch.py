@@ -55,7 +55,6 @@ COUNT_LINES = '        F.count("*").alias("lines"),\n'
 
 GENUINE = "genuine run"
 
-
 def variants():
     """name -> (kind, (app source, app name, app edits), (module source, module name, module edits))."""
     app = (APP, "healix_documents.py", [])
@@ -89,11 +88,9 @@ def variants():
                                            + "  # ex02 n4\n")])),
     }
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -107,12 +104,10 @@ def apply(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def main(argv):
     table = variants()
@@ -134,7 +129,6 @@ def main(argv):
         write(out, after)
     print("run: python %s [--empty | --mutation]" % os.path.join(out_dir, app_name))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

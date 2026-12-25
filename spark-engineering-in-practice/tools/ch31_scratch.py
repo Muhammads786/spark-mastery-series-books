@@ -30,14 +30,11 @@ SET_LOOP = """    for item in sets:
         merged[k] = _parse_text(k, v, base[k])
 """
 
-
 def scratch(v):
     return "labs/ch31/scratch/%s/healix-pipeline" % v
 
-
 def sverify(v, name="verify_packaging.py"):
     return "labs/ch31/scratch/%s/%s" % (v, name)
-
 
 # variant: (source tree or None, destination, keep, edits); keep=True edits the destination in place (no copy).
 # edits: (path relative to the destination, old, new) or (path, None, text) to write a whole file.
@@ -75,11 +72,9 @@ VERIFIERS = {
 }
 IGNORE = shutil.ignore_patterns("build", "*.egg-info", "__pycache__", "*.pyc")
 
-
 def sha(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def replace_once(path, old, new):
     with open(path, encoding="utf-8") as fh:
@@ -91,7 +86,6 @@ def replace_once(path, old, new):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(new_text)
     sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True), path, path + " (scratch)"))
-
 
 def copy_tree(src, dst, keep):
     """Copy src to dst. keep=True: keep dst's own pyproject.toml (the starter's) and replace the rest."""
@@ -105,7 +99,6 @@ def copy_tree(src, dst, keep):
     if saved is not None:
         with open(os.path.join(dst, "pyproject.toml"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(saved)
-
 
 def main(v):
     if v not in VARIANTS:
@@ -146,7 +139,6 @@ def main(v):
         for f in sorted(files):
             p = os.path.join(root, f)
             print("SCRATCH %s sha256 %s" % (p, sha(p)))
-
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "")

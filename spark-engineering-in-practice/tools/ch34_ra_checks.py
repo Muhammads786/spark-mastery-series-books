@@ -1,5 +1,5 @@
 """Chapter 34 runtime assumptions RA-1, RA-2, RA-3, RA-5 and RA-9 (chapter, after Section 34.13): each prints RA-n OK or
-RA-n DIFFERS with what was seen; exit 1 if any differs (report-before-change: nothing is changed). Own Spark session.
+RA-n DIFFERS with what was seen; exit 1 if any differs (printed difference: nothing is changed). Own Spark session.
     python tools/ch34_ra_checks.py
 """
 import importlib.util
@@ -13,13 +13,11 @@ from pyspark.sql import functions as F  # noqa: E402
 
 bad = []
 
-
 def report(name, got, want):
     ok = got == want
     print("%s %s" % (name, "OK" if ok else "DIFFERS: got %r expected %r" % (got, want)))
     if not ok:
         bad.append(name)
-
 
 def main():
     # RA-9: importing the job starts no Spark session
@@ -64,7 +62,6 @@ def main():
     spark.stop()
     print("RA SUMMARY differs: %s" % (bad or "none"))
     return 1 if bad else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

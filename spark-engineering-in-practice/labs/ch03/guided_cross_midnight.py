@@ -1,7 +1,7 @@
 # labs/ch03/guided_cross_midnight.py
 # Scratch copy of healix_daily_attendance.py for Chapter 3 Part 4 guided practice:
 # S9, S10 and S11 deleted (nothing is written); G1-G5 added after S8.
-# Chapter 3: daily appointment records by facility-local report date (b1-hx-ch03-ex01 spec v4).
+# Chapter 3: daily appointment records by facility-local report date.
 # Run from the workspace root:
 #   python labs/ch03/healix_daily_attendance.py            normal run
 #   python labs/ch03/healix_daily_attendance.py --empty    empty-extract run
@@ -77,16 +77,13 @@ facilities_schema = StructType([
     StructField("timezone", StringType()),
 ])
 
-
 class VerificationFailed(Exception):
     pass
-
 
 def report(cid, bad_rows):
     """Named read-check line; returns True on PASS."""
     print(f"CHECK {cid} PASS" if bad_rows == 0 else f"CHECK {cid} FAIL ({bad_rows} rows)")
     return bad_rows == 0
-
 
 # S4 Session (UTC session time zone is a required assumption of S8)
 spark = (

@@ -11,10 +11,8 @@ from importlib.resources import files
 
 from healix_pipeline.contract import CLINIC_ZONE
 
-
 class ConfigError(Exception):
     """A configuration the job cannot run with; cli.main prints 'CONFIG ERROR: <reason>' and returns 2."""
-
 
 @dataclasses.dataclass(frozen=True)
 class Config:
@@ -30,11 +28,9 @@ class Config:
         """Every field, tuples as lists (the --check-config document)."""
         return {k: list(v) if isinstance(v, tuple) else v for k, v in dataclasses.asdict(self).items()}
 
-
 def defaults():
     """Layer 1: the packaged defaults, read through importlib.resources (Section 31.5.6)."""
     return tomllib.loads(files("healix_pipeline").joinpath("defaults.toml").read_text(encoding="utf-8"))
-
 
 def _parse_text(key, text, default):
     """An environment or --set value is text: a whole number for an integer key, comma-separated for a list key."""
@@ -48,7 +44,6 @@ def _parse_text(key, text, default):
     if isinstance(default, list):
         return [p.strip() for p in text.split(",") if p.strip()]
     return text
-
 
 def _validate(merged):
     sp = merged["shuffle_partitions"]
@@ -76,7 +71,6 @@ def _validate(merged):
         raise ConfigError("app_name: expected a non-empty string")
     merged["clinics"] = sorted(set(clinics))
     return merged
-
 
 def load_config(conf_dir, profile, environ=None, sets=()):
     """The resolved, validated Config for one run (Section 31.5.6, steps 1-5)."""

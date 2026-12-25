@@ -1,7 +1,7 @@
 # labs/ch06/scratch/scratch_rerun_v2.py (scratch copy of version 2: rerun into a fresh scratch root)
-# Chapter 6 Part 2: the self-referral change (b1-hx-ch06-ex02 spec v2.2, erratum E1).
+# Chapter 6 Part 2: the self-referral change.
 # Version 2 is published beside version 1 (V1_ROOT read-only); prints a change report against version 1.
-# Reference solution (implementation materials; kept separate from the chapter, AMB-HX-26).
+# Reference solution.
 # Run from the workspace root:
 #   python labs/ch06/healix_intake_report_v2.py              normal run (needs the published version 1 report)
 #   python labs/ch06/healix_intake_report_v2.py --empty      empty-extract run (_empty paths)

@@ -109,7 +109,6 @@ OFFSETS_PRINT = ('        def _show(rel):  # scratch 3f\n'
 RESUME_CONST = ('RESUME = os.environ.get("CH30_3C_RESUME") == "1"  # 3c: the second process\n'
                 'PROG1_FILE = os.path.join(OUT_BASE, "normal-run1-progress.json")  # 3c: run 1\'s progress, saved by process 1\n')
 
-
 def variants():
     """name -> (what it shows, eventtime base, app edits, recovery edits, eventtime edits, streaming edits)."""
     return {
@@ -181,11 +180,9 @@ def variants():
                     [], [], [('.write.mode("append").partitionBy("batch_id")', '.write.mode("overwrite").partitionBy("batch_id")')], []),
     }
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply_edits(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -202,12 +199,10 @@ def apply_edits(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def main(argv):
     table = variants()
@@ -239,7 +234,6 @@ def main(argv):
         write(out, after)
     print("run: python %s [--empty | --mutation]" % os.path.join(out_dir, "healix_recovery.py"))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
