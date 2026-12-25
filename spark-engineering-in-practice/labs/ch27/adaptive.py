@@ -41,7 +41,7 @@ FORMS = {
         "spark.sql.adaptive.enabled": "true",
         "spark.sql.shuffle.partitions": "200",
         "spark.sql.autoBroadcastJoinThreshold": "-1",
-        "spark.sql.adaptive.autoBroadcastJoinThreshold": "10485760",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "32768",
         "spark.sql.adaptive.coalescePartitions.enabled": "true",
         "spark.sql.adaptive.skewJoin.enabled": "true",
         "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "5.0",

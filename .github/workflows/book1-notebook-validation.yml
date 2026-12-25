@@ -13,6 +13,11 @@ on:
         type: string
         default: setup-check
         required: true
+  pull_request:
+    paths:
+      - 'spark-engineering-in-practice/**'
+      - 'scripts/book1_notebook_ci.py'
+      - '.github/workflows/book1-notebook-*.yml'
 permissions:
   contents: read
 jobs:
@@ -23,280 +28,280 @@ jobs:
       notebook: ${{ inputs.chapter }}
       index: '001'
   run_001:
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full' || inputs.suite == 'smoke') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full' || inputs.suite == 'smoke') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'setup-check'
       index: '001'
   run_002:
     needs: run_001
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full' || inputs.suite == 'smoke') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full' || inputs.suite == 'smoke') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch02'
       index: '002'
   run_003:
     needs: run_002
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch03'
       index: '003'
   run_004:
     needs: run_003
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch04'
       index: '004'
   run_005:
     needs: run_004
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch05'
       index: '005'
   run_006:
     needs: run_005
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch06'
       index: '006'
   run_007:
     needs: run_006
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch07'
       index: '007'
   run_008:
     needs: run_007
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch08'
       index: '008'
   run_009:
     needs: run_008
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch09'
       index: '009'
   run_010:
     needs: run_009
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch10'
       index: '010'
   run_011:
     needs: run_010
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch11'
       index: '011'
   run_012:
     needs: run_011
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch12'
       index: '012'
   run_013:
     needs: run_012
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch13'
       index: '013'
   run_014:
     needs: run_013
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch14'
       index: '014'
   run_015:
     needs: run_014
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch15'
       index: '015'
   run_016:
     needs: run_015
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch16'
       index: '016'
   run_017:
     needs: run_016
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch17'
       index: '017'
   run_018:
     needs: run_017
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch18'
       index: '018'
   run_019:
     needs: run_018
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch19'
       index: '019'
   run_020:
     needs: run_019
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch20'
       index: '020'
   run_021:
     needs: run_020
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch21'
       index: '021'
   run_022:
     needs: run_021
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch22'
       index: '022'
   run_023:
     needs: run_022
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch23'
       index: '023'
   run_024:
     needs: run_023
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch24'
       index: '024'
   run_025:
     needs: run_024
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch25'
       index: '025'
   run_026:
     needs: run_025
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch26'
       index: '026'
   run_027:
     needs: run_026
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch27'
       index: '027'
   run_028:
     needs: run_027
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch28'
       index: '028'
   run_029:
     needs: run_028
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch29'
       index: '029'
   run_030:
     needs: run_029
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch30'
       index: '030'
   run_031:
     needs: run_030
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch31'
       index: '031'
   run_032:
     needs: run_031
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch32'
       index: '032'
   run_033:
     needs: run_032
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch33'
       index: '033'
   run_034:
     needs: run_033
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch34'
       index: '034'
   run_035:
     needs: run_034
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch21'
       index: '035'
   run_036:
     needs: run_035
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch27'
       index: '036'
   run_037:
     needs: run_036
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch31'
       index: '037'
   run_038:
     needs: run_037
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch32'
       index: '038'
   run_039:
     needs: run_038
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch33'
       index: '039'
   run_040:
     needs: run_039
-    if: ${{ always() && !cancelled() && (inputs.suite == 'full') }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'pull_request' || inputs.suite == 'full') }}
     uses: ./.github/workflows/book1-notebook-job.yml
     with:
       notebook: 'ch34'
@@ -322,7 +327,7 @@ jobs:
           path: downloaded
       - name: Consolidate and check expected results
         env:
-          SUITE: ${{ inputs.suite }}
+          SUITE: ${{ github.event_name == 'pull_request' && 'full' || inputs.suite }}
           CHAPTER: ${{ inputs.chapter }}
         run: python scripts/book1_notebook_ci.py collect --suite "$SUITE" --chapter "$CHAPTER"
       - name: Upload consolidated evidence ZIP
