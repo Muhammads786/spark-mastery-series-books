@@ -41,10 +41,17 @@ git push --quiet --set-upstream origin lab-change
 COMMIT="$(git rev-parse HEAD)"
 gh pr create --repo "$REPO" --base main --head lab-change --title "Lab change" --body "Runs the tests; deploys nothing."
 wait_run pull_request pr-run.json
+# Record jobs that the workflow deployed, also when a later step fails.
+b2_record_new job
 gh pr merge lab-change --repo "$REPO" --squash
 git switch --quiet main; git pull --quiet
 COMMIT="$(git rev-parse HEAD)"
 wait_run push main-run.json
+# Record jobs that the workflow deployed, also when a later step fails.
+b2_record_new job
 gh pr list --repo "$REPO" --state merged --json number,title,mergedAt > "$STATE/evidence/pull-requests.json"
 databricks jobs list --output json | jq '{names: ([.[]?.settings.name | select(contains("b2-ch15-healix-weekly"))] | sort), count: ([.[]?.settings.name | select(contains("b2-ch15-healix-weekly"))] | length)}' > "$STATE/evidence/deployed.json"
+# The workflow deployed jobs through the bundle; record them so that down.sh removes them.
+b2_record_new job
+b2_record_new workspace-folder
 b2_lab_end

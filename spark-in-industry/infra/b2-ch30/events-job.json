@@ -1,0 +1,70 @@
+{
+  "name": "b2-ch30-events",
+  "tags": {
+    "lab": "b2-ch30",
+    "book": "spark-mastery-book2",
+    "chapter": "30"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "stream_events",
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch30/stream_events.py",
+        "parameters": [
+          "--input",
+          "/Volumes/b2_ch30_lab/ops/files/F6/landing",
+          "--table",
+          "b2_ch30_lab.ops.{{job.parameters.table}}",
+          "--checkpoint",
+          "/Volumes/b2_ch30_lab/ops/files/checkpoints/{{job.parameters.checkpoint}}",
+          "--evidence",
+          "/Volumes/b2_ch30_lab/ops/files/evidence/{{job.parameters.evidence}}",
+          "--write",
+          "{{job.parameters.write}}",
+          "--new-checkpoint",
+          "{{job.parameters.new_checkpoint}}",
+          "--copy-from",
+          "{{job.parameters.copy_from}}"
+        ]
+      },
+      "environment_key": "default"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "default",
+      "spec": {
+        "environment_version": "5"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "table",
+      "default": "f6_events"
+    },
+    {
+      "name": "checkpoint",
+      "default": "events-v1"
+    },
+    {
+      "name": "evidence",
+      "default": "f6-baseline"
+    },
+    {
+      "name": "write",
+      "default": "append"
+    },
+    {
+      "name": "new_checkpoint",
+      "default": "allow"
+    },
+    {
+      "name": "copy_from",
+      "default": "none"
+    }
+  ]
+}

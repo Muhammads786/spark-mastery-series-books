@@ -1,0 +1,7 @@
+appointment_id,facility_code,status,last_seq,is_deleted
+A12-001,HX-BLK,booked,201,false
+A12-002,HX-CBD,booked,188,false
+A12-003,HX-PAR,booked,190,false
+A12-004,HX-BNE,booked,195,false
+A12-005,HX-BNE,booked,196,false
+A12-006,HX-CBD,attended,230,false

@@ -38,6 +38,7 @@ list_lab_resources() {
   b2_az_groups || return 1
 }
 
+b2_down_begin
 b2_snapshot
 b2_each resource-group az group delete --yes --name
 b2_teardown_check

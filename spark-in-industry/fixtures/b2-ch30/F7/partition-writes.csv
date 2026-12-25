@@ -1,0 +1,15 @@
+written_utc,run_id,table,mode,input_version,facility_code,attended
+2026-04-06T05:23:50Z,R-0500,gold.clinic_attendance,OVERWRITE,41,HX-BLK,28
+2026-04-06T05:23:50Z,R-0500,gold.clinic_attendance,OVERWRITE,41,HX-BNE,29
+2026-04-06T05:23:50Z,R-0500,gold.clinic_attendance,OVERWRITE,41,HX-CBD,28
+2026-04-06T05:23:50Z,R-0500,gold.clinic_attendance,OVERWRITE,41,HX-PAR,22
+2026-04-06T07:19:50Z,R-0700,gold.clinic_attendance,OVERWRITE,42,HX-BLK,28
+2026-04-06T07:19:50Z,R-0700,gold.clinic_attendance,OVERWRITE,42,HX-BNE,29
+2026-04-06T07:19:50Z,R-0700,gold.clinic_attendance,OVERWRITE,42,HX-CBD,29
+2026-04-06T07:19:50Z,R-0700,gold.clinic_attendance,OVERWRITE,42,HX-PAR,24
+2026-04-06T07:19:50Z,R-0700,gold.attendance_ledger,APPEND,42,ALL,110
+2026-04-06T07:24:50Z,R-0600,gold.clinic_attendance,OVERWRITE,41,HX-BLK,28
+2026-04-06T07:24:50Z,R-0600,gold.clinic_attendance,OVERWRITE,41,HX-BNE,29
+2026-04-06T07:24:50Z,R-0600,gold.clinic_attendance,OVERWRITE,41,HX-CBD,28
+2026-04-06T07:24:50Z,R-0600,gold.clinic_attendance,OVERWRITE,41,HX-PAR,22
+2026-04-06T07:24:50Z,R-0600,gold.attendance_ledger,APPEND,41,ALL,107

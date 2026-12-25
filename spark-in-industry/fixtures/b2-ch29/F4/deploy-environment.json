@@ -1,0 +1,9 @@
+{
+  "command": "databricks bundle deploy --target prod",
+  "runner": "release-runner-2",
+  "started_by": "release pipeline",
+  "environment": {
+    "BUNDLE_VAR_catalog": "healix_dev",
+    "DATABRICKS_HOST": "https://example.invalid"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Book 2, Chapter 28, platform lab b2-ch28: checks the evidence and lists the resources, read only (draft v0.11). Staged, NOT RUN.
+# Book 2, Chapter 28, platform lab b2-ch28: checks the evidence and lists the resources, read only (draft v0.12). Staged, NOT RUN.
 set -euo pipefail
 LAB=b2-ch28
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -22,5 +22,5 @@ b2_check "the job's folder had no extract" b2_evidence incident-landing.json
 b2_check "the recovery run published the reference pack" b2_evidence recovery-pack.json
 b2_check "the guarded run on the empty folder failed" b2_evidence guarded-run.json
 b2_check "the history shows success, success, failure in that order" b2_evidence history.json
-b2_check "the incident record is filled in" b2_evidence incident-record.json
+b2_check "the post-incident report answers all seven questions" b2_evidence post-incident-report.json
 b2_verify_end

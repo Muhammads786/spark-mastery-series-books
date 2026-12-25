@@ -33,7 +33,11 @@ def holds(rule, document):
     if value is MISSING:
         return False, "missing"
     if "equals" in rule:
-        return type(value) is type(rule["equals"]) and value == rule["equals"], value
+        expected = rule["equals"]
+        if is_number(value) and is_number(expected):
+            # JSON has one number type: 10 and 10.0 are equal. Booleans stay distinct from numbers.
+            return value == expected, value
+        return type(value) is type(expected) and value == expected, value
     if "one_of" in rule:
         return value in rule["one_of"], value
     if "starts_with" in rule:

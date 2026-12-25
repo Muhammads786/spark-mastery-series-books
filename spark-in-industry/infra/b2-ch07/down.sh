@@ -19,6 +19,7 @@ list_lab_resources() {
   b2_dbx_code || return 1
 }
 
+b2_down_begin
 b2_snapshot
 b2_each job databricks jobs delete
 b2_each warehouse databricks warehouses delete

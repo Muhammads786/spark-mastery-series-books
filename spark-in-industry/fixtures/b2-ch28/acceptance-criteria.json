@@ -1,0 +1,64 @@
+{
+  "criteria": [
+    {
+      "number": 1,
+      "criterion": "Baseline",
+      "requirement": "A known-good state is established before the failure is injected."
+    },
+    {
+      "number": 2,
+      "criterion": "Failure injection",
+      "requirement": "Reproducible code creates the incident."
+    },
+    {
+      "number": 3,
+      "criterion": "Failure evidence",
+      "requirement": "The injected fault is shown to cause an error or a wrong state."
+    },
+    {
+      "number": 4,
+      "criterion": "Diagnosis",
+      "requirement": "The evidence is enough to find the root cause without help."
+    },
+    {
+      "number": 5,
+      "criterion": "Recovery",
+      "requirement": "A technically correct recovery procedure is carried out."
+    },
+    {
+      "number": 6,
+      "criterion": "Data reconciliation",
+      "requirement": "Recovered results are compared with independently established expected results."
+    },
+    {
+      "number": 7,
+      "criterion": "Idempotency",
+      "requirement": "The recovery or the corrected step is repeated and changes nothing, where that applies."
+    },
+    {
+      "number": 8,
+      "criterion": "Prevention",
+      "requirement": "A preventive control is implemented and tested."
+    },
+    {
+      "number": 9,
+      "criterion": "Negative testing",
+      "requirement": "The control is shown to detect or block the original failure."
+    },
+    {
+      "number": 10,
+      "criterion": "Isolation",
+      "requirement": "Nothing outside the exercise is changed."
+    },
+    {
+      "number": 11,
+      "criterion": "Reproducibility",
+      "requirement": "The exercise runs in a fresh environment without manual repair of the code."
+    },
+    {
+      "number": 12,
+      "criterion": "Post-incident report",
+      "requirement": "The findings and the recovery evidence are written down."
+    }
+  ]
+}

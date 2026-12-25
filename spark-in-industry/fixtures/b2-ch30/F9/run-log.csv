@@ -1,0 +1,4 @@
+time_utc,run_id,level,message
+2026-04-06T06:00:03Z,run-0406,INFO,read silver.appointments
+2026-04-06T06:01:40Z,run-0406,INFO,wrote gold.clinic_attendance: 4 rows
+2026-04-06T06:01:44Z,run-0406,INFO,all tasks succeeded; errors 0; warnings 0

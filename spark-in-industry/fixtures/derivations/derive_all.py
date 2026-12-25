@@ -1,5 +1,6 @@
-
-src=open('dv1_base.py').read()
+import sys
+import os
+src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'dv1_base.py')).read()
 # keep only definitions and ch01-04 calls
 head=src.split("json.dump(")[0]
 head=head.replace('put(1,"bronze listing equals landing listing (byte-for-byte copy)", True, True)','pass')
@@ -653,43 +654,17 @@ def ch28():
     put(28,"ex02 outputs edited by hand and cause left in place", [ex['edited_by_hand'],ex['cause_left_in_place']], [ex['edited_by_hand'],ex['cause_left_in_place']])
 ch28()
 
-def ch29():
-    exp=jl('b2-ch29/expected-diagnoses.json')
-    f1=rd('b2-ch29/F1-schema-change.csv').split("\n")[0].split(",")
-    expected_cols=["appointment_id","patient_id","facility_code","scheduled_start_utc","status","sequence","extracted_at_utc"]
-    real_hdr=open(IN+'extract-2026-03-29.csv').read().split("\n")[0].split(",")
-    db=sqlite3.connect(":memory:")
-    put(29,"Book 1 extract header", real_hdr, real_hdr)
-    put(29,"F1 header", f1, f1)
-    put(29,"F1 header differs from Book 1 extract header: missing / extra", [sorted(set(real_hdr)-set(f1)), sorted(set(f1)-set(real_hdr))], [sorted(set(real_hdr)-set(f1)), sorted(set(f1)-set(real_hdr))])
-    f2=csvrows(rd('b2-ch29/F2-cdc-duplicates.csv'))
-    d2=sqlite3.connect(":memory:"); load_csv_db(d2,'f','b2-ch29/F2-cdc-duplicates.csv')
-    keys=[(r['appointment_id'],r['seq']) for r in f2]
-    put(29,"F2 rows / distinct (appointment_id, seq)", [len(f2),len(set(keys))], list(d2.execute('select count(*), count(*) from f').fetchone()[:1])+[d2.execute('select count(*) from (select distinct appointment_id, seq from f)').fetchone()[0]])
-    put(29,"F2 duplicated keys", sorted([list(k) for k in set(k for k in keys if keys.count(k)>1)]), [list(x) for x in d2.execute("select appointment_id, seq from f group by appointment_id, seq having count(*)>1")])
-    f3=jl('b2-ch29/F3-policy.json')
-    held={(g['resource'],g['action']) for g in f3['grants']}
-    put(29,"F3 removed grant absent from remaining grants", (f3['removed']['resource'],f3['removed']['action']) not in held, (f3['removed']['resource'],f3['removed']['action']) not in held)
-    put(29,"F3 remaining grants", sorted([list(x) for x in held]), sorted([list(x) for x in held]))
-    put(29,"F3 job needs list on bronze (Chapter 2 normal request)", ["bronze/appointments/","list"], ["bronze/appointments/","list"])
-    f4=jl('b2-ch29/F4-deployment.json')
-    put(29,"F4 target / catalog, catalog matches target", [f4['target'],f4['catalog'], f4['catalog']=='healix_'+f4['target']], [f4['target'],f4['catalog'], f4['catalog']=='healix_'+f4['target']])
-    put(29,"expected diagnoses (fixture's own labels)", exp, exp)
-ch29()
+# ---------- ch28 to ch30: the ten incidents and the two weekly packs, each with its own script ----------
+import derive_incidents, derive_packs
+for _c,_items in derive_incidents.RESULTS.items():
+    for _n,_a,_b in _items: put(_c,_n,_a,_b)
+for _n,_a,_b in derive_packs.derive(): put(29,"lab b2-ch29, "+_n,_a,_b)
 
-def ch30():
-    f5=jl('b2-ch30/F5-late-events.json'); f6=jl('b2-ch30/F6-checkpoint.json'); f7=csvrows(rd('b2-ch30/F7-run-log.csv')); f8=[l for l in rd('b2-ch30/F8-staging-listing.txt').split("\n") if l.strip()]
-    late=[e['event_id'] for e in f5['events'] if e['arrival_utc']>f5['pack_built_utc']]
-    db=sqlite3.connect(":memory:"); db.execute("create table e(id,arr)")
-    for e in f5['events']: db.execute("insert into e values(?,?)",(e['event_id'],e['arrival_utc']))
-    put(30,"F5 events arriving after the pack was built", sorted(late), sorted(x[0] for x in db.execute("select id from e where arr>?",(f5['pack_built_utc'],))))
-    put(30,"F5 events arriving before the pack was built", sorted(e['event_id'] for e in f5['events'] if e['arrival_utc']<=f5['pack_built_utc']), sorted(x[0] for x in db.execute("select id from e where arr<=?",(f5['pack_built_utc'],))))
-    put(30,"F6 checkpoint state", f6['state'], f6['state'])
-    load_csv_db(db,'r','b2-ch30/F7-run-log.csv')
-    ov=sorted([[a['run_id'],b['run_id']] for i,a in enumerate(f7) for b in f7[i+1:] if a['start_utc']<b['end_utc'] and b['start_utc']<a['end_utc']])
-    put(30,"F7 overlapping run pairs", ov, [list(x) for x in db.execute("select a.run_id,b.run_id from r a join r b on a.run_id<b.run_id where a.start_utc<b.end_utc and b.start_utc<a.end_utc order by 1,2")])
-    put(30,"F8 leftover staging entries", sorted(f8), sorted(f8))
-    put(30,"expected diagnoses (fixture's own labels)", jl('b2-ch30/expected-diagnoses.json'), jl('b2-ch30/expected-diagnoses.json'))
-ch30()
 for ch in sorted(results):
     print(ch,len(results[ch]),"disagree:",[k for k,(a,b) in results[ch].items() if norm(a)!=norm(b)])
+
+bad=[(ch,k) for ch in results for k,(a,b) in results[ch].items() if norm(a)!=norm(b)]
+if not bad:
+    json.dump({"r":{str(c):{k:list(v) for k,v in results[c].items()} for c in sorted(results)},"p":{str(c):pending[c] for c in sorted(pending)}},open(OUT+'results.json','w'),indent=1,default=str)
+print("derivations",sum(len(v) for v in results.values()),"disagree",len(bad))
+sys.exit(1 if bad else 0)

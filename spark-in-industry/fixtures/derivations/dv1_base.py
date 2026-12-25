@@ -1,7 +1,7 @@
 
 import os, json, hashlib, sqlite3, csv, io, re, datetime as dt
 from zoneinfo import ZoneInfo
-FX='/workspace/book2-spark/drafts/v0.7/fixtures/'
+FX=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 OUT=FX+'derivations/'
 os.makedirs(OUT, exist_ok=True)
 IN=FX+'inputs/ch34/'

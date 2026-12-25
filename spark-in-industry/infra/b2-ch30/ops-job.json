@@ -1,0 +1,48 @@
+{
+  "name": "b2-ch30-ops",
+  "tags": {
+    "lab": "b2-ch30",
+    "book": "spark-mastery-book2",
+    "chapter": "30"
+  },
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "incidents_ops",
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch30/incidents_ops.py",
+        "parameters": [
+          "--incident",
+          "{{job.parameters.incident}}",
+          "--phase",
+          "{{job.parameters.phase}}",
+          "--files",
+          "/Volumes/b2_ch30_lab/ops/files",
+          "--schema",
+          "b2_ch30_lab.ops"
+        ]
+      },
+      "environment_key": "default"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "default",
+      "spec": {
+        "environment_version": "5"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "incident",
+      "default": "F5"
+    },
+    {
+      "name": "phase",
+      "default": "baseline"
+    }
+  ]
+}

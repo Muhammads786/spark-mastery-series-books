@@ -1,0 +1,13 @@
+event_id,facility_code,batch_id,source_file
+E301,HX-BNE,0,events-01.json
+E302,HX-CBD,0,events-01.json
+E303,HX-PAR,0,events-01.json
+E304,HX-BLK,0,events-01.json
+E305,HX-BNE,1,events-02.json
+E306,HX-CBD,1,events-02.json
+E307,HX-PAR,1,events-02.json
+E308,HX-BLK,1,events-02.json
+E309,HX-BNE,2,events-03.json
+E310,HX-CBD,2,events-03.json
+E311,HX-PAR,2,events-03.json
+E312,HX-BLK,2,events-03.json

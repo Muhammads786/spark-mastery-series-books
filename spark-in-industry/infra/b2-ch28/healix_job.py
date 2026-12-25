@@ -1,4 +1,4 @@
-"""Book 2, Chapter 28, platform lab b2-ch28: the weekly pack with an optional guard against empty input (draft v0.11, not run).
+"""Book 2, Chapter 28, platform lab b2-ch28: the weekly pack with an optional guard against empty input (draft v0.12, not run).
 
     healix_job.py --week-start 2026-03-30 --input <landing> --output <gold> --evidence <evidence folder>
 """

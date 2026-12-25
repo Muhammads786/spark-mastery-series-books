@@ -1,0 +1,39 @@
+{
+  "stages": [
+    {
+      "order": 1,
+      "id": "detection_and_evidence",
+      "name": "Detection and evidence collection"
+    },
+    {
+      "order": 2,
+      "id": "triage_and_containment",
+      "name": "Triage and containment"
+    },
+    {
+      "order": 3,
+      "id": "root_cause_analysis",
+      "name": "Root cause analysis"
+    },
+    {
+      "order": 4,
+      "id": "controlled_recovery",
+      "name": "Controlled technical recovery"
+    },
+    {
+      "order": 5,
+      "id": "reconciliation_and_validation",
+      "name": "Data reconciliation and validation"
+    },
+    {
+      "order": 6,
+      "id": "prevention_and_negative_testing",
+      "name": "Preventive engineering and negative testing"
+    },
+    {
+      "order": 7,
+      "id": "post_incident_report",
+      "name": "Post-incident report"
+    }
+  ]
+}

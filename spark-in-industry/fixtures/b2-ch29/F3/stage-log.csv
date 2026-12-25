@@ -1,0 +1,5 @@
+time_utc,run_id,stage,state,rows,detail
+2026-04-06T06:00:05Z,run-0406,sign-in,SUCCEEDED,,token accepted for svc-healix-weekly
+2026-04-06T06:01:10Z,run-0406,extract,SUCCEEDED,382,read bronze.files
+2026-04-06T06:02:30Z,run-0406,silver,SUCCEEDED,171,wrote silver.files/run-0406; complete marker present
+2026-04-06T06:03:02Z,run-0406,publish,FAILED,0,PERMISSION_DENIED: svc-healix-weekly does not have WRITE VOLUME on healix_prod.gold.files

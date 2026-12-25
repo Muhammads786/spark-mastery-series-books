@@ -1,0 +1,7 @@
+principal,object,privilege
+svc-healix-weekly,healix_prod.bronze.files,READ VOLUME
+svc-healix-weekly,healix_prod.silver.files,READ VOLUME
+svc-healix-weekly,healix_prod.silver.files,WRITE VOLUME
+svc-healix-weekly,healix_prod.gold.files,READ VOLUME
+healix-analysts,healix_prod.gold.files,READ VOLUME
+healix-platform-admins,healix_prod,MANAGE

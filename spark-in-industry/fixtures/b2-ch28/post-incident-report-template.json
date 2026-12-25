@@ -1,0 +1,48 @@
+{
+  "incident": "",
+  "severity": "",
+  "questions": [
+    {
+      "number": 1,
+      "question": "What happened?",
+      "answer": "",
+      "evidence_files": []
+    },
+    {
+      "number": 2,
+      "question": "How was it detected?",
+      "answer": "",
+      "evidence_files": []
+    },
+    {
+      "number": 3,
+      "question": "What was the root cause?",
+      "answer": "",
+      "evidence_files": []
+    },
+    {
+      "number": 4,
+      "question": "What was the business impact?",
+      "answer": "",
+      "evidence_files": []
+    },
+    {
+      "number": 5,
+      "question": "How was the affected data recovered?",
+      "answer": "",
+      "evidence_files": []
+    },
+    {
+      "number": 6,
+      "question": "What evidence confirms successful recovery?",
+      "answer": "",
+      "evidence_files": []
+    },
+    {
+      "number": 7,
+      "question": "What controls will prevent recurrence?",
+      "answer": "",
+      "evidence_files": []
+    }
+  ]
+}

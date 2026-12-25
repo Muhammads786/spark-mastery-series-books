@@ -1,0 +1,9 @@
+2026-04-07T03:30:00Z  checkpoints/events/metadata
+2026-04-07T03:30:00Z  checkpoints/events/offsets/0
+2026-04-07T03:30:00Z  checkpoints/events/offsets/1
+2026-04-07T03:30:00Z  checkpoints/events/offsets/2
+2026-04-07T03:30:00Z  checkpoints/events/offsets/3
+2026-04-07T03:30:00Z  checkpoints/events/commits/0
+2026-04-07T03:30:00Z  checkpoints/events/commits/1
+2026-04-07T03:30:00Z  checkpoints/events/commits/2
+2026-04-07T04:10:00Z  (no entries under checkpoints/events)

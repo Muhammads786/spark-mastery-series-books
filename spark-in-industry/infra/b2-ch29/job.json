@@ -8,24 +8,64 @@
   "max_concurrent_runs": 1,
   "tasks": [
     {
-      "task_key": "weekly_pack",
+      "task_key": "extract",
       "max_retries": 0,
       "timeout_seconds": 1800,
       "spark_python_task": {
         "python_file": "__WORKSPACE_DIR__/b2-ch29/healix_job.py",
         "parameters": [
+          "--stage",
+          "extract",
           "--week-start",
           "2026-03-30",
           "--target",
           "prod",
           "--catalog",
           "{{job.parameters.catalog}}",
+          "--environment-check",
+          "{{job.parameters.environment_check}}",
           "--input",
-          "/Volumes/{{job.parameters.catalog}}/bronze/files/2026-03-30",
+          "/Volumes/b2_ch29_prod/bronze/files/{{job.parameters.input}}",
+          "--stage-dir",
+          "/Volumes/b2_ch29_prod/silver/files/{{job.parameters.area}}/{{job.parameters.input}}",
           "--output",
-          "/Volumes/{{job.parameters.catalog}}/gold/files/packs",
+          "/Volumes/{{job.parameters.catalog}}/gold/files/{{job.parameters.area}}/packs",
           "--evidence",
-          "/Volumes/{{job.parameters.catalog}}/gold/files/evidence/pack"
+          "/Volumes/{{job.parameters.catalog}}/gold/files/{{job.parameters.area}}/evidence"
+        ]
+      },
+      "environment_key": "default"
+    },
+    {
+      "task_key": "publish",
+      "depends_on": [
+        {
+          "task_key": "extract"
+        }
+      ],
+      "max_retries": 0,
+      "timeout_seconds": 1800,
+      "spark_python_task": {
+        "python_file": "__WORKSPACE_DIR__/b2-ch29/healix_job.py",
+        "parameters": [
+          "--stage",
+          "publish",
+          "--week-start",
+          "2026-03-30",
+          "--target",
+          "prod",
+          "--catalog",
+          "{{job.parameters.catalog}}",
+          "--environment-check",
+          "{{job.parameters.environment_check}}",
+          "--input",
+          "/Volumes/b2_ch29_prod/bronze/files/{{job.parameters.input}}",
+          "--stage-dir",
+          "/Volumes/b2_ch29_prod/silver/files/{{job.parameters.area}}/{{job.parameters.input}}",
+          "--output",
+          "/Volumes/{{job.parameters.catalog}}/gold/files/{{job.parameters.area}}/packs",
+          "--evidence",
+          "/Volumes/{{job.parameters.catalog}}/gold/files/{{job.parameters.area}}/evidence"
         ]
       },
       "environment_key": "default"
@@ -46,6 +86,18 @@
     {
       "name": "catalog",
       "default": "b2_ch29_prod"
+    },
+    {
+      "name": "environment_check",
+      "default": "on"
+    },
+    {
+      "name": "input",
+      "default": "2026-03-30"
+    },
+    {
+      "name": "area",
+      "default": "f3"
     }
   ]
 }

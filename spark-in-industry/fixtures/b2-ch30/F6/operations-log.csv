@@ -1,0 +1,5 @@
+time_utc,actor,event
+2026-04-07T03:59:40Z,events stream,batch 3 started: events-04.json
+2026-04-07T04:00:02Z,storage lifecycle job,deleted objects older than 0 days under checkpoints/
+2026-04-07T04:00:05Z,events stream,stopped: checkpoint files under checkpoints/events cannot be read
+2026-04-07T04:05:00Z,ingestion,delivered events-05.json to landing/events

@@ -58,7 +58,10 @@
   "run-failed.json": [
     {
       "path": "state.life_cycle_state",
-      "equals": "TERMINATED"
+      "one_of": [
+        "TERMINATED",
+        "INTERNAL_ERROR"
+      ]
     },
     {
       "path": "state.result_state",

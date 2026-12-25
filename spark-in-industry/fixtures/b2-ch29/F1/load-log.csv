@@ -1,0 +1,5 @@
+time_utc,run_id,level,message
+2026-03-31T14:05:00Z,load-0331,INFO,start: extract for 2026-03-31 delivered in 2 parts
+2026-03-31T14:05:20Z,load-0331,INFO,part-1.csv: 17 lines appended to bronze.appointments
+2026-03-31T14:05:41Z,load-0331,ERROR,part-2.csv: column 'status' cannot be resolved
+2026-03-31T14:05:42Z,load-0331,ERROR,run failed; no rollback step is defined

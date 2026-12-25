@@ -1,2 +1,0 @@
-appointment_id,patient_id,facility_code,scheduled_start_utc,status,source_sequence
-A34-0001,P34-0008,HX-BLK,2026-03-29T21:00:00Z,booked,100001

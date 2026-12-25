@@ -101,29 +101,33 @@
       ]
     }
   ],
-  "incident-record.json": [
+  "post-incident-report.json": [
     {
-      "path": "impact",
+      "path": "what_happened",
       "matches": "\\S.{19,}"
     },
     {
-      "path": "first_evidence",
+      "path": "how_was_it_detected",
       "matches": "\\S.{19,}"
     },
     {
-      "path": "cause",
+      "path": "what_was_the_root_cause",
       "matches": "\\S.{19,}"
     },
     {
-      "path": "recovery",
+      "path": "what_was_the_business_impact",
       "matches": "\\S.{19,}"
     },
     {
-      "path": "proof_of_recovery",
+      "path": "how_was_the_affected_data_recovered",
       "matches": "\\S.{19,}"
     },
     {
-      "path": "prevention",
+      "path": "what_evidence_confirms_successful_recovery",
+      "matches": "[a-z-]+\\.json"
+    },
+    {
+      "path": "what_controls_will_prevent_recurrence",
       "matches": "\\S.{19,}"
     }
   ]

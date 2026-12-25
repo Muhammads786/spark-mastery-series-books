@@ -15,6 +15,7 @@ list_lab_resources() {
   b2_dbx_code || return 1
 }
 
+b2_down_begin
 b2_snapshot
 # Jobs and files that the bundle deployed are found by the listing, whether or not the bundle's own state is intact.
 b2_each job databricks jobs delete

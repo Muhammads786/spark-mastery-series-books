@@ -1,0 +1,15 @@
+{
+  "change": "restore one privilege",
+  "incident": "F3",
+  "identity": "b2-ch29-job-sp",
+  "object": "schema b2_ch29_prod.gold",
+  "privilege": "WRITE_VOLUME",
+  "reason": "The publish stage writes the weekly pack. The privilege is in required-access.json.",
+  "not_requested": [
+    "ALL_PRIVILEGES",
+    "MANAGE",
+    "any privilege on bronze"
+  ],
+  "approved_by": "the person who runs this lab, in the role of the reviewer",
+  "simulation": "The approval is a file. A real team approves the change in its review system."
+}

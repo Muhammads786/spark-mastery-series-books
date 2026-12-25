@@ -2,7 +2,7 @@
 
 Companion labs, Healix teaching fixtures, and exercise specifications for Book 2 of the Spark Mastery Series, *Spark in Industry: Cloud Deployment and Operations*, by Muhammad Salah-ud-Din, published by Alghani Innotech.
 
-This folder currently holds the v0.11 staged platform labs and fixtures. The scripts passed static checks only. They are ready for independent cloud runs. Colab exercise notebooks will be added next. No platform lab in this folder has been run yet.
+This folder holds the draft v0.13 platform labs, fixtures and exercise specifications. Databricks platform labs have recorded live runs from 23 to 26 December 2026: 13 of the 15 Databricks labs in Chapters 1–18 passed `up.sh`, `lab.sh`, `verify.sh` and `down.sh`; b2-ch07 and b2-ch18 passed `verify.sh`, but `down.sh` refused the teardown. b2-ch04, b2-ch15 and b2-ch16 have no passing run, and b2-ch28 to b2-ch30 and the AWS, Azure and Google Cloud labs have no recorded run. The record is [`docs/DATABRICKS-RUN-LEDGER-v0.13.md`](docs/DATABRICKS-RUN-LEDGER-v0.13.md). Colab exercise notebooks will be added next.
 
 Book manuscript chapters stay with the book. This repository publishes the companion code, fixtures, specs, and runner documentation.
 
@@ -12,8 +12,9 @@ Book manuscript chapters stay with the book. This repository publishes the compa
 |---|---|
 | [`infra/`](infra/) | Shared library [`infra/lib/`](infra/lib/) and 30 platform lab folders, [`infra/b2-ch01/`](infra/b2-ch01/) through [`infra/b2-ch30/`](infra/b2-ch30/) |
 | [`fixtures/`](fixtures/) | Healix teaching fixtures for Chapters 1–30, including the shared practice-week inputs in [`fixtures/inputs/`](fixtures/inputs/) |
-| [`specs/`](specs/) | 60 exercise specification files, two for each chapter |
-| [`docs/`](docs/) | Runner notes: [`docs/INFRA-AND-COST-v0.11.md`](docs/INFRA-AND-COST-v0.11.md), [`docs/STAGING-BRIEF-BOOK2-v0.11.md`](docs/STAGING-BRIEF-BOOK2-v0.11.md), and [`docs/FIXTURES-AND-DERIVATIONS-v0.9.md`](docs/FIXTURES-AND-DERIVATIONS-v0.9.md) |
+| [`answers/`](answers/) | The worked answers for the incidents F1–F10 of Chapters 29 and 30 ([`answers/answers.md`](answers/answers.md)), kept apart from the learner lab folders |
+| [`specs/`](specs/) | 61 exercise specification files |
+| [`docs/`](docs/) | Runner notes: [`docs/INFRA-AND-COST-v0.13.md`](docs/INFRA-AND-COST-v0.13.md), [`docs/STAGING-BRIEF-BOOK2-v0.13.md`](docs/STAGING-BRIEF-BOOK2-v0.13.md), [`docs/FIXTURES-AND-DERIVATIONS-v0.13.md`](docs/FIXTURES-AND-DERIVATIONS-v0.13.md) and [`docs/DATABRICKS-RUN-LEDGER-v0.13.md`](docs/DATABRICKS-RUN-LEDGER-v0.13.md), with the earlier versions kept beside them |
 
 Each lab folder has `up.sh`, `lab.sh`, `verify.sh`, `down.sh`, `README.md`, and `expected-evidence.json`, plus the job files that those scripts name. Shared helpers live in [`infra/lib/b2lab.sh`](infra/lib/b2lab.sh) and [`infra/lib/check_evidence.py`](infra/lib/check_evidence.py). Chapter 23 also has [`infra/b2-ch23/fabric_notebook.ipynb`](infra/b2-ch23/fabric_notebook.ipynb), which the learner imports into Fabric.
 
@@ -36,7 +37,7 @@ bash down.sh
 
 After a proven teardown, `down.sh` moves `.state` to `.archive/<time>`. Evidence stays in `.state` when teardown is not proven.
 
-Each lab README names the evidence files for that chapter and the rules that `expected-evidence.json` applies. Some chapters also ask the learner to fill in a form by hand: `fabric-pack.json` in Chapter 23, `report.json` in Chapter 24, and `incident-record.json` in Chapter 28.
+Each lab README names the evidence files for that chapter and the rules that `expected-evidence.json` applies. Some chapters also ask the learner to fill in a form by hand: `fabric-pack.json` in Chapter 23, `report.json` in Chapter 24, and `post-incident-report.json` in Chapter 28.
 
 Collect three screenshots for each chapter:
 
@@ -85,7 +86,7 @@ Chapter 24 creates no cloud resource. It reads the archived evidence of Chapter 
 
 ## Independent runner
 
-Use [`docs/STAGING-BRIEF-BOOK2-v0.11.md`](docs/STAGING-BRIEF-BOOK2-v0.11.md) for the per-chapter staging notes, [`docs/INFRA-AND-COST-v0.11.md`](docs/INFRA-AND-COST-v0.11.md) for the lab rules, versions, and cost estimates, and [`docs/FIXTURES-AND-DERIVATIONS-v0.9.md`](docs/FIXTURES-AND-DERIVATIONS-v0.9.md) for the fixture records and derived values.
+Use [`docs/STAGING-BRIEF-BOOK2-v0.13.md`](docs/STAGING-BRIEF-BOOK2-v0.13.md) for the per-chapter staging notes, [`docs/INFRA-AND-COST-v0.13.md`](docs/INFRA-AND-COST-v0.13.md) for the lab rules, versions, and cost estimates, and [`docs/FIXTURES-AND-DERIVATIONS-v0.13.md`](docs/FIXTURES-AND-DERIVATIONS-v0.13.md) for the fixture records and derived values.
 
 Run the labs on the author's registered Databricks, AWS, Azure, and Google Cloud accounts. Return, for each chapter, the evidence files, the three screenshots, the teardown line, and a record of the menus, steps, and commands used.
 

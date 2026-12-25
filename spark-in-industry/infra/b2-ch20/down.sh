@@ -27,6 +27,7 @@ list_lab_resources() {
   b2_aws_common || return 1
 }
 
+b2_down_begin
 b2_snapshot
 b2_each glue-job delete_job
 b2_each glue-database delete_database

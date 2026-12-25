@@ -1,0 +1,9 @@
+{
+  "target": "prod",
+  "job": "healix-weekly-pack",
+  "run_as": "svc-healix-weekly",
+  "parameters": {
+    "input": "/Volumes/healix_prod/bronze/files",
+    "output_catalog": "healix_dev"
+  }
+}

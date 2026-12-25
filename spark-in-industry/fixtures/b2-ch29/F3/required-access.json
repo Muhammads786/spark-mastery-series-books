@@ -1,0 +1,47 @@
+{
+  "identity": "svc-healix-weekly",
+  "required": [
+    {
+      "type": "volume",
+      "object": "healix_prod.bronze.files",
+      "privilege": "READ VOLUME",
+      "stage": "extract"
+    },
+    {
+      "type": "volume",
+      "object": "healix_prod.silver.files",
+      "privilege": "READ VOLUME",
+      "stage": "publish"
+    },
+    {
+      "type": "volume",
+      "object": "healix_prod.silver.files",
+      "privilege": "WRITE VOLUME",
+      "stage": "extract"
+    },
+    {
+      "type": "volume",
+      "object": "healix_prod.gold.files",
+      "privilege": "READ VOLUME",
+      "stage": "publish"
+    },
+    {
+      "type": "volume",
+      "object": "healix_prod.gold.files",
+      "privilege": "WRITE VOLUME",
+      "stage": "publish"
+    }
+  ],
+  "must_be_refused": [
+    {
+      "type": "volume",
+      "object": "healix_prod.bronze.files",
+      "privilege": "WRITE VOLUME"
+    },
+    {
+      "type": "catalog",
+      "object": "healix_prod",
+      "privilege": "MANAGE"
+    }
+  ]
+}

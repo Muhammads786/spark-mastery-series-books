@@ -18,6 +18,7 @@ list_lab_resources() {
   b2_aws_common || return 1
 }
 
+b2_down_begin
 b2_snapshot
 b2_each emr-cluster stop_cluster
 b2_each bucket b2_aws_drop_bucket

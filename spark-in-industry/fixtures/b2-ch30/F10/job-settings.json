@@ -1,0 +1,5 @@
+{
+  "join": "pings with kiosks on device_id",
+  "partitions": 16,
+  "task_note": "each ping is one row; the job counts pings for each clinic"
+}

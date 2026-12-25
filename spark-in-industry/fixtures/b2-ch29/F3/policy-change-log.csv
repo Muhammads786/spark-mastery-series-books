@@ -1,0 +1,4 @@
+time_utc,change_id,approved_by,action,principal,object,privilege
+2026-04-05T21:10:00Z,SEC-118,security review,GRANT,healix-analysts,healix_prod.gold.files,READ VOLUME
+2026-04-05T21:12:00Z,SEC-118,security review,REVOKE,healix-analysts,healix_prod.gold.files,WRITE VOLUME
+2026-04-05T21:12:00Z,SEC-118,security review,REVOKE,svc-healix-weekly,healix_prod.gold.files,WRITE VOLUME
