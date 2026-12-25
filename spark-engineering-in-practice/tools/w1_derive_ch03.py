@@ -42,7 +42,6 @@ COMPARE_ORIG = """2026-03-01 HX-BLK 1 0 -1
 COMPARE_MUT = COMPARE_ORIG.replace("2026-03-02 HX-PAR 3 2 -1", "2026-03-02 HX-PAR 2 2 0").replace(
     "2026-03-03 HX-PAR 1 2 1", "2026-03-03 HX-PAR 2 2 0")
 
-
 def load(path, mutate=False):
     rows = list(csv.DictReader(open(path, encoding="utf-8", newline="")))
     if mutate:
@@ -56,7 +55,6 @@ def load(path, mutate=False):
         r["local_date"] = utc.astimezone(SYD).date().isoformat()
     return rows
 
-
 def daily(rows):
     agg = defaultdict(Counter)
     for r in rows:
@@ -68,12 +66,10 @@ def daily(rows):
                    f"{c['did_not_attend']} {c['rescheduled']} {c['booked']}")
     return "\n".join(out)
 
-
 def compare(rows):
     u = Counter((r["utc_date"], r["facility_code"]) for r in rows)
     loc = Counter((r["local_date"], r["facility_code"]) for r in rows)
     return "\n".join(f"{k[0]} {k[1]} {u[k]} {loc[k]} {loc[k] - u[k]}" for k in sorted(set(u) | set(loc)))
-
 
 ok = True
 rows = load(PATH)

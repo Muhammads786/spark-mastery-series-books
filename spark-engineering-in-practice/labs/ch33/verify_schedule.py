@@ -6,7 +6,7 @@ Q1, W1, I1, U1.      python labs/ch33/verify_schedule.py [--empty | --mutation]
 Exit 0 OK (mutation: Section 33.3's mutation expectations hold, after MUTATION OK), 1 failed, 2 bad arguments,
 3 inconclusive.
 
-Colab baseline (D-144, Plan v3 T-08): V0 checks the Python 3.13 series (the master's wording says 3.12; reported,
+Colab baseline (Plan v3 T-08): V0 checks the Python 3.13 series (the master's wording says 3.12; reported,
 not edited). Everything else is Section 33.3's values, unchanged.
 """
 import hashlib
@@ -56,10 +56,8 @@ CONFIG_LINE = "CONFIG ERROR: shuffle_partitions: expected a positive integer, go
 MUTATION_LINE = "CONTRACT FAILED: events-08-mutation.json:6 E30-0036 differs in [status] from events-07.json"
 LOCKED, GATE = "another run holds the lock", "installed package is not the approved wheel"
 
-
 def S(h, m=0):
     return "2026-04-08T%02d:%02d:00Z" % (h, m)
-
 
 # Steps: (name, schedule, slot or None for --report, expected exit, expected stdout line or None, plant the lock).
 # A None stdout line on a --report step means "REPORT <OUT>/state/REPORT.md sha256=<64 hex>"; P8 expects no stdout.
@@ -79,10 +77,8 @@ STEPS = {
 P8_STDERR = "SCHEDULE ERROR: %s is not on the schedule" % S(5, 30)
 W = "<WHEEL>"
 
-
 def rec(event, level, slot, **f):
     return dict(event=event, level=level, slot=slot, **f)
-
 
 def run_ok(slot, attempt, rows, events, sha, resolved=None):
     out = [rec("start", "INFO", slot, attempt=attempt), rec("gate", "INFO", slot, version="0.31.0", wheel_sha256=W),
@@ -91,11 +87,9 @@ def run_ok(slot, attempt, rows, events, sha, resolved=None):
         out.append(rec("resolved", "INFO", slot, code=resolved))
     return out + [rec("end", "INFO", slot, exit_code=0, status="ok")]
 
-
 def run_failed(slot, code):
     return [rec("start", "INFO", slot, attempt=1), rec("gate", "INFO", slot, version="0.31.0", wheel_sha256=W),
             rec("job", "ERROR", slot, events=None, exit_code=code, manifest_sha256=None, rows=None)]
-
 
 LOG = {
     "normal": (run_ok(S(2), 1, 96, 472, B)
@@ -120,13 +114,11 @@ LOG = {
                         sha256="4b766d9ef4f750ed3c6305d8f20f029730828f2ef84a513ef2700966742d2802")]),
 }
 
-
 def alert(action, code, slot, detail=None):
     d = {"action": action, "code": code, "slot": slot}
     if detail is not None:
         d["detail"] = detail
     return json.dumps(d, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
-
 
 ALERTS = {
     "normal": [alert("raised", "LOCKED", S(3), LOCKED), alert("resolved", "LOCKED", S(3)),
@@ -156,7 +148,6 @@ CODES = ["LOCKED", "GATE", "CONFIG", "CONTRACT", "JOB"]
 HAND = "labs/ch33/healix_runner.py --schedule labs/ch33/schedule.toml --slot"
 BANNED = re.compile(r"\b(fast|faster|quick|quickly|slow|slower|speed|seconds)\b", re.IGNORECASE)
 
-
 class Checks:
     def __init__(self):
         self.result, self.reasons = {}, {}
@@ -177,10 +168,8 @@ class Checks:
             print("%s PASS%s" % (check, note))
         return self.result[check]
 
-
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
-
 
 def g0(mode, ck):
     lines = match = 0
@@ -201,12 +190,11 @@ def g0(mode, ck):
     print("INPUTS %d files; %d lines; %d match Chapters 29 and 30" % (len(paths), lines, match))
     return ck.close("G0")
 
-
 def v0(ck, wheel_sha):
     py = sys.version.split()[0]
     print("PYTHON %s" % py)
     if not py.startswith(PYTHON_SERIES + "."):
-        ck.fail("V0", "V0 python %s expected %s.x (D-144)" % (py, PYTHON_SERIES))
+        ck.fail("V0", "V0 python %s expected %s.x" % (py, PYTHON_SERIES))
     try:
         got = md.version("pyspark")
     except md.PackageNotFoundError:
@@ -232,7 +220,6 @@ def v0(ck, wheel_sha):
     elif have != "sha256=" + wheel_sha:
         ck.fail("V0", "V0 archive_info.hash %s is not sha256= the SHA-256 of %s" % (have, WHEEL))
     return ck.close("V0"), version
-
 
 def c1(ck, version, wheel_sha):
     try:
@@ -263,13 +250,11 @@ def c1(ck, version, wheel_sha):
             ck.fail("C1", "C1 %s %r expected %r" % (name, got, value))
     return ck.close("C1")
 
-
 def schedule_text(mode, profile, wheel, sets):
     return ("[schedule]\nfirst_slot = \"%s\"\nevery_minutes = 60\nstate_dir = \"output/ch33/%s/state\"\n\n"
             "[job]\nconf_dir = \"%s\"\nprofile = \"%s\"\noutput_root = \"output/ch31/ch33/%s\"\nsets = [%s]\n\n"
             "[approved]\npackage_version = \"0.31.0\"\nwheel_sha256 = \"%s\"\n"
             % (S(2), mode, CONF_DIR, profile, mode, sets, wheel))
-
 
 def snapshot(out, jout):
     snap = {}
@@ -284,7 +269,6 @@ def snapshot(out, jout):
             st = p.stat()
             snap[str(p)] = (st.st_size, st.st_mtime_ns)
     return snap
-
 
 def w1(ck):
     if not RUNBOOK.is_file():
@@ -306,7 +290,6 @@ def w1(ck):
     if found:
         ck.fail("W1", "W1 duration or speed words %s" % found)
     return ck.close("W1")
-
 
 def main(argv):
     if argv not in ([], ["--empty"], ["--mutation"]):
@@ -527,7 +510,6 @@ def main(argv):
         return 3
     print("VERIFY OK")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

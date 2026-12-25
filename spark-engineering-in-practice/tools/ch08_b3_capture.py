@@ -13,7 +13,6 @@ from spark_ui_capture import app_id_of, rest_json, save_text, screenshot
 
 A6_GROUP = "ch08-A6-clinic-summary"
 
-
 def capture(ui_url, out_dir):
     app_id = app_id_of(ui_url)
     print("B3 application %s at %s" % (app_id, ui_url))

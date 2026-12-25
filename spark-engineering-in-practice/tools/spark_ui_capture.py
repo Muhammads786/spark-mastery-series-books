@@ -1,4 +1,4 @@
-"""Spark UI capture by method B3 (D-144): driver REST facts plus an in-notebook
+"""Spark UI capture by method B3: driver REST facts plus an in-notebook
 headless-browser screenshot of sc.uiWebUrl. No tunnels, no proxies, no
 hard-coded localhost:4040: the UI address is the one the application printed.
 
@@ -12,7 +12,6 @@ import json
 import os
 import urllib.request
 
-
 def rest_json(ui_url, app_id, path, timeout=5.0):
     """GET <ui_url>/api/v1/applications/<app_id><path>; returns (url, raw_text, parsed)."""
     url = "%s/api/v1/applications/%s%s" % (ui_url, app_id, path)
@@ -20,24 +19,20 @@ def rest_json(ui_url, app_id, path, timeout=5.0):
         raw = resp.read().decode("utf-8")
     return url, raw, json.loads(raw)
 
-
 def app_id_of(ui_url, timeout=5.0):
     with urllib.request.urlopen(ui_url + "/api/v1/applications", timeout=timeout) as resp:
         apps = json.loads(resp.read().decode("utf-8"))
     return apps[0]["id"]
 
-
 def sha256_file(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def save_text(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256_file(path)))
-
 
 def screenshot(shots, width=1600, height=1100):
     """shots: list of dicts with url, path, caption and optional actions.
@@ -64,7 +59,6 @@ def screenshot(shots, width=1600, height=1100):
     if "error" in box:
         raise box["error"]
     return box["done"]
-
 
 def _screenshot(shots, width, height):
     from playwright.sync_api import sync_playwright

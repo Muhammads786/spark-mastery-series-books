@@ -17,12 +17,10 @@ from datetime import datetime, timedelta, timezone
 
 RESULTS = []
 
-
 def calc(name, got, expected):
     ok = got == expected
     RESULTS.append(ok)
     print("CALC %-44s got=%s expected=%s %s" % (name, got, expected, "MATCH" if ok else "DIFFERS"))
-
 
 def listing(rel, name):
     spec = importlib.util.spec_from_file_location(name, rel)
@@ -30,15 +28,12 @@ def listing(rel, name):
     spec.loader.exec_module(mod)  # module level only: constants and functions, no main()
     return mod
 
-
 def read(path):
     with open(path, encoding="utf-8") as fh:
         return [json.loads(line) for line in fh]
 
-
 def ts(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-
 
 def ch28():
     app = listing(os.path.join("labs", "ch28", "healix_stream.py"), "ch28_listing")
@@ -62,7 +57,6 @@ def ch28():
              (len(seen), len(set(r["event_id"] for r in seen)), sum(r["source_sequence"] for r in seen)),
              app.EXPECTED_LANDING["normal"][run_no - 1])
         calc("ch28 current rows after run %d" % run_no, len(latest), app.EXPECTED_CURRENT_ROWS["normal"][run_no - 1])
-
 
 def stream(files, delay_hours):
     """Simulate H: per batch (input, watermark, dropped, update rows); the hourly table; the recompute."""
@@ -97,13 +91,11 @@ def stream(files, delay_hours):
                    r["facility_code"], r["status"]) for r in firsts.values())
     return batches, table, (len(allrows), len(firsts), len(rec), sum(rec.values())), rec
 
-
 def report(rec, table):
     live = {(h, c, s): n for h, c, s, n in table}
     rows = sorted((h, c, s, n, live.get((h, c, s), 0), n - live.get((h, c, s), 0)) for (h, c, s), n in rec.items()
                   if n != live.get((h, c, s), 0))
     return rows
-
 
 def ch29():
     app = listing(os.path.join("labs", "ch29", "healix_late.py"), "ch29_listing")
@@ -116,7 +108,6 @@ def ch29():
     calc("ch29 hourly rows and total", (len(table), sum(r[3] for r in table)), (72, 375))
     calc("ch29 batch recompute", recompute, app.EXPECTED_RECOMPUTE["normal"])
     calc("ch29 late drop report", report(rec, table), sorted(app.EXPECTED_REPORT["normal"]))
-
 
 def ch30():
     app = listing(os.path.join("labs", "ch30", "healix_recovery.py"), "ch30_listing")
@@ -137,7 +128,6 @@ def ch30():
     calc("ch30 offsets/6 watermark ms", int(datetime(2026, 4, 7, 11, 59, tzinfo=timezone.utc).timestamp() * 1000),
          1775563140000)
 
-
 def main(argv):
     table = {"ch28": ch28, "ch29": ch29, "ch30": ch30}
     if len(argv) != 1 or argv[0] not in table:
@@ -146,7 +136,6 @@ def main(argv):
     table[argv[0]]()
     print("HAND CALCS %s: %d lines, %s" % (argv[0], len(RESULTS), "ALL MATCH" if all(RESULTS) else "DIFFER"))
     return 0 if all(RESULTS) else 1
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

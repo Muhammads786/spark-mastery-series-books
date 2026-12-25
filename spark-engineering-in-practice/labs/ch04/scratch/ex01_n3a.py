@@ -1,10 +1,9 @@
 # labs/ch04/healix_changed_requirements.py
 # Chapter 4: changed requirements - cancellations, missing facility, rescheduling
-# (b1-hx-ch04-ex01 spec v2.1).
 # Run from the workspace root:
 #   python labs/ch04/healix_changed_requirements.py            normal run
 #   python labs/ch04/healix_changed_requirements.py --empty    empty-extract run
-# Synthetic data only; not clinically validated. Late cancellation is not computed (AMB-HX-01).
+# Synthetic data only; not clinically validated. Late cancellation is not computed.
 
 # S1 Imports and constants
 import sys
@@ -94,16 +93,13 @@ facilities_schema = StructType([
     StructField("timezone", StringType()),
 ])
 
-
 class VerificationFailed(Exception):
     pass
-
 
 def report(cid, bad_rows):
     """Named read/join check line; returns True on PASS."""
     print(f"CHECK {cid} PASS" if bad_rows == 0 else f"CHECK {cid} FAIL ({bad_rows} rows)")
     return bad_rows == 0
-
 
 # S4 Session (UTC session time zone is a required assumption of S9)
 spark = (

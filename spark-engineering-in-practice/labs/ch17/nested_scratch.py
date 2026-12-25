@@ -17,10 +17,8 @@ import sys
 
 PATH = os.path.join("data", "healix", "ch17", "visit-documents.jsonl")
 
-
 def classes(exc):
     return ", ".join(dict.fromkeys(re.findall(r"\[([A-Z][A-Z_]+(?:\.[A-Z_]+)*)\]", str(exc)))) or "-"
-
 
 def main():
     sys.path.insert(1, os.path.abspath(os.path.join("labs", "ch17")))
@@ -90,7 +88,6 @@ def main():
         spark.stop()
     print("NESTED AS PREDICTED" if not bad else "NESTED DIFFER: %s" % ", ".join(bad))
     return 0 if not bad else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

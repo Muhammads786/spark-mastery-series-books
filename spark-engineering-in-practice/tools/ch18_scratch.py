@@ -1,5 +1,5 @@
 """Chapter 18 scratch copies (Section 18.6 3a, 3d, 3e and 3f; ex01 n1-n8; 3b, 3c and 3g are the separate
-script labs/ch18/parity_scratch.py; ex02 has no wrong-fix variants in spec v1).
+script labs/ch18/parity_scratch.py; ex02 has no wrong-fix variants in).
 
 The verified files are never edited. Each variant is written to its own
 directory labs/ch18/scratch/<name>/ holding a copy of the application and of
@@ -39,7 +39,6 @@ DF_WEEK = '            .filter(F.col("visit_date").between(first, last))\n'
 
 GENUINE = "genuine run"
 
-
 def variants():
     """name -> (kind, (app source, app name, app edits), (module source, module name, module edits))."""
     app = (APP, "healix_parity.py", [])
@@ -75,11 +74,9 @@ def variants():
                                          '  # n8\n')])),
     }
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -93,12 +90,10 @@ def apply(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def main(argv):
     table = variants()
@@ -120,7 +115,6 @@ def main(argv):
         write(out, after)
     print("run: python %s [--empty | --mutation]" % os.path.join(out_dir, app_name))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

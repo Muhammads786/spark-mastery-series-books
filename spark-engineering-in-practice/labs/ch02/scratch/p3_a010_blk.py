@@ -1,5 +1,5 @@
 # labs/ch02/scratch/p3_a010_blk.py (scratch copy: Part 3 item 1 / ex01 negative: A010 moved to HX-BLK; own scratch output root)
-# Chapter 2: appointment records by facility (b1-hx-ch02-ex01 spec v2.1).
+# Chapter 2: appointment records by facility.
 # Run from the workspace root:
 #   python labs/ch02/healix_first_app.py            normal run (10 inline rows)
 #   python labs/ch02/healix_first_app.py --empty    empty-input verification run

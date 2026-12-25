@@ -48,11 +48,9 @@ INC_FILTER = '    included = (firsts.filter(F.col("facility_code") != "HX-TEST")
 
 GENUINE = "genuine run"
 
-
 def out_to(d):
     return (OUTPUTS, 'OUTPUTS = {mode: os.path.join("output", "ch19", "scratch", "%s", mode) for mode in INPUTS}'
                      '  # scratch\n' % d)
-
 
 def variants():
     """name -> (kind, (app source, app name, app edits), (module source, module name, module edits))."""
@@ -106,11 +104,9 @@ def variants():
                                                               '  # ex02 n4\n')])),
     }
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -124,12 +120,10 @@ def apply(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def write_drift():
     with open(os.path.join("data", "healix", "ch19", "appointments.csv"), encoding="utf-8") as fh:
@@ -138,7 +132,6 @@ def write_drift():
     text = lines[0] + ",booking_channel\n" + "".join(ln + ",web\n" for ln in lines[1:])
     write(DRIFT, text)
     print("drift.csv header: %s" % (lines[0] + ",booking_channel"))
-
 
 def main(argv):
     table = variants()
@@ -164,7 +157,6 @@ def main(argv):
         write_drift()
     print("run: python %s [--empty | --mutation]" % os.path.join(out_dir, app_name))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

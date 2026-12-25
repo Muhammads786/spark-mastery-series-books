@@ -6,7 +6,7 @@ the six derivations (Section 12.5.9) and the aggregations (Section 13.5.7) --
 and compares each with the value the chapter states. Independent of Spark: it
 confirms the fixture and the arithmetic, not Spark's behaviour.
     python tools/s02_hand_calcs.py ch11|ch12|ch13
-Exit 0 when every value matches, 1 otherwise (report-before-change: a mismatch
+Exit 0 when every value matches, 1 otherwise (printed difference: a mismatch
 is reported, never "fixed" by changing an expected value).
 """
 import os
@@ -21,12 +21,10 @@ FEE_RE = re.compile(r"-?[0-9]{1,6}(\.[0-9]{1,2})?")
 DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 RESULTS = []
 
-
 def check(label, got, want):
     ok = got == want
     RESULTS.append(ok)
     print("%s %s: %s%s" % ("MATCH" if ok else "DIFFERS", label, got, "" if ok else " (chapter: %s)" % (want,)))
-
 
 def classify(line):
     f = line.split(",")
@@ -37,7 +35,6 @@ def classify(line):
     if not DATE_RE.fullmatch(f[3]):
         return "visit_date"
     return None  # a clean line under the chapter's rules
-
 
 def load(mode):
     with open(os.path.join(DATA, FILES[mode]), encoding="utf-8") as fh:
@@ -54,7 +51,6 @@ def load(mode):
                           "payer": f[7], "status": f[8]})
     return lines, clean, quarantine
 
-
 def derive(r, net_from_raw=False):
     d = dict(r)
     d["facility_key"] = r["facility_code"].strip().upper()
@@ -68,7 +64,6 @@ def derive(r, net_from_raw=False):
     d["fee_band"] = "high" if n is None else ("low" if n < 60 else ("standard" if n < 120 else "high"))
     d["is_billable"] = r["status"] == "attended"
     return d
-
 
 def ch11():
     for mode in ("normal", "mutation", "empty"):
@@ -107,7 +102,6 @@ def ch11():
             check("ex02 starter nulls gross_fee/visit_date/status/discount/duration_text",
                   tuple(starter_nulls[c] for c in ("gross_fee", "visit_date", "status", "discount", "duration_text")),
                   (12, 12, 12, 1090, 56))
-
 
 def ch12():
     want = {"normal": dict(keys=(2400, 7164, 2400), changed=256, dur=(116, 409592, 11848), disc=(1087, 2717, 8160),
@@ -148,7 +142,6 @@ def ch12():
             n3 = Counter("low" if r["net_fee"] is None else r["fee_band"] for r in s)
             check("ex02 n3 null->low low/standard/high", (n3["low"], n3["standard"], n3["high"]), (2356, 4349, 5259))
 
-
 def agg(rows, key):
     out = defaultdict(lambda: [0, set(), D(0), D(0), D(0), 0, 0])
     for r in rows:
@@ -162,7 +155,6 @@ def agg(rows, key):
             g[5] += r["duration_min"]
             g[6] += 1
     return {k: (v[0], len(v[1]), v[2], v[3], v[4], v[5], v[6]) for k, v in out.items()}
-
 
 def ch13():
     table = {
@@ -224,7 +216,6 @@ def ch13():
             g = groups[("HX-CBD", "MEDICARE")]
             check("3d HX-CBD MEDICARE avg (sum/n vs sum/visits)", ("%.2f" % (g[5] / g[6]), "%.2f" % (g[5] / g[0])),
                   ("31.09", "30.81"))
-
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in ("ch11", "ch12", "ch13"):

@@ -3,7 +3,7 @@
     python tools/s07_hand_calcs.py ch26|ch27
 Each line prints CALC <name> got=<x> expected=<y> MATCH|DIFFERS; exit 0 only when every line matches.
 The expected values are copied from the chapter masters and specifications (Draft v2) and from
-docs/review/B10-CH26-v1-fixtures-and-derivations.md; nothing is recomputed into them (report-before-change).
+docs/review/B10-CH26-v1-fixtures-and-derivations.md; nothing is recomputed into them (printed difference).
 """
 import csv
 import math
@@ -14,22 +14,18 @@ from collections import Counter
 RESULTS = []
 CLINICS = ("HX-BLK", "HX-CBD", "HX-PAR")
 
-
 def calc(name, got, expected):
     ok = got == expected
     RESULTS.append(ok)
     print("CALC %-44s got=%s expected=%s %s" % (name, got, expected, "MATCH" if ok else "DIFFERS"))
 
-
 def read(path):
     with open(path, encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh))
 
-
 # ---- Chapter 26 ------------------------------------------------------------------------------
 CH26_DAILY = [os.path.join("data", "healix", "ch26", "daily", "appointments-2026-04-%02d.csv" % d) for d in range(1, 31)]
 CH26_MUTATION = os.path.join("data", "healix", "ch26", "appointments-2026-04-17-mutation.csv")
-
 
 def ch26():
     days = [read(p) for p in CH26_DAILY]
@@ -69,14 +65,12 @@ def ch26():
     calc("ch26 ex02 survivor HX-PAR rows / seq_sum", (per["HX-PAR"], seq["HX-PAR"]), (452, 117826682))
     calc("ch26 ex02 rows lost", len(month) - per["HX-PAR"], 904)
 
-
 # ---- Chapter 27 ------------------------------------------------------------------------------
 CH27_EXTRACT = os.path.join("data", "healix", "ch25", "appointments-2026-04.csv")
 CH27_REGISTER = os.path.join("data", "healix", "ch25", "patients.csv")
 EXPECTED_REPORT = [("HX-BLK", "no", 66), ("HX-BLK", "unknown", 400), ("HX-BLK", "yes", 200),
                    ("HX-CBD", "no", 67), ("HX-CBD", "unknown", 400), ("HX-CBD", "yes", 200),
                    ("HX-PAR", "no", 67), ("HX-PAR", "unknown", 400), ("HX-PAR", "yes", 200)]
-
 
 def ch27():
     appts, reg = read(CH27_EXTRACT), read(CH27_REGISTER)
@@ -112,7 +106,6 @@ def ch27():
     calc("ch27 F3 records per split", recs, [389, 390, 390, 390, 390, 51])
     calc("ch27 F3 placeholder records per split", hot, [234, 234, 234, 234, 234, 30])
     calc("ch27 F3 lines starting on a split boundary", sum(1 for p, _ in starts if p and p % split == 0), 0)
-
 
 if __name__ == "__main__":
     which = sys.argv[1:] or ["ch26", "ch27"]

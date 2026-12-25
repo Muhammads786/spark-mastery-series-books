@@ -20,21 +20,17 @@ from pyspark.sql import functions as F  # noqa: E402
 RA = os.path.join("output", "ch20", "scratch", "ra")
 GOOD = "A20-0001,P20-0008,HX-BLK,2026-03-02T09:15:00Z,booked,100001,2026-03-05T14:00:00Z"
 
-
 def classes(exc):
     return ", ".join(dict.fromkeys(re.findall(r"\[([A-Z][A-Z_]+(?:\.[A-Z_]+)*)\]", str(exc)))) or "-"
 
-
 def sqlstates(exc):
     return ", ".join(dict.fromkeys(re.findall(r"SQLSTATE: ([0-9A-Z]{5})", str(exc)))) or "-"
-
 
 def put(name, text):
     p = os.path.join(RA, name)
     with open(p, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     return p
-
 
 def main():
     shutil.rmtree(RA, ignore_errors=True)
@@ -111,7 +107,6 @@ def main():
         spark.stop()
     print("RA CHECKS RECORDED")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -28,10 +28,8 @@ SCRATCH = os.path.join("output", "ch19", "scratch")
 S1 = ("struct<appointment_id:string,patient_id:string,facility_code:string,scheduled_start_utc:timestamp,"
       "status:string,extracted_at_utc:timestamp,care_request_id:string,rescheduled_from_appointment_id:string>")
 
-
 def types(df):
     return {f.name: f.dataType.simpleString() for f in df.schema.fields}
-
 
 def main():
     spark = (SparkSession.builder.master("local[2]").appName("healix-ch19-format-scratch")
@@ -118,7 +116,6 @@ def main():
         return 1
     print("FORMAT SCRATCH AS PREDICTED")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

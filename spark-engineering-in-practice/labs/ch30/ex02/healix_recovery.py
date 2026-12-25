@@ -1,7 +1,7 @@
 """Chapter 30 application: Chapter 29's hourly counts stopped in the middle of a batch, restarted on the same
 checkpoint, and replayed from the raw events into a new checkpoint, with nothing counted twice.
 
-Verified listing for b1-hx-ch30-ex01 (spec v3), chapter Section 30.4.2 (S1-S9). Run from the workspace root:
+Verified listing for b1-hx-ch30-ex01 , chapter Section 30.4.2 (S1-S9). Run from the workspace root:
     python labs/ch30/healix_recovery.py [--empty | --mutation]
 Imports recovery.py and eventtime.py from the directory of this file first, then labs/ch29/eventtime.py and
 labs/ch28/streaming.py (Chapters 29 and 28's modules, unchanged), so that a copy of this application next to another
@@ -101,7 +101,6 @@ STREAM = ("R1", "K1", "R2", "R3", "C1")
 EMPTY_NOTE = "empty mode: a file with no rows is not evidence of a micro-batch"
 USAGE = "usage: healix_recovery.py [--empty | --mutation]"
 
-
 # S2 Arguments -------------------------------------------------------------------------------
 def parse_args(argv):
     """Return the mode, or None for a usage error. Checked before Spark starts."""
@@ -112,7 +111,6 @@ def parse_args(argv):
         else:
             return None
     return mode or "normal"
-
 
 class Checks:
     def __init__(self):
@@ -135,23 +133,18 @@ class Checks:
     def first(self, cid, reasons, ok_text=""):
         self.put(cid, *(("FAIL", reasons[0]) if reasons else ("PASS", ok_text)))
 
-
 def row_key(row):
     return tuple((v is None, "" if v is None else v) for v in row)
 
-
 def fields(schema):
     return sorted((f.name, f.dataType.simpleString()) for f in schema.fields)
-
 
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
 
-
 def ms_iso(ms):
     return datetime.fromtimestamp(ms / 1000, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-
 
 def first_lines(error):
     """(the error's first line, the cause line or None). The cause line is the first line naming the exception
@@ -160,10 +153,8 @@ def first_lines(error):
     cause = next((ln for ln in lines if "InjectedCrash: " in ln), None)
     return lines[0], cause or next((ln for ln in lines if "InjectedCrash" in ln), None)
 
-
 def short(ids):
     return "[%d ... %d]" % (ids[0], ids[-1]) if len(ids) > 3 and ids == list(range(ids[0], ids[-1] + 1)) else str(ids)
-
 
 def main(argv):
     mode = parse_args(argv)
@@ -692,7 +683,6 @@ def main(argv):
             except Exception:
                 pass
         spark.stop()
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

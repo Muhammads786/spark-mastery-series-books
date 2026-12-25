@@ -1,8 +1,6 @@
 """Healix Chapter 9: where the code runs, and the week's bookings laid out four ways.
 
-Exercise b1-hx-ch09-ex01 (spec v2), chapter Draft v3 Section 9.4.2 (S1-S12).
-Wave 2 session S01 pack (D-142; Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch09-ex01, chapter Draft v3 Section 9.4.2 (S1-S12).
 
 Run from the workspace root:
     python labs/ch09/healix_layouts.py [--empty | --mutation] [--pause]
@@ -80,7 +78,6 @@ worker_info = None
 tz_bc = None
 driver_counter = 0
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -98,7 +95,6 @@ def parse_args(argv):
         else:
             return None
     return (mode or "normal", pause)
-
 
 class Checks:
     def __init__(self):
@@ -118,17 +114,14 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def is_int(value):
     return type(value) is int
-
 
 # Task-side functions (S9, S10): module-level, run in Python workers ----------------
 def is_cross_midnight(start_epoch_s, tz):
     """Clinic-local date differs from the UTC date; explicit zones only (Section 9.5.6)."""
     return (datetime.fromtimestamp(start_epoch_s, ZoneInfo(tz)).date()
             != datetime.fromtimestamp(start_epoch_s, timezone.utc).date())
-
 
 def layout_record(rows):
     from pyspark import TaskContext
@@ -139,22 +132,17 @@ def layout_record(rows):
     return {"partition": TaskContext.get().partitionId(), "rows": n, "clinics": clinics,
             "pid": os.getpid(), "host": socket.gethostname()}
 
-
 def measure_0(rows):
     layout_acc_0.add([layout_record(rows)])
-
 
 def measure_1(rows):
     layout_acc_1.add([layout_record(rows)])
 
-
 def measure_2(rows):
     layout_acc_2.add([layout_record(rows)])
 
-
 def measure_3(rows):
     layout_acc_3.add([layout_record(rows)])
-
 
 def count_global(rows):
     """A7, the closure demonstration: changes this worker's copy of driver_counter only."""
@@ -167,7 +155,6 @@ def count_global(rows):
     worker_info.add([{"action": "A7", "partition": TaskContext.get().partitionId(),
                       "pid": os.getpid(), "host": socket.gethostname()}])
 
-
 def count_acc(rows):
     """A8: accumulators added to inside an action; the broadcast dictionary read with .value."""
     from pyspark import TaskContext
@@ -179,7 +166,6 @@ def count_acc(rows):
             cross_midnight.add(1)
     worker_info.add([{"action": "A8", "partition": TaskContext.get().partitionId(),
                       "pid": os.getpid(), "host": socket.gethostname(), "fingerprint": fingerprint}])
-
 
 # Plan recognition and Q1-Q4 ------------------------------------------------------
 def split_plan(text):
@@ -211,13 +197,11 @@ def split_plan(text):
             return "d", tree_numbers, blocks
     return None, tree_numbers, blocks
 
-
 def block_arguments(block):
     for ln in block[2]:
         if ln.startswith("Arguments:"):
             return ln[len("Arguments:"):].strip()
     return ""
-
 
 def plan_checks(texts, checks):
     """texts: {"P2": ..., "P3": ..., "P4": ...}. Fail closed."""
@@ -266,7 +250,6 @@ def plan_checks(texts, checks):
         else:
             checks.put("Q4", "PASS", "no Exchange; Coalesce arguments 1 (narrow)")
 
-
 # Layout measurement completeness (Section 9.4.4) ----------------------------------
 def incomplete_reason(records, action_ok):
     """None if the measurement is complete, else the first reason that applies. Never repairs."""
@@ -300,14 +283,12 @@ def incomplete_reason(records, action_ok):
         return "partitions not 0..%d" % (n - 1)
     return None
 
-
 def clinic_totals(records):
     totals = {}
     for rec in records:
         for k, v in rec["clinics"].items():
             totals[k] = totals.get(k, 0) + v
     return totals
-
 
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
@@ -316,7 +297,6 @@ def fmt_table(header, rows):
     for r in rows:
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
-
 
 def main(argv):
     global layout_acc_0, layout_acc_1, layout_acc_2, layout_acc_3
@@ -907,7 +887,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

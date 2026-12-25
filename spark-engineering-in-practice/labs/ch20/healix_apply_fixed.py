@@ -1,8 +1,7 @@
 """Healix Chapter 20: run it again, and nothing changes that should not.
 
-Exercise b1-hx-ch20-ex01 (spec v3), chapter Draft v2 Section 20.4.2 (S1-S8).
-Wave 2 session S05 pack (Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch20-ex01, chapter Draft v2 Section 20.4.2 (S1-S8).
+Chapter listing.
 
 Run from the workspace root. The application imports your module
 labs/ch20/apply.py after the arguments are read:
@@ -91,12 +90,10 @@ CHECK_ORDER = ["G0", "V0", "B1", "S1", "B2", "K2", "Q1", "R1", "K1", "R4", "C1",
                "L1", "S2", "I1", "J1", "W1", "E1", "M1", "X1", "X3"]
 USAGE = "usage: healix_apply.py [--empty | --mutation] [--pause]"
 
-
 def group_id(label, batch=None):
     if batch is None:
         return "ch20-%s-%s" % (label, SLUG[label])
     return "ch20-%s-%s-%s" % (label, batch, SLUG[label])
-
 
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
@@ -116,13 +113,11 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 # S3 Input counts without Spark ----------------------------------------------------
 def count_records(path):
     """The number of newline-terminated lines after the header, without Spark."""
     with open(path, "rb") as fh:
         return max(fh.read().count(b"\n") - 1, 0)
-
 
 class Checks:
     def __init__(self):
@@ -142,7 +137,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -151,24 +145,19 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def show(v):
     return "null" if v is None else str(v)
 
-
 def outcome_text(counts, outcomes):
     return " ".join("%s=%d" % (o, counts[o]) for o in outcomes)
-
 
 def write_state(df, path):
     """A6: the state, one directory per batch, replaced on a rerun."""
     df.coalesce(1).write.mode("overwrite").parquet(path)
 
-
 def write_log_row(log_row, log_dir, options):
     """A7: one night's row; the save mode and options are the module's (Section 20.5.7)."""
     log_row.coalesce(1).write.mode("overwrite").options(**options).partitionBy("batch_id").parquet(log_dir)
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -949,7 +938,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

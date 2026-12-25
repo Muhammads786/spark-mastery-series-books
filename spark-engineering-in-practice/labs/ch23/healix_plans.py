@@ -1,6 +1,6 @@
 """Chapter 23 application: two ways to the same weekly report, and the evidence for choosing one.
 
-Verified listing for b1-hx-ch23-ex01 (spec v2), chapter Section 23.4.2 (S1-S11). Run from the
+Verified listing for b1-hx-ch23-ex01 , chapter Section 23.4.2 (S1-S11). Run from the
 workspace root:
     python labs/ch23/healix_plans.py [--empty | --mutation] [--pause]
 Writes only the layout, under output/ch23/<mode>/appointments_by_date/ (overwritten on every run).
@@ -65,7 +65,6 @@ CHECK_ORDER = ("G0", "V0", "S1", "R1", "R2", "R3", "F1", "F2", "L1", "L2", "Q1",
 SQL_DEADLINE_S, SQL_POLL_S = 30.0, 0.5
 USAGE = "usage: healix_plans.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -------------------------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -83,11 +82,9 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 def count_records(path):
     with open(path, "rb") as fh:
         return max(fh.read().count(b"\n") - 1, 0)
-
 
 class Checks:
     def __init__(self):
@@ -110,17 +107,14 @@ class Checks:
     def first(self, cid, reasons, ok_text=""):
         self.put(cid, *(("FAIL", reasons[0]) if reasons else ("PASS", ok_text)))
 
-
 def fmt_table(header, rows):
     widths = [max([len(str(h))] + [len(str(r[i])) for r in rows]) for i, h in enumerate(header)]
     out = ["  ".join(str(h).ljust(w) for h, w in zip(header, widths))]
     out += ["  ".join(str(v).ljust(w) for v, w in zip(r, widths)) for r in rows]
     return "\n".join(out)
 
-
 class MetricMissing(Exception):
     """A node or metric the check needs is not in the execution's JSON (INCONCLUSIVE, never PASS)."""
-
 
 def hash_arguments(text):
     """The Arguments lines of the blocks named exactly Exchange whose Arguments begin hashpartitioning(."""
@@ -132,17 +126,14 @@ def hash_arguments(text):
             out.append(line[len("Arguments: "):])
     return out
 
-
 def get_json(url):
     with urllib.request.urlopen(url, timeout=5) as resp:
         return json.loads(resp.read().decode("utf-8"))
-
 
 def scan_name(scan):
     """'csv appointments-2026-03.csv' from a plan_facts scan: format and the last path element of Location."""
     loc = (scan.get("location") or "").rstrip("]").rstrip("/")
     return "%s %s" % (scan.get("format"), loc.split("/")[-1] if loc else "?")
-
 
 def facts_line(facts, layout_scan_name=None):
     parts = []
@@ -164,7 +155,6 @@ def facts_line(facts, layout_scan_name=None):
     return "scans=[%s] joins=[%s] broadcast_exchanges=%d hash_exchanges=%d adaptive=%s" % (
         "; ".join(parts), ", ".join(facts["joins"]), facts["broadcast_exchanges"], facts["hash_exchanges"],
         "yes" if facts["adaptive"] else "no")
-
 
 def main(argv):
     parsed = parse_args(argv)
@@ -685,7 +675,6 @@ def main(argv):
         return code
     finally:
         spark.stop()
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

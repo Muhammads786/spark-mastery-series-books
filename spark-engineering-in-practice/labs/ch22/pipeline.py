@@ -1,6 +1,6 @@
 """Chapter 22 module: three layers, a checked publication and the plan of a catch-up.
 
-Reference module for b1-hx-ch22-ex01 (spec v2), chapter Section 22.5.10: twelve names.
+Reference module for b1-hx-ch22-ex01 , chapter Section 22.5.10: twelve names.
 No Spark action, no Python UDF, no collect, no write, no file access. Built-in functions only.
 gold_gate, plan_runs and abandoned are plain Python and use no Spark.
 """
@@ -21,21 +21,17 @@ GOLD_SCHEMA = T.StructType([
 RUN_STATUSES = ("running", "succeeded", "failed")
 _KNOWN_STATUSES = ("attended", "booked", "cancelled", "did_not_attend", "rescheduled")
 
-
 def run_label(run_id):
     """The commit label of every commit a run makes (Section 22.5.6)."""
     return "run=" + run_id
-
 
 def bronze_of(extract, batch_id):
     """Section 22.5.3: the extract's columns plus batch_id as a string literal."""
     return extract.withColumn("batch_id", F.lit(batch_id).cast("string"))
 
-
 def batch_rows(bronze, batch_id):
     """The rows of one batch, the seven fields only, in the extract's schema."""
     return bronze.filter(F.col("batch_id") == F.lit(batch_id)).select(*FIELDS)
-
 
 def daily_summary(silver):
     """Section 22.5.5: bookings per clinic-local report date, clinic and status; GOLD_COLUMNS in order."""
@@ -44,14 +40,12 @@ def daily_summary(silver):
             .agg(F.count(F.lit(1)).alias("appointments"))
             .select(*GOLD_COLUMNS))
 
-
 def gold_checksum(df):
     """Section 22.5.5: the non-null sum of crc32('yyyy-MM-dd|facility|status|n') as bigint; a Column for agg."""
     _ = df  # the Column refers to df's columns by name
     line = F.concat_ws("|", F.date_format("report_date", "yyyy-MM-dd"), F.col("facility_code"), F.col("status"),
                        F.col("appointments").cast("string"))
     return F.coalesce(F.sum(F.crc32(line).cast("bigint")), F.lit(0).cast("bigint")).alias("gold_checksum")
-
 
 def gold_gate(stats, expected_total):
     """Plain Python: the reasons the staged summary must not be published (Section 22.5.6), or []."""
@@ -70,7 +64,6 @@ def gold_gate(stats, expected_total):
         reasons.append("unknown status %s" % s)
     return reasons
 
-
 def plan_runs(run_dates, manifests):
     """Plain Python (Section 22.5.8): one (run_date, action, run_id) per date; skip only a succeeded date."""
     plan = []
@@ -82,7 +75,6 @@ def plan_runs(run_dates, manifests):
         else:
             plan.append((d, "RUN", "%s-%d" % (d, len(mine) + 1)))
     return plan
-
 
 def abandoned(manifests):
     """Plain Python: a copy of each running manifest, marked failed (abandoned after its last stage)."""

@@ -1,8 +1,7 @@
 """Healix Chapter 18: one report, two languages, the same rows.
 
-Exercise b1-hx-ch18-ex01 (spec v1), chapter Draft v2 Section 18.4.2 (S1-S10).
-Wave 2 session S04 pack (Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch18-ex01, chapter Draft v2 Section 18.4.2 (S1-S10).
+Chapter listing.
 
 Run from the workspace root. The application imports your module
 labs/ch18/parity.py and your Chapter 17 module labs/ch17/documents.py after the
@@ -81,7 +80,6 @@ NEEDS = {"B1": ("A1",), "N1": ("A2",), "W1": ("A2",), "W2": ("A2",), "Y1": ("A2"
 CHECK_ORDER = ["V0", "B1", "S1", "S2", "N1", "W1", "W2", "Y1", "R1", "R2", "E1", "M1", "X1", "X3"]
 USAGE = "usage: healix_parity.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -100,13 +98,11 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 # S3 Input count without Spark ---------------------------------------------------
 def count_lines(path):
     """The number of newline-terminated lines (one JSON document each; no header; as Chapter 17 S3), without Spark."""
     with open(path, "rb") as fh:
         return fh.read().count(b"\n")
-
 
 class Checks:
     def __init__(self):
@@ -126,7 +122,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -135,15 +130,12 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def show(v):
     return str(v)
-
 
 def want_row(values):
     v, c, n, b, q = values
     return (v, c, n, Decimal(b), q)
-
 
 def judge_report(rows, expected):
     """First difference of a collected report from an expected table, in key order; None when equal."""
@@ -161,11 +153,9 @@ def judge_report(rows, expected):
         return "unexpected key %s %s" % extra[0]
     return None
 
-
 def row_text(row):
     """A collected row as space-separated values, in its own column order (None for a null)."""
     return " ".join(show(v) for v in tuple(row))
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -566,7 +556,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

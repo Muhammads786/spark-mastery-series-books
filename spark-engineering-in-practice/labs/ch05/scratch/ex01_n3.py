@@ -1,6 +1,6 @@
 # labs/ch05/scratch/ex01_n3.py (scratch copy: n3 explain instead of show = p3-explain-instead-of-show)
 # Chapter 5: understand the execution - driver, actions, jobs, stages and partitions
-# (b1-hx-ch05-ex01 spec v2.1). The Chapter 4 business logic (S7-S11) runs unchanged.
+# The Chapter 4 business logic (S7-S11) runs unchanged.
 # Run from the workspace root:
 #   python labs/ch05/healix_execution_tour.py            normal run
 #   python labs/ch05/healix_execution_tour.py --empty    empty-extract run

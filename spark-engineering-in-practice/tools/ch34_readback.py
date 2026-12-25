@@ -8,7 +8,6 @@ import sys
 sys.path.insert(0, os.path.join("labs", "ch34"))
 import verify_capstone as v  # noqa: E402
 
-
 def main(argv):
     out = argv[0]
     os.environ["PYSPARK_PYTHON"] = sys.executable
@@ -30,7 +29,6 @@ def main(argv):
         sys.stdout.write(rb[key])
     spark.stop()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

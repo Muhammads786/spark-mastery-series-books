@@ -18,10 +18,8 @@ from contextlib import redirect_stdout
 
 OUT = os.path.join("labs", "ch14", "scratch", "ra")
 
-
 def classes(exc):
     return ", ".join(dict.fromkeys(re.findall(r"\[([A-Z][A-Z_]+(?:\.[A-Z_]+)*)\]", str(exc)))) or "-"
-
 
 def main():
     for rel in ("labs/ch14", "labs/ch12", "labs/ch11"):
@@ -103,7 +101,6 @@ def main():
         spark.stop()
     print("RA CHECKS RECORDED")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

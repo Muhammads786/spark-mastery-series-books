@@ -1,6 +1,6 @@
 # labs/ch07/scratch/n7_filter_before_join.py (scratch copy: n7 = 3a filter before the join (variant, not a failure))
 # Chapter 7: lazy evaluation and query plans - annotated plans for the cancellations report
-# (b1-hx-ch07-ex01 spec v2). Plan checks Q1-Q6 run on captured explain text and fail closed.
+# Plan checks Q1-Q6 run on captured explain text and fail closed.
 # Run from the workspace root:
 #   python labs/ch07/healix_cancellation_plans.py              normal run
 #   python labs/ch07/healix_cancellation_plans.py --empty      empty-extract run
@@ -58,7 +58,6 @@ LABELS = [
 ]
 GROUP = {lab: (gid, desc) for lab, gid, desc in LABELS}
 
-
 def p3_recognition(text):
     """BR-6a: return (None, details) when recognised, else (letter, None). details = [(n, name, block_lines)]."""
     if not text.strip():
@@ -85,11 +84,9 @@ def p3_recognition(text):
         return "d", None
     return None, details
 
-
 def one_line(block, prefix):
     found = [l for l in block if l.startswith(prefix)]
     return found[0] if len(found) == 1 else (None if not found else "MANY")
-
 
 # S2 Arguments (before Spark starts)
 args = sys.argv[1:]

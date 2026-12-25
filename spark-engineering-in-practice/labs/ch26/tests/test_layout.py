@@ -18,12 +18,10 @@ import layout  # noqa: E402
 
 warnings.simplefilter("ignore", ResourceWarning)  # py4j sockets at session stop; not a test result
 
-
 def touch(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as fh:
         fh.write("x")
-
 
 class CensusTests(unittest.TestCase):
     def setUp(self):
@@ -57,7 +55,6 @@ class CensusTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             layout.census(os.path.join(self.root, "nothing-here"))
 
-
 class CachedRddsTests(unittest.TestCase):
     def test_entries(self):
         got = layout.cached_rdds([{"id": 7, "name": "x", "numPartitions": 2, "numCachedPartitions": 2,
@@ -79,7 +76,6 @@ class CachedRddsTests(unittest.TestCase):
     def test_not_a_list_raises(self):
         with self.assertRaises(ValueError):
             layout.cached_rdds({"id": 1})
-
 
 class WriterTests(unittest.TestCase):
     """Six rows: four HX-BLK (two dates), one HX-CBD, one HX-PAR."""
@@ -156,7 +152,6 @@ class WriterTests(unittest.TestCase):
         self.assertEqual(dr, [("2026-04-01", 3), ("2026-04-02", 3)])
         self.assertEqual(layout.date_report(self.df).columns, ["event_date", "appointments"])
         self.assertEqual(layout.clinic_status_report(self.df).columns, ["facility_code", "status", "appointments"])
-
 
 if __name__ == "__main__":
     result = unittest.main(exit=False, verbosity=2).result

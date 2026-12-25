@@ -4,11 +4,9 @@ import json
 import pathlib
 from importlib.metadata import version
 
-
 def _input(path):
     data = pathlib.Path(path).read_bytes()
     return {"lines": len(data.decode("utf-8").splitlines()), "path": path, "sha256": hashlib.sha256(data).hexdigest()}
-
 
 def manifest_bytes(cfg, rows, events, spark_version):
     """config (without output_dir), inputs, package, result, spark_version; sorted keys, no spaces, ASCII, then \\n."""

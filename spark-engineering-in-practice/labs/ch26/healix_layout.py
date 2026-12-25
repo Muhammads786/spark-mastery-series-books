@@ -1,10 +1,10 @@
 """Chapter 26 application: a month of small files, three compactions, a cache, and the evidence that the rows
 never moved.
 
-Verified listing for b1-hx-ch26-ex01 (spec v2), chapter Section 26.4.2 (S1-S10). Run from the
+Verified listing for b1-hx-ch26-ex01 , chapter Section 26.4.2 (S1-S10). Run from the
 workspace root:
     python labs/ch26/healix_layout.py [--empty | --mutation] [--pause]
-Writes only under output/ch26/<mode>/ (deleted and rewritten every run, AMB-HX-147).
+Writes only under output/ch26/<mode>/ (deleted and rewritten every run).
 Exit 0 OK (mutation: the planted empty clinic code found), 1 FAIL, 2 bad arguments, 3 INCONCLUSIVE.
 """
 import contextlib
@@ -83,7 +83,6 @@ SQL_DEADLINE_S, SQL_POLL_S = 30.0, 0.5
 STORAGE_DEADLINE_S = 30.0
 USAGE = "usage: healix_layout.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -------------------------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -101,11 +100,9 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 def count_records(path):
     with open(path, "rb") as fh:
         return max(fh.read().count(b"\n") - 1, 0)
-
 
 class Checks:
     def __init__(self):
@@ -128,15 +125,12 @@ class Checks:
     def first(self, cid, reasons, ok_text=""):
         self.put(cid, *(("FAIL", reasons[0]) if reasons else ("PASS", ok_text)))
 
-
 class RestMissing(Exception):
     """A REST object, field or value the check needs is missing or malformed (INCONCLUSIVE, never PASS)."""
-
 
 def get_json(url):
     with urllib.request.urlopen(url, timeout=5) as resp:
         return json.loads(resp.read().decode("utf-8"))
-
 
 def per_dir_text(counts):
     """[30, 30, 30]; many equal values as [1 x 90]."""
@@ -144,24 +138,19 @@ def per_dir_text(counts):
         return "[%d x %d]" % (counts[0], len(counts))
     return "[%s]" % ", ".join(str(c) for c in counts)
 
-
 def clinic_key(c):
     return (c is None, c or "")
-
 
 def row_key(row):
     """Sort key for report rows that may hold a null clinic (3e): None sorts last, never compared with a string."""
     return tuple((v is None, "" if v is None else v) for v in row)
 
-
 def per_clinic_text(per):
     return "[%s]" % ", ".join("%s %d" % ("<null>" if c is None else c, per[c]) for c in sorted(per, key=clinic_key))
-
 
 def fields(schema):
     """The sorted (name, type) pairs of a StructType: order is not judged (CH26-R02)."""
     return sorted((f.name, f.dataType.simpleString()) for f in schema.fields)
-
 
 def scan_node(nodes):
     """The one node named exactly 'Scan parquet' and its two metric texts (None when absent)."""
@@ -171,7 +160,6 @@ def scan_node(nodes):
     metrics = {m.get("name"): m.get("value") for m in scans[0].get("metrics", [])}
     return metrics.get("number of files read"), metrics.get("number of partitions read")
 
-
 def part_sizes(root):
     """Recorded only: the sizes of the part files under root (the census's naming rule)."""
     out = []
@@ -179,7 +167,6 @@ def part_sizes(root):
         out.extend(os.path.getsize(os.path.join(path, f)) for f in files
                    if f.startswith("part-") and f.endswith(".parquet"))
     return sorted(out)
-
 
 def main(argv):
     parsed = parse_args(argv)
@@ -694,7 +681,6 @@ def main(argv):
         return code
     finally:
         spark.stop()
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

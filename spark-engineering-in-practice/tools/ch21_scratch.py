@@ -32,7 +32,6 @@ POST = '    reasons = []\n    metrics = a5["operationMetrics"] or {}\n'
 
 GENUINE = "genuine run"
 
-
 def variants():
     """name -> (kind, (app edits), (module source, module name, module edits))."""
     def app(d, *more):
@@ -60,11 +59,9 @@ def variants():
         "see": ("the reference, unchanged, on a fresh directory for the W2-CH21-B4 --pause capture", app("see"), ref),
     }
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply_edits(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -78,12 +75,10 @@ def apply_edits(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def main(argv):
     table = variants()
@@ -109,7 +104,6 @@ def main(argv):
         write(out, after)
     print("run: python %s [--empty | --mutation | --recover]" % os.path.join(out_dir, "healix_table.py"))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

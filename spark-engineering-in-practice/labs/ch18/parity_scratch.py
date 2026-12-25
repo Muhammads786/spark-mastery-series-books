@@ -23,13 +23,11 @@ PATH = os.path.join("data", "healix", "ch17", "visit-documents.jsonl")
 FIRST, LAST = date(2026, 5, 4), date(2026, 5, 10)
 Q_COALESCE = "       coalesce(q.quarantined, 0)                   AS quarantined\n"
 
-
 def plan_text(df):
     buf = io.StringIO()
     with redirect_stdout(buf):
         df.explain()
     return buf.getvalue()
-
 
 def main():
     for where in (os.path.abspath(os.path.join("labs", "ch17")), os.path.abspath(os.path.join("labs", "ch18"))):
@@ -96,7 +94,6 @@ def main():
         spark.stop()
     print("PARITY SCRATCH AS PREDICTED" if not bad else "PARITY SCRATCH DIFFERS: %s" % ", ".join(bad))
     return 0 if not bad else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -4,7 +4,7 @@ Method: parse the raw CSV text with the csv module, keeping the token distinctio
 (an unquoted empty field = null; the two-character "" field = empty string); quarantine rows
 whose facility code is null or blank after trim; Sydney date via zoneinfo; one winner per
 care request (non-rescheduled first, latest scheduled_start_utc, smallest appointment_id);
-flags per the AMB-HX-03 predecessor-link rule; tally per (date, facility). Repeats for the
+flags per the predecessor-link rule; tally per (date, facility). Repeats for the
 ex02 mutation (CR-001A/B/C, links cleared on A4-002/A4-003). Exit 0 if every table equals
 the chapter/spec tables transcribed below, else 1.
 """
@@ -59,14 +59,12 @@ CMP_MUT_A = CMP_BASE_A.replace("2026-03-02 HX-BLK 4 4 1 3", "2026-03-02 HX-BLK 4
 FALLBACKS_MUT = {("CR-001A", "A4-001", "no_successor_observed"), ("CR-001B", "A4-002", "no_successor_observed"),
                  ("CR-005", "A4-010", "successor_quarantined"), ("CR-020", "A4-026", "no_successor_observed")}
 
-
 def parse_line(line):
     # fixture rule: no field contains a comma; "" is the only quoted token
     out = []
     for f in line.split(","):
         out.append("" if f == '""' else (None if f == "" else f))
     return out
-
 
 def load(mutate=False):
     lines = open(PATH, encoding="utf-8").read().split("\n")
@@ -81,7 +79,6 @@ def load(mutate=False):
             if r["appointment_id"] == "A4-003":
                 r["care_request_id"], r["rescheduled_from_appointment_id"] = "CR-001C", None
     return rows
-
 
 def derive(rows):
     rejected, accepted = [], []
@@ -130,7 +127,6 @@ def derive(rows):
     fallbacks = {(cr, w["appointment_id"], f) for cr, (w, b, f) in winners.items() if b.startswith("fallback")}
     return dict(rows=len(rows), accepted=len(accepted), rejected_n=len(rejected), attr=attr, daily=daily,
                 cmp_a=cmp_a, rej=rej, fallbacks=fallbacks, winners=len(winners))
-
 
 ok = True
 b = derive(load())

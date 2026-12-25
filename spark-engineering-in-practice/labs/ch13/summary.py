@@ -1,12 +1,11 @@
 """Healix Chapter 13: revenue by clinic and payer (the chapter deliverable, part 1).
 
-Reference copy for b1-hx-ch13-ex01 (spec v3), chapter Draft v3 Section 13.5.7.
+Reference copy for b1-hx-ch13-ex01, chapter Draft v3 Section 13.5.7.
 Withheld from the learner edition until after the exercise. No Spark action, no
 Python UDF, and money is never cast to a float: every aggregate is built in.
 The key is the Chapter 12 facility_key; this module never re-normalises it.
 """
 from pyspark.sql import functions as F
-
 
 def summarise(derived):
     """Billable visits, one row per facility_key x payer, one agg of eight columns."""
@@ -26,7 +25,6 @@ def summarise(derived):
         )
     )
 
-
 def facility_totals(derived):
     """Billable visits, one row per facility_key: visits, patients, gross, discount, net."""
     return (
@@ -41,7 +39,6 @@ def facility_totals(derived):
             F.sum("net_fee").alias("net"),
         )
     )
-
 
 def week_totals(derived):
     """One global agg over all derived rows; money, patients and durations over billable rows only."""

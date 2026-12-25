@@ -20,10 +20,8 @@ import recovery  # noqa: E402
 
 warnings.simplefilter("ignore", ResourceWarning)  # py4j sockets at session stop; not a test result
 
-
 def row(b, h, c, s, e=1):
     return {"batch_id": b, "hour_start_utc": h, "facility_code": c, "status": s, "events": e}
-
 
 class PlainPython(unittest.TestCase):
     def test_constants(self):
@@ -81,7 +79,6 @@ class PlainPython(unittest.TestCase):
         with self.assertRaises(recovery.InjectedCrash):
             g(None, 7)
 
-
 class WithSpark(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -108,7 +105,6 @@ class WithSpark(unittest.TestCase):
                           ("19:00", "HX-PAR", "cancelled", 4, 0)])
         self.assertEqual(recovery.replay_report(live, live).count(), 0)
         self.assertEqual(self.spark.streams.active, [])
-
 
 if __name__ == "__main__":
     result = unittest.main(exit=False, verbosity=2).result

@@ -20,7 +20,6 @@ from decimal import Decimal
 FANOUT_ROWS, FANOUT_NET = 44176, Decimal("5204850.00")
 GOOD_ROWS, GOOD_NET = 11044, Decimal("1301212.50")
 
-
 def main():
     for rel in ("labs/ch13", "labs/ch12", "labs/ch11"):
         sys.path.insert(1, os.path.abspath(rel))
@@ -90,7 +89,6 @@ def main():
     print("SHARE AS PREDICTED: wrong join 44176 rows, sum(net_fee) 5204850.00, two payer columns, "
           "AMBIGUOUS_REFERENCE on select('payer'); correct join 11044 rows, 1301212.50, shares sum to 1 (6 places)")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

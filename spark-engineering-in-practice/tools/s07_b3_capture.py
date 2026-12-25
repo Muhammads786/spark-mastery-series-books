@@ -18,7 +18,6 @@ import os
 
 from spark_ui_capture import app_id_of, rest_json, save_text, screenshot
 
-
 def listing_html(path, title, columns):
     """Write a side-by-side listing (name, bytes) of each (heading, directory) as a local HTML page."""
     cells = []
@@ -34,7 +33,6 @@ def listing_html(path, title, columns):
                                                                     "".join(cells)))
     save_text(path, text)
     return path
-
 
 def capture(ui_url, out_dir, prefix, box, groups, pages=(), listings=()):
     app_id = app_id_of(ui_url)

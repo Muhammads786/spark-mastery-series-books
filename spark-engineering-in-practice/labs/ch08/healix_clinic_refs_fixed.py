@@ -1,8 +1,6 @@
 """Healix Chapter 8: follow labelled action A6 to the task receiving the most shuffle records.
 
-Exercise b1-hx-ch08-ex01 (spec v4), chapter Draft v5 Section 8.4.2 (S1-S12).
-Wave 2 session S01 pack (D-142; Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch08-ex01, chapter Draft v5 Section 8.4.2 (S1-S12).
 
 Run from the workspace root:
     python labs/ch08/healix_clinic_refs.py [--empty | --mutation] [--pause]
@@ -102,7 +100,6 @@ BUSINESS_IDS = ["V0", "R1", "R2", "R3", "R4", "F1", "F2", "F3", "J1", "V1", "V2"
                 "E1", "E2"]
 USAGE = "usage: healix_clinic_refs.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -120,7 +117,6 @@ def parse_args(argv):
         else:
             return None
     return (mode or "normal", pause)
-
 
 class Checks:
     def __init__(self):
@@ -140,10 +136,8 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def is_int(value):
     return type(value) is int
-
 
 def nested(obj, dotted):
     cur = obj
@@ -152,7 +146,6 @@ def nested(obj, dotted):
             return None, False
         cur = cur[part]
     return cur, True
-
 
 # Plan recognition and Q1-Q4 ------------------------------------------------------
 def split_plan(text):
@@ -183,13 +176,11 @@ def split_plan(text):
             return "d", tree_numbers, blocks
     return None, tree_numbers, blocks
 
-
 def block_arguments(block):
     for ln in block[2]:
         if ln.startswith("Arguments:"):
             return ln[len("Arguments:"):].strip()
     return ""
-
 
 def plan_checks(text, checks):
     reason, _, blocks = split_plan(text)
@@ -225,7 +216,6 @@ def plan_checks(text, checks):
         checks.put("Q4", "FAIL", "AdaptiveSparkPlan present")
     else:
         checks.put("Q4", "PASS", "no AdaptiveSparkPlan")
-
 
 # REST access with one monotonic deadline (BR-8a) -----------------------------------
 class Rest:
@@ -265,13 +255,11 @@ class Rest:
             self.last_error = str(exc) or exc.__class__.__name__
         return None, self.last_error
 
-
 def parse_json(text):
     try:
         return json.loads(text), True
     except (TypeError, ValueError):
         return None, False
-
 
 def validate_jobs(doc):
     if not isinstance(doc, list):
@@ -290,7 +278,6 @@ def validate_jobs(doc):
             return "jobGroup"
     return None
 
-
 def validate_stage(doc, sid):
     if not isinstance(doc, list):
         return "not a JSON list"
@@ -306,7 +293,6 @@ def validate_stage(doc, sid):
             return "status"
     return None
 
-
 def stage_settled(attempts):
     if not attempts:
         return False
@@ -316,7 +302,6 @@ def stage_settled(attempts):
         if att["status"] == "COMPLETE" and att["numActiveTasks"] != 0:
             return False
     return True
-
 
 def task_evidence(text, err, attempt, rest):
     """BR-8c: return (complete, reason, tasks)."""
@@ -366,7 +351,6 @@ def task_evidence(text, err, attempt, rest):
     if total != attempt["shuffleReadRecords"]:
         return False, "task records sum %d \u2260 stage %d" % (total, attempt["shuffleReadRecords"]), None
     return True, None, doc
-
 
 def ui_evidence(sc, ui_url, app_id, mode, checks):
     """S11: REST reads on the driver; evaluates U1-U4. No Spark job is started."""
@@ -571,12 +555,10 @@ def ui_evidence(sc, ui_url, app_id, mode, checks):
         checks.put("U4", "FAIL", "max task records=%d < %d" % (m, threshold))
     print_urls(rest)
 
-
 def print_urls(rest):
     print("REST requests (distinct URLs, in first-request order):")
     for url in rest.urls:
         print("REST url %s" % url)
-
 
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
@@ -585,7 +567,6 @@ def fmt_table(header, rows):
     for r in rows:
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
-
 
 def main(argv):
     parsed = parse_args(argv)
@@ -954,7 +935,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

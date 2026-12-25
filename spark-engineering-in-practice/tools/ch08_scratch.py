@@ -35,7 +35,6 @@ REFS_LINE = 'clinic_refs = joined.withColumn("clinic_seq", F.row_number().over(w
 CHECKER = "CHECKER TEST (edits the checker, not Spark)"
 GENUINE = "genuine Spark run"
 
-
 def variants(port):
     return {
         "n1": (GENUINE, "ACCEPTED", [(DATE_OLD, 'F.to_date(F.col("scheduled_start_utc")))')]),
@@ -104,11 +103,9 @@ def variants(port):
                                           'joined.repartition(4, "facility_code").withColumn(')]),
     }
 
-
 def sha(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply(name, port):
     table = variants(port)
@@ -135,7 +132,6 @@ def apply(name, port):
     print("wrote %s bytes=%d sha256=%s" % (dst, os.path.getsize(dst), sha(dst)))
     return 0
 
-
 def input_copies():
     src = os.path.join("data", "healix", "ch08", "appointments.csv")
     with open(src, "rb") as fh:
@@ -157,7 +153,6 @@ def input_copies():
                                                                hashlib.sha256(out).hexdigest()))
     return 0
 
-
 def main(argv):
     if argv == ["--input-copies"]:
         return input_copies()
@@ -170,7 +165,6 @@ def main(argv):
         port = int(argv[i + 1])
         argv = argv[:i] + argv[i + 2:]
     return apply(argv[0], port)
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

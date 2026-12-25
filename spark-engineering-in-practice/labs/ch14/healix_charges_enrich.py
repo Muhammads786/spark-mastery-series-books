@@ -1,8 +1,7 @@
 """Healix Chapter 14: clinic and payer names without multiplying a visit.
 
-Exercise b1-hx-ch14-ex01 (spec v3), chapter Draft v2 Section 14.4.2 (S1-S11).
-Wave 2 session S03 pack (Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch14-ex01, chapter Draft v2 Section 14.4.2 (S1-S11).
+Chapter listing.
 
 Run from the workspace root. The application imports your Chapter 11 reader
 (labs/ch11/healix_reader.py), your Chapter 12 derivations (labs/ch12/derive.py)
@@ -89,7 +88,6 @@ CHECK_ORDER = ["V0", "B1", "S1", "S2", "K1", "K2", "J1", "J2", "J3", "G1", "G2",
                "E1", "M1", "X1", "X3"]
 USAGE = "usage: healix_charges_enrich.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -107,7 +105,6 @@ def parse_args(argv):
         else:
             return None
     return (mode or "normal", pause)
-
 
 class Checks:
     def __init__(self):
@@ -127,7 +124,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -136,15 +132,12 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def key_text(key):
     return "%s|%s" % key
-
 
 def sort_key(k):
     """Key order for printing: named keys alphabetically, a null name last."""
     return (k[0] is None, str(k[0]), k[1] is None, str(k[1]))
-
 
 def dsum(values):
     """Exact Decimal sum; None (Spark's null) when there is nothing to add or any value is null."""
@@ -152,7 +145,6 @@ def dsum(values):
     if not values or any(v is None for v in values):
         return None
     return sum((v if isinstance(v, Decimal) else Decimal(repr(v)) for v in values), Decimal("0"))
-
 
 def judge_k1(dups, mode):
     """K1: the clinic lookup's grain (normal, empty: no duplicate; mutation: exactly HX-BLK x 2)."""
@@ -165,7 +157,6 @@ def judge_k1(dups, mode):
     if found:
         return "FAIL", "duplicate key %s rows=%d" % found[0]
     return "PASS", "no duplicate facility_key in the clinic lookup"
-
 
 def judge_g(cid, groups, rows, dup):
     """G1-G3 (normal): the new grain against the chapter's 9-row table."""
@@ -198,7 +189,6 @@ def judge_g(cid, groups, rows, dup):
             return "FAIL", "%s patients=%s expected %s" % (key_text(k), groups[k]["patients"], expected[k][1])
     return "PASS", "9 groups' patients equal the table; sum %d (the week has 2503)" % total
 
-
 def judge_r1(rows, mode):
     if mode == "empty":
         return ("FAIL", "empty: groups=%d" % len(rows)) if rows else ("PASS", "no groups")
@@ -210,7 +200,6 @@ def judge_r1(rows, mode):
         if s != CH13_WEEK[col]:
             return "FAIL", "%s groups=%s expected %s" % (col, s, CH13_WEEK[col])
     return "PASS", "visits 11044, gross 1320022.50, discount 18810.00, net 1301212.50 (Chapter 13's week)"
-
 
 def judge_r2(rows, mode):
     if mode == "empty":
@@ -227,7 +216,6 @@ def judge_r2(rows, mode):
             return "FAIL", "%s net groups=%s chapter13=%s" % (name, net, want_n)
     return "PASS", "3 clinic names = Chapter 13's clinic lines (visits, net)"
 
-
 def judge_m1(dups, a5, a7):
     """M1 (mutation): the fan-out is exactly the planted duplicate."""
     found = sorted((str(r["facility_key"]), r["rows"]) for r in dups)
@@ -242,7 +230,6 @@ def judge_m1(dups, a5, a7):
         return "FAIL", "rows=%d expected %d" % (a5, MUTATION_ROWS)
     return "PASS", "HX-BLK rows=2; rows %d; distinct visits %d; extra %d = clean HX-BLK rows" % (
         a5, a7, a5 - a7)
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -669,7 +656,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

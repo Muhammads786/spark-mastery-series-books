@@ -10,7 +10,7 @@ appointment A30-((i - 1) mod 150 + 1), four digits; source_sequence 300000 + i; 
 Chapter 29's rule). Each new file redelivers the minute 14, 29, 44, 59 on-time events of the file before (file 7:
 Chapter 29's file 6) with the repeating file's emitted_at_utc. Lines sorted by event time, then event_id. The
 mutation file is events-08.json with the redelivery of E30-0036 (line 6) saying cancelled. Each file's lines, bytes
-and SHA-256 are checked against Section 30.3; a mismatch exits 1 (report-before-change).
+and SHA-256 are checked against Section 30.3; a mismatch exits 1 (printed difference).
     python tools/generate_ch30_files.py
 """
 import hashlib
@@ -40,16 +40,13 @@ STATUS = ["attended", "attended", "attended", "cancelled", "did_not_attend", "re
 FAC = {0: "HX-BLK", 1: "HX-CBD", 2: "HX-PAR"}
 BEYOND = {7: ["10:10:30", "10:40:30"], 8: ["11:10:30", "11:40:30"]}
 
-
 def z(t):
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
-
 
 def facts(path):
     with open(path, "rb") as fh:
         data = fh.read()
     return data.count(b"\n"), len(data), hashlib.sha256(data).hexdigest()
-
 
 def build(file6_rows):
     d0 = datetime(2026, 4, 7, 8, 0, 0)
@@ -84,10 +81,8 @@ def build(file6_rows):
     mut[idx[0]]["status"] = "cancelled" if mut[idx[0]]["status"] != "cancelled" else "attended"
     return rows, mut, i
 
-
 def text(rows):
     return "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
-
 
 def main():
     ok = True
@@ -98,7 +93,7 @@ def main():
                                                                          path, *got))
         ok = ok and got == want
     if not ok:
-        print("FIXTURE MISMATCH: Chapter 29's files differ (report-before-change; nothing written)")
+        print("FIXTURE MISMATCH: Chapter 29's files differ (nothing written)")
         return 1
     with open(os.path.join(D29, "events-06.json"), encoding="utf-8") as fh:
         file6 = [json.loads(line) for line in fh]
@@ -116,9 +111,8 @@ def main():
         if got != want:
             print("    expected lines=%d bytes=%d sha256=%s" % want)
             ok = False
-    print("FIXTURE OK" if ok else "FIXTURE MISMATCH (report-before-change; nothing changed)")
+    print("FIXTURE OK" if ok else "FIXTURE MISMATCH (nothing changed)")
     return 0 if ok else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

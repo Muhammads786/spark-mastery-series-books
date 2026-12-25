@@ -3,7 +3,7 @@ D-106 addendum section 2 for payers.csv).
 
 Writes data/healix/ch14/clinics.csv, clinics-duplicate.csv and payers.csv byte for byte
 (UTF-8, ',' separator, LF line endings, a final LF, no BOM, no quoting), then checks each
-file's size and SHA-256. A mismatch stops the pack (exit 1, report-before-change); the
+file's size and SHA-256. A mismatch stops the pack (exit 1, printed difference); the
 expected values are never regenerated. Run from the workspace root:
 
     python tools/write_ch14_lookups.py
@@ -36,7 +36,6 @@ EXPECTED = {  # rows (after the header), bytes, SHA-256
     "payers.csv": (4, 165, "e05a19084d3491a402ba6d92b0aaf8bb38c0fee2fe33d5e8d15b6d6116562018"),
 }
 
-
 def main():
     os.makedirs(OUT, exist_ok=True)
     bad = 0
@@ -56,7 +55,6 @@ def main():
         return 1
     print("LOOKUPS OK (3 files)")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

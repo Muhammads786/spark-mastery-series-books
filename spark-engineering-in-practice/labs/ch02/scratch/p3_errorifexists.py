@@ -1,5 +1,5 @@
 # labs/ch02/scratch/p3_errorifexists.py (scratch copy: Part 3 item 4: errorifexists on the fresh experiment directory (--empty path unchanged))
-# Chapter 2: appointment records by facility (b1-hx-ch02-ex01 spec v2.1).
+# Chapter 2: appointment records by facility.
 # Run from the workspace root:
 #   python labs/ch02/healix_first_app.py            normal run (10 inline rows)
 #   python labs/ch02/healix_first_app.py --empty    empty-input verification run

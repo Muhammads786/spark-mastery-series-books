@@ -1,5 +1,5 @@
 # labs/ch02/attendance_counts.py
-# Reference solution, b1-hx-ch02-ex02 spec v2.1: attendance counts by facility.
+# Reference solution, the chapter exercise: attendance counts by facility.
 # Run from the workspace root:
 #   python labs/ch02/attendance_counts.py              base run (10 inline rows)
 #   python labs/ch02/attendance_counts.py --mutation   same rows with A003 status -> booked

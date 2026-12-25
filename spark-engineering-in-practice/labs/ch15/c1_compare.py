@@ -16,7 +16,6 @@ TIES = ["A15-0097", "A15-0194", "A15-0388", "A15-0485", "A15-0679", "A15-0776", 
         "A15-1261", "A15-1358", "A15-1552", "A15-1649", "A15-1843", "A15-1940"]
 CONTRADICTIONS = ["A15-0401", "A15-0802", "A15-1203", "A15-1604"]
 
-
 def main():
     for rel in ("labs/ch15/starter", "labs/ch15"):
         sys.path.insert(1, os.path.abspath(rel))
@@ -57,7 +56,6 @@ def main():
         spark.stop()
     print("C1 TIES AS PREDICTED (14 of 14)" if not bad else "C1 TIES DIFFER: %s" % ", ".join(bad))
     return 0 if not bad else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

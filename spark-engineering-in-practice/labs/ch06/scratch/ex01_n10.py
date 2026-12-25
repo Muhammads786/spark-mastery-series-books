@@ -1,6 +1,6 @@
 # labs/ch06/scratch/ex01_n10.py (scratch copy: n10 W0 removed, outputs present)
-# Chapter 6: build independently - daily intake by entry path (b1-hx-ch06-ex01 spec v2.1).
-# Reference solution (implementation materials; kept separate from the chapter, AMB-HX-26).
+# Chapter 6: build independently - daily intake by entry path.
+# Reference solution.
 # Run from the workspace root:
 #   python labs/ch06/healix_intake_report.py              normal run (publishes version 1 when it ends as specified)
 #   python labs/ch06/healix_intake_report.py --empty      empty-extract run (_empty paths)

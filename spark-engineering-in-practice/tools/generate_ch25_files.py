@@ -3,7 +3,7 @@
 appointments-2026-04.csv (2 000 records; P25-0000 holds n mod 5 in {1, 2, 3}), patients.csv (401 rows: the
 placeholder, then P25-0001..P25-0400) and appointments-2026-04-orphan.csv (the extract with A25-0005's
 patient_id changed to P25-0401). Records, bytes and SHA-256 are checked against Section 25.3; a mismatch exits 1
-(report-before-change).
+(printed difference).
     python tools/generate_ch25_files.py
 """
 import hashlib
@@ -24,7 +24,6 @@ HEADER = "appointment_id,patient_id,facility_code,scheduled_start_utc,status,sou
 CLINICS = ("HX-BLK", "HX-CBD", "HX-PAR")
 START = datetime(2026, 4, 1, tzinfo=timezone.utc)
 
-
 def status(n):
     if n % 11 == 0:
         return "cancelled"
@@ -33,7 +32,6 @@ def status(n):
     if n % 13 == 0:
         return "rescheduled"
     return "attended"
-
 
 def extract_lines(orphan=False):
     out, k = [HEADER], 0
@@ -50,13 +48,11 @@ def extract_lines(orphan=False):
                                                                      250000 + n))
     return out
 
-
 def register_lines():
     out = ["patient_id,sms_consent,home_facility_code", "P25-0000,unknown,HX-CBD"]
     for k in range(1, 401):
         out.append("P25-%04d,%s,%s" % (k, "no" if k % 4 == 0 else "yes", CLINICS[k % 3]))
     return out
-
 
 def main():
     os.makedirs(D, exist_ok=True)
@@ -80,7 +76,6 @@ def main():
         return 1
     print("FIXTURE OK %s, %s, %s (Section 25.3)" % (EXTRACT, REGISTER, ORPHAN))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

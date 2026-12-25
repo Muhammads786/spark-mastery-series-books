@@ -19,7 +19,6 @@ EVENT_SCHEMA = T.StructType([
 ])
 EVENT_KEYS = tuple(f.name for f in EVENT_SCHEMA.fields)
 
-
 def check_lines(path):
     """(line_number, unknown_keys, missing_keys) for every line whose keys are not exactly EVENT_KEYS in order.
     A line that is not a JSON object raises ValueError."""
@@ -37,9 +36,7 @@ def check_lines(path):
             bad.append((i, sorted(set(keys) - set(EVENT_KEYS)), sorted(set(EVENT_KEYS) - set(keys))))
     return bad
 
-
 CLINIC_ZONE = {"HX-BLK": "Australia/Sydney", "HX-CBD": "Australia/Sydney", "HX-PAR": "Australia/Sydney"}
-
 
 def check_redeliveries(paths):
     """(redelivered_lines, conflicts): every line whose event_id was seen before is compared, field by field except

@@ -22,13 +22,11 @@ TEST = SIX + ["data/healix/ch30/events-07.json", "data/healix/ch30/events-08.jso
 ALL3 = ["HX-BLK", "HX-CBD", "HX-PAR"]
 RESULTS = []
 
-
 def ok(name, got, want):
     good = got == want
     RESULTS.append(good)
     print("%-6s %s: %s%s" % ("MATCH" if good else "DIFFER", name, got if not isinstance(got, (dict, Counter)) else "(%d keys)" % len(got),
                              "" if good else " expected %s" % (want,)))
-
 
 def constants(path, names):
     tree = ast.parse(pathlib.Path(path).read_text(encoding="utf-8"))
@@ -39,10 +37,8 @@ def constants(path, names):
                 out[node.targets[0].id] = ast.literal_eval(node.value)
     return out
 
-
 def utc(text):
     return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-
 
 def table(files, clinics):
     first = {}
@@ -59,7 +55,6 @@ def table(files, clinics):
             c[(t.astimezone(SYD).strftime("%Y-%m-%d %H:%M"), e["facility_code"], e["status"])] += 1
     return c
 
-
 def manifest(profile, files, clinics, partitions, rows, events, version="0.31.0"):
     inputs = []
     for p in files:
@@ -71,7 +66,6 @@ def manifest(profile, files, clinics, partitions, rows, events, version="0.31.0"
          "result": {"events": events, "rows": rows, "table": "hourly_status_counts"}, "spark_version": "4.1.1"}
     return hashlib.sha256((json.dumps(m, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n").encode()).hexdigest()
 
-
 def table_of(text):
     rows = Counter()
     for item in text.replace("\n", " ").split(","):
@@ -81,11 +75,9 @@ def table_of(text):
             rows[("2026-" + h, "HX-" + f, s)] = int(e)
     return rows
 
-
 SCEN = {"a": ("dev", SIX, ALL3, 4), "b": ("test", TEST, ALL3, 4), "c": ("test", TEST, ["HX-CBD"], 4),
         "d": ("test", TEST, ["HX-BLK", "HX-PAR"], 4), "e": ("test", TEST, ALL3, 8),
         "empty": ("empty", ["data/healix/ch29/events-empty.json"], ALL3, 4)}
-
 
 def ch31():
     k = constants("labs/ch31/verify_packaging.py", {"EXPECTED_ROWS", "MANIFEST_SHA", "TABLE_A", "TABLE_B"})
@@ -102,7 +94,6 @@ def ch31():
     a = table(SIX, ALL3)
     m = manifest("dev", SIX, ALL3, 4, len(a), sum(a.values()), version="0.31.1")
     ok("ch31 3d manifest a with 0.31.1", m[:8] + "..." + m[-4:], "3732d8ee...7fed")
-
 
 def ch32():
     src = pathlib.Path("labs/ch32/tests/test_job.py").read_text(encoding="utf-8")
@@ -122,19 +113,15 @@ def ch32():
     ok("ch32 B_SHA", manifest("test", TEST, ALL3, 4, 96, 472), e["B_SHA"])
     ok("ch32 C_SHA", manifest("test", TEST, ["HX-CBD"], 4, 31, 158), e["C_SHA"])
 
-
 def canon(d):
     return json.dumps(d, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
-
 
 def S(h):
     return "2026-04-08T%02d:00:00Z" % h
 
-
 def record(slot, status, attempt, code, rows=None, events=None, sha=None, alert=None):
     return (canon({"alert": alert, "attempt": attempt, "events": events, "job_exit_code": code, "manifest_sha256": sha,
                    "package_version": "0.31.0", "rows": rows, "slot": slot, "status": status}) + "\n").encode()
-
 
 def report(profile, rows_of_slots, open_alerts):
     D = "\u2014"
@@ -148,7 +135,6 @@ def report(profile, rows_of_slots, open_alerts):
     out += ["", "Open alerts: %d" % len(open_alerts)] + ["- %s %s: %s" % a for a in open_alerts]
     data = ("\n".join(out) + "\n").encode()
     return len(data), hashlib.sha256(data).hexdigest()
-
 
 def ch33():
     B = "691abd8d78b8c3ee14020f3ff8612c6c5cd64a56cf342a668522322034a6ea6a"
@@ -199,12 +185,10 @@ def ch33():
                                               (S(5), "LOCKED", "another run holds the lock")])
     ok("ch33 ex02 starter report", (size, sha), (691, "594b0f26aa0928feb5870408480a73bab2963cc457283843997bd6c848798ba3"))
 
-
 def main(ch):
     {"ch31": ch31, "ch32": ch32, "ch33": ch33}[ch]()
     print("HAND CALCS %s: %d comparisons, %s" % (ch, len(RESULTS), "ALL MATCH" if all(RESULTS) else "DIFFER"))
     return 0 if all(RESULTS) else 1
-
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in ("ch31", "ch32", "ch33"):

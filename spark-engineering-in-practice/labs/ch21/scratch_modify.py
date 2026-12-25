@@ -18,7 +18,6 @@ NORMAL = os.path.join("output", "ch21", "normal", "appointments")
 SCRATCH = os.path.join("output", "ch21", "scratch")
 EXP = ("3a", "3b", "3c", "3d", "3e", "3f", "3g", "ra")
 
-
 def main(argv):
     if len(argv) != 1 or argv[0] not in EXP:
         sys.stderr.write("usage: scratch_modify.py <%s>\n" % " | ".join(EXP))
@@ -202,7 +201,6 @@ def main(argv):
     finally:
         spark.stop()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

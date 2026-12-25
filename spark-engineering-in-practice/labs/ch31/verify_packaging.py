@@ -4,7 +4,7 @@ It builds and installs nothing. Order: G0, V0, P1, C1, C2 (no Spark), then the l
     python labs/ch31/verify_packaging.py [--empty | --mutation]
 Exit 0 OK (mutation: the planted conflict stopped the job), 1 failed, 2 bad arguments, 3 inconclusive.
 
-Colab baseline (D-144): Python 3.13.x is the supported interpreter of the Colab evidence, so V0 checks the 3.13 series
+Colab baseline: Python 3.13.x is the supported interpreter of the Colab evidence, so V0 checks the 3.13 series
 (the chapter master's wording says 3.12; reported, not edited). The console command is located from the installed
 distribution's RECORD (the scripts folder pip used), falling back to the interpreter's folder; the chapter's constant
 Path(sys.executable).parent / "healix-hourly" assumes a .venv (Plan v3 T-08: derive the path, do not assume a .venv).
@@ -132,7 +132,6 @@ TABLE_B = """
     04-08 01:00|PAR|did_not_attend|1,
 """
 
-
 def table_of(text):
     """The compact constant as a multiset of (hour_local, facility_code, status, events)."""
     rows = []
@@ -143,22 +142,18 @@ def table_of(text):
             rows.append(("2026-" + h, "HX-" + f, s, int(e)))
     return Counter(rows)
 
-
 EXPECTED_TABLES = {"a": table_of(TABLE_A), "b": table_of(TABLE_B)}
 EXPECTED_TABLES["c"] = Counter({k: v for k, v in EXPECTED_TABLES["b"].items() if k[1] == "HX-CBD"})
 EXPECTED_TABLES["d"] = Counter({k: v for k, v in EXPECTED_TABLES["b"].items() if k[1] in ("HX-BLK", "HX-PAR")})
 EXPECTED_TABLES["e"] = Counter(EXPECTED_TABLES["b"])
 EXPECTED_TABLES["empty"] = Counter()
 
-
 def sha256_file(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
 
-
 def short(sha):
     return sha[:8] + "\u2026" + sha[-4:] if sha else "-"
-
 
 class Checks:
     def __init__(self):
@@ -180,19 +175,16 @@ class Checks:
             self.result[check] = "PASS"
         return self.result[check]
 
-
 def clean_env(extra):
     env = {k: v for k, v in os.environ.items() if not k.startswith("HEALIX_")}
     env.update(extra)
     return env
-
 
 def launch(label, argv, env):
     t0 = time.monotonic()
     p = subprocess.run(argv, text=True, capture_output=True, env=env)
     dur = time.monotonic() - t0
     return {"label": label, "argv": argv, "exit": p.returncode, "stdout": p.stdout, "stderr": p.stderr, "dur": dur}
-
 
 def show_run(r):
     print("RUN %s: %s" % (r["label"], " ".join(str(a) for a in r["argv"])))
@@ -203,10 +195,8 @@ def show_run(r):
         print("STDERR %s last line: %s" % (r["label"], tail[0][:300]))
     print("exit=%d" % r["exit"])
 
-
 def job_lines(stdout, prefixes=("CONTRACT", "HOURLY", "WROTE")):
     return [ln for ln in stdout.splitlines() if ln.startswith(prefixes)]
-
 
 def g0(mode, ck):
     paths = []
@@ -236,13 +226,12 @@ def g0(mode, ck):
     print("INPUTS %d files; %d lines; %d match Chapters 29 and 30" % (len(paths), lines, match))
     return ck.close("G0")
 
-
 def v0(ck):
     import importlib.metadata as md
     py = sys.version.split()[0]
     print("PYTHON %s" % py)
     if not py.startswith(PYTHON_SERIES + "."):
-        ck.fail("V0", "V0 python %s expected %s.x (D-144)" % (py, PYTHON_SERIES))
+        ck.fail("V0", "V0 python %s expected %s.x" % (py, PYTHON_SERIES))
     try:
         ps = md.version("pyspark")
     except md.PackageNotFoundError:
@@ -265,7 +254,6 @@ def v0(ck):
             ck.fail("V0", "installed %s pyproject %s" % (got, want))
     return ck.close("V0")
 
-
 def console_script():
     """The healix-hourly script pip wrote, from the distribution's RECORD; else next to the interpreter."""
     import importlib.metadata as md
@@ -276,7 +264,6 @@ def console_script():
     except md.PackageNotFoundError:
         pass
     return pathlib.Path(sys.executable).parent / "healix-hourly"
-
 
 def p1(ck):
     import importlib.metadata as md
@@ -338,7 +325,6 @@ def p1(ck):
     ck.close("P1")
     return script
 
-
 def c1(ck, hourly, out_rel):
     for x, (args, env, prof, clinics, sp) in SCENARIOS.items():
         want = {"app_name": "healix-hourly", "clinics": clinics, "input_files": PROFILE_FILES[prof],
@@ -363,7 +349,6 @@ def c1(ck, hourly, out_rel):
                 ck.fail("C1", "C1 %s %s=%s expected %s" % (x, k, json.dumps(got.get(k)), json.dumps(want[k])))
     ck.close("C1")
 
-
 def c2(ck, hourly, out):
     bad_dir = out / BADCONF
     bad_dir.mkdir(parents=True, exist_ok=True)
@@ -386,7 +371,6 @@ def c2(ck, hourly, out):
                                                            " stdout=%r" % r["stdout"][:80] if r["stdout"] else ""))
     ck.close("C2")
 
-
 def session_from(cfg_fields):
     from pyspark.sql import SparkSession
     app, tz, sp = cfg_fields
@@ -395,7 +379,6 @@ def session_from(cfg_fields):
             .config("spark.sql.shuffle.partitions", str(sp))
             .config("spark.sql.adaptive.enabled", "false")
             .getOrCreate())
-
 
 def by_import(label, profile, out_dir):
     """H-bi: load_config with an explicit environment, a session as cli.py makes it, jobs.hourly.run (S6)."""
@@ -428,7 +411,6 @@ def by_import(label, profile, out_dir):
     rec["dur"] = time.monotonic() - t0
     return rec, spark
 
-
 def read_back(spark, out, x):
     tdir, mpath = out / x / "hourly_status_counts", out / x / "run-manifest.json"
     a = m = schema = None
@@ -440,10 +422,8 @@ def read_back(spark, out, x):
         m = mpath.read_bytes()
     return a, m, schema
 
-
 def ms(rows):
     return Counter((r[1], r[2], r[3], r[4]) for r in rows)
-
 
 def main(argv):
     if argv == []:
@@ -633,7 +613,6 @@ def main(argv):
         return 3
     print("VERIFY OK")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

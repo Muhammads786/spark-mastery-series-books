@@ -3,7 +3,7 @@
     python tools/s06_hand_calcs.py ch23|ch24|ch25
 Each line prints CALC <name> got=<x> expected=<y> MATCH|DIFFERS; exit 0 only when every line matches.
 The expected values are copied from the chapter masters and specifications (Draft v2); nothing is
-recomputed into them (report-before-change).
+recomputed into them (printed difference).
 """
 import csv
 import sys
@@ -13,17 +13,14 @@ from zoneinfo import ZoneInfo
 
 RESULTS = []
 
-
 def calc(name, got, expected):
     ok = got == expected
     RESULTS.append(ok)
     print("CALC %-44s got=%s expected=%s %s" % (name, got, expected, "MATCH" if ok else "DIFFERS"))
 
-
 def read(path):
     with open(path, encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh))
-
 
 # ---- Chapter 23 ------------------------------------------------------------------------------
 CH23_FOLDED = """2026-03-16 HX-BLK 17 2 3 2 24|2026-03-16 HX-CBD 14 2 3 1 20|2026-03-16 HX-PAR 12 1 2 1 16|
@@ -35,14 +32,11 @@ CH23_FOLDED = """2026-03-16 HX-BLK 17 2 3 2 24|2026-03-16 HX-CBD 14 2 3 1 20|202
 STATUSES = ("attended", "cancelled", "did_not_attend", "rescheduled")
 WEEK = (date(2026, 3, 16), date(2026, 3, 22))
 
-
 def utc(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=ZoneInfo("UTC"))
 
-
 def local_date(r, tz):
     return utc(r["scheduled_start_utc"]).astimezone(ZoneInfo(tz)).date()
-
 
 def report(rows, clinics, key, week=WEEK, extra=None):
     out = Counter()
@@ -55,12 +49,10 @@ def report(rows, clinics, key, week=WEEK, extra=None):
                 out[(d.isoformat(), r["facility_code"], c["facility_name"], r["status"])] += 1
     return out
 
-
 def diff(a, b):
     """B2: rows of a not in b, rows of b not in a; rows are (date, code, name, status, appointments) tuples."""
     ra, rb = Counter(k + (v,) for k, v in a.items()), Counter(k + (v,) for k, v in b.items())
     return sum((ra - rb).values()), sum((rb - ra).values())
-
 
 def ch23():
     rows = read("data/healix/ch23/appointments-2026-03.csv")
@@ -127,7 +119,6 @@ def ch23():
     calc("ex02 n1 files / rows", (len(wide), sum(udates[d] for d in wide)), (9, 407))
     return rep
 
-
 # ---- Chapter 24 ------------------------------------------------------------------------------
 CH24_FIRST5 = (("P23-0001", 3, "A23-1200", "2026-03-26T02:00:00Z", "attended", "HX-PAR"),
                ("P23-0002", 3, "A23-1143", "2026-03-25T21:40:00Z", "attended", "HX-BLK"),
@@ -135,7 +126,6 @@ CH24_FIRST5 = (("P23-0001", 3, "A23-1200", "2026-03-26T02:00:00Z", "attended", "
                ("P23-0004", 3, "A23-1029", "2026-03-23T23:40:00Z", "did_not_attend", "HX-BLK"),
                ("P23-0005", 3, "A23-0972", "2026-03-23T00:40:00Z", "attended", "HX-BLK"))
 CH24_P8 = ("P23-0008", 4, "A23-1201", "2026-03-26T21:00:00Z", "attended", "HX-BLK")
-
 
 def latest(rows, how="window"):
     """The report rows (patient, n, id, start, status, clinic) by one of the three tie rules."""
@@ -159,17 +149,14 @@ def latest(rows, how="window"):
                 for b in chosen]
     return out
 
-
 def rdiff(a, b):
     ca, cb = Counter(a), Counter(b)
     return sum((ca - cb).values()), sum((cb - ca).values())
-
 
 def fol(rep):
     c = sum(1 for r in rep if r[4] == "cancelled")
     d = sum(1 for r in rep if r[4] == "did_not_attend")
     return (c + d, c, d)
-
 
 def ch24():
     path = "data/healix/ch23/appointments-2026-03.csv"
@@ -247,7 +234,6 @@ def ch24():
     calc("ex02 n1 statuses = starter's", Counter(r[4] for r in sf) == si, True)
     return rep
 
-
 # ---- Chapter 25 ------------------------------------------------------------------------------
 CH25_REPORT = {("HX-BLK", "yes"): 200, ("HX-BLK", "no"): 66, ("HX-BLK", "unknown"): 400,
                ("HX-CBD", "yes"): 200, ("HX-CBD", "no"): 67, ("HX-CBD", "unknown"): 400,
@@ -255,7 +241,6 @@ CH25_REPORT = {("HX-BLK", "yes"): 200, ("HX-BLK", "no"): 66, ("HX-BLK", "unknown
 CH25_EX02 = {("HX-BLK", "no"): 33, ("HX-BLK", "unknown"): 300, ("HX-BLK", "yes"): 167,
              ("HX-CBD", "no"): 33, ("HX-CBD", "unknown"): 300, ("HX-CBD", "yes"): 167,
              ("HX-PAR", "no"): 34, ("HX-PAR", "unknown"): 300, ("HX-PAR", "yes"): 166}
-
 
 def consent(appts, reg, salt_a=None, salt_r=None, left=False):
     """The report of an inner (or left) join on patient_id (and a salt when given) as a dict."""
@@ -271,7 +256,6 @@ def consent(appts, reg, salt_a=None, salt_r=None, left=False):
         if left and not hits:
             out[(a["facility_code"], None)] += 1
     return dict(out)
-
 
 def ch25():
     appts = read("data/healix/ch25/appointments-2026-04.csv")
@@ -318,13 +302,11 @@ def ch25():
     size = len(open("data/healix/ch25/appointments-2026-04.csv", "rb").read())
     calc("one split (bytes < 128 MiB)", (size, size < 128 * 1024 * 1024), (168201, True))
 
-
 def expected_rows():
     """The 67 expected rows (Section 23.3; S1 of the application), printed for the listing."""
     rep = ch23()
     for k in sorted(rep):
         print("ROW", k + (rep[k],))
-
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else ""

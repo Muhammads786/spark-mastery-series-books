@@ -3,7 +3,7 @@
 Writes data/healix/ch11/visit-charges.csv, visit-charges-mutation.csv and
 visit-charges-empty.csv by the generation rule (a pure function of the record
 number i; no random numbers), then checks each file's size and SHA-256. A
-mismatch stops the pack (exit 1, report-before-change); expected values are
+mismatch stops the pack (exit 1, printed difference); expected values are
 never regenerated. Run from the workspace root:
 
     python tools/generate_visit_charges.py
@@ -21,7 +21,6 @@ EXPECTED = {
     "visit-charges-mutation.csv": (12000, 812937, "94c206a733f598ad0221c065738e8c69754c835c6d927c9f16974e9d12428122"),
     "visit-charges-empty.csv": (0, 91, "dc58c7706c114d104c7ba87c30455f9e9865d0e97dbfc3ad514197d46cad51de"),
 }
-
 
 def record(i, mutation=False):
     code = "HX-CBD" if i % 10 <= 5 else ("HX-BLK" if i % 10 in (6, 7) else "HX-PAR")
@@ -51,7 +50,6 @@ def record(i, mutation=False):
         fields = fields[:8]
     return ",".join(fields)
 
-
 def main():
     os.makedirs(OUT, exist_ok=True)
     texts = {
@@ -72,11 +70,10 @@ def main():
         print("%s %s records=%d bytes=%d sha256=%s expected_records=%d expected_bytes=%d expected_sha256=%s"
               % ("MATCH" if ok else "MISMATCH", path, got[0], got[1], got[2], n, size, sha))
     if bad:
-        print("FIXTURE MISMATCH: stop and report (report-before-change); nothing was changed")
+        print("FIXTURE MISMATCH: stop and report (printed difference); nothing was changed")
         return 1
     print("FIXTURES OK (3 files)")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

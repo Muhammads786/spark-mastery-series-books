@@ -1,7 +1,7 @@
 """Chapter 23 generator: data/healix/ch23/appointments-2026-03.csv by Section 23.3's rule.
 
 Writes the file, then checks records, bytes and SHA-256 against Section 23.3; a mismatch exits 1
-(report-before-change: nothing is "fixed" by changing the expected value).
+(printed difference: nothing is "fixed" by changing the expected value).
     python tools/generate_month_extract.py
 """
 import hashlib
@@ -15,7 +15,6 @@ HEADER = "appointment_id,patient_id,facility_code,scheduled_start_utc,status,sou
 CLINICS = ("HX-BLK", "HX-CBD", "HX-PAR")
 WEEKDAY_SLOTS, SATURDAY_SLOTS = (24, 20, 16), (12, 0, 8)
 
-
 def status(n):
     if n % 11 == 0:
         return "cancelled"
@@ -24,7 +23,6 @@ def status(n):
     if n % 13 == 0:
         return "rescheduled"
     return "attended"
-
 
 def lines():
     out, n = [HEADER], 0
@@ -42,7 +40,6 @@ def lines():
                                      "2026-03-29T14:00:00Z")))
     return out
 
-
 def main():
     body = ("\n".join(lines()) + "\n").encode("utf-8")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -55,7 +52,6 @@ def main():
         return 1
     print("FIXTURE OK %s (Section 23.3)" % OUT)
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

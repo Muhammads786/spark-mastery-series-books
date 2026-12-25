@@ -29,7 +29,6 @@ WEEKLY_HEADER = "local_date,facility_code,status,appointments"
 CLINIC_HEADER = "facility_code,facility_name,scheduled,attended,did_not_attend,cancelled,rescheduled,booked,patients,dna_rate_pct"
 QUARANTINE_HEADER = "file,line,reason,text"
 
-
 def read_lines(spark, paths):
     """Every data line with its file and 1-based line number (the header is line 1), files in name order."""
     rows = []
@@ -39,10 +38,8 @@ def read_lines(spark, paths):
         rows += [(os.path.basename(p), n, t) for n, t in enumerate(text[1:-1], start=2)]
     return spark.createDataFrame(rows, LINES)
 
-
 def read_facilities(spark, path):
     return spark.read.option("header", True).option("inferSchema", False).csv(path)
-
 
 def validate(lines, facilities):
     """Returns (valid versions, quarantine). One reason per bad line, the first that applies (rule 2)."""
@@ -67,7 +64,6 @@ def validate(lines, facilities):
         F.try_to_timestamp(f[6], F.lit(TS_FMT)).alias("extracted_at_utc"))
     return valid, quarantine
 
-
 def contradiction(valid):
     """The first line (by file, then line) whose content differs from the earliest line of its version, or None."""
     w = Window.partitionBy("appointment_id", "source_sequence").orderBy("file", "line")
@@ -88,7 +84,6 @@ def contradiction(valid):
     return "CONTRACT FAILED: %s:%d %s sequence %d differs in [%s] from %s:%d" % (
         r["file"], r["line"], r["appointment_id"], r["source_sequence"], ", ".join(diff), r["first_file"], r["first_line"])
 
-
 def versions_of(valid):
     """One row per (appointment_id, source_sequence). The copy kept carries the latest extracted_at_utc of the copies."""
     keys = ["appointment_id", "source_sequence"]
@@ -97,12 +92,10 @@ def versions_of(valid):
                       F.first("scheduled_start_utc").alias("scheduled_start_utc"), F.first("status").alias("status"),
                       F.max("extracted_at_utc").alias("extracted_at_utc")))
 
-
 def latest(versions):
     """The appointment is its version with the highest source_sequence (never extracted_at_utc)."""
     w = Window.partitionBy("appointment_id").orderBy(F.col("source_sequence").desc())
     return versions.withColumn("_r", F.row_number().over(w)).where("_r = 1").drop("_r")
-
 
 def local_dates(df, facilities):
     """Adds local_date (date)."""
@@ -111,7 +104,6 @@ def local_dates(df, facilities):
     return (df.join(zones, "facility_code", "left")
               .withColumn("local_date", F.to_date((F.col("scheduled_start_utc").cast("long") + hours * 3600).cast("timestamp")))
               .drop("timezone"))
-
 
 def summarise(spark, appointments, facilities, week_start):
     """(weekly_summary, clinic_week): the full 7 x 4 x 5 grid and the four clinic rows."""
@@ -137,13 +129,11 @@ def summarise(spark, appointments, facilities, week_start):
         clinic = clinic.withColumn(c, F.col(c).cast("long"))
     return weekly, clinic
 
-
 def canonical_weekly(rows):
     out = WEEKLY_HEADER + "\n"
     for r in sorted(rows, key=lambda r: (r["local_date"], r["facility_code"], r["status"])):
         out += "%s,%s,%s,%d\n" % (r["local_date"].isoformat(), r["facility_code"], r["status"], r["appointments"])
     return out
-
 
 def canonical_clinic(rows):
     out = CLINIC_HEADER + "\n"
@@ -154,27 +144,22 @@ def canonical_clinic(rows):
         out += ",".join(vals) + "\n"
     return out
 
-
 def canonical_quarantine(rows):
     out = QUARANTINE_HEADER + "\n"
     for r in sorted(rows, key=lambda r: (r["file"], r["line"])):
         out += "%s,%d,%s,%s\n" % (r["file"], r["line"], r["reason"], r["text"])
     return out
 
-
 def sha256_text(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
 
 def sha256_file(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
 
-
 def manifest_bytes(m):
     """Canonical JSON: keys sorted, no spaces, ASCII, a final newline."""
     return (json.dumps(m, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n").encode("ascii")
-
 
 def build_manifest(week_start, counts, input_paths, tables):
     inputs = []
@@ -185,7 +170,6 @@ def build_manifest(week_start, counts, input_paths, tables):
     end = week_start + dt.timedelta(days=6)
     return {"counts": counts, "inputs": inputs, "outputs": tables,
             "week": {"end": end.isoformat(), "start": week_start.isoformat()}}
-
 
 def publish(out, name, manifest, tables):
     """Staging folder, rename, then the pointer by os.replace. tables: name -> DataFrame (written as one Parquet file)."""
@@ -205,7 +189,6 @@ def publish(out, name, manifest, tables):
     with open(tmp, "w", encoding="ascii", newline="") as fh:
         fh.write(name + "\n")
     os.replace(tmp, os.path.join(out, "CURRENT"))
-
 
 def parse_args(argv):
     """Returns (week_start, facilities, out, extracts) or None after printing the usage (exit code 2)."""
@@ -236,7 +219,6 @@ def parse_args(argv):
         return None
     return week, opts["--facilities"], opts["--out"], extracts
 
-
 def get_spark():
     os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
     spark = (SparkSession.builder.master("local[2]").appName("ch34-capstone")
@@ -244,7 +226,6 @@ def get_spark():
              .config("spark.sql.shuffle.partitions", "4").getOrCreate())
     spark.sparkContext.setLogLevel("ERROR")
     return spark
-
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else list(argv)
@@ -299,7 +280,6 @@ def main(argv=None):
     publish(out, name, manifest, {"weekly_summary": weekly, "clinic_week": clinic, "quarantine": quarantine})
     print("PUBLISHED %s sha256=%s" % (name, digest))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

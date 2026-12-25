@@ -19,7 +19,6 @@ import streaming  # noqa: E402
 warnings.simplefilter("ignore", ResourceWarning)  # py4j sockets at session stop; not a test result
 D = os.path.join("data", "healix", "ch28")
 
-
 class PlainPython(unittest.TestCase):
     def test_schema_and_keys(self):
         self.assertEqual(streaming.EVENT_KEYS, ("event_id", "appointment_id", "facility_code", "status",
@@ -81,7 +80,6 @@ class PlainPython(unittest.TestCase):
         with self.assertRaises(ValueError):
             streaming.batch_facts([{"batchId": 0, "numInputRows": 1, "stateOperators": [{}]}])
 
-
 class WithSpark(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -127,7 +125,6 @@ class WithSpark(unittest.TestCase):
             self.assertTrue(df.isStreaming)
             self.assertEqual(self.spark.streams.active, [])
         self.assertTrue(callable(streaming.write_current("/nowhere")))
-
 
 if __name__ == "__main__":
     result = unittest.main(exit=False, verbosity=2).result

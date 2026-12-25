@@ -17,7 +17,6 @@ OLD = b"\nA8-59999,P8-59999,HX-PAR,"
 NEW = b"\nA8-59999,P8-59999,HX-CBD,"
 EXPECTED = (4465761, "02086fb97308aaaad67e3d8fa29e5d66324031be5d82f508fe59e1ebdacda227")
 
-
 def main():
     with open(SRC, "rb") as fh:
         data = fh.read()
@@ -34,10 +33,9 @@ def main():
     print("%s %s bytes=%d sha256=%s expected_bytes=%d expected_sha256=%s"
           % ("MATCH" if ok else "MISMATCH", DST, size, sha, EXPECTED[0], EXPECTED[1]))
     if not ok:
-        print("FIXTURE MISMATCH: stop and report (report-before-change); nothing was changed")
+        print("FIXTURE MISMATCH: stop and report (printed difference); nothing was changed")
         return 1
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -53,7 +53,6 @@ HITS = '    hits = [a for a in attempts if _int(a, "shuffleReadRecords") > 0 and
 TIE_NORMAL = [(FILES, 'FILES = {"normal": ORPHAN_FILE, "empty": EMPTY, "mutation": ORPHAN_FILE}  # 3f\n'),
               (STOP, '        stop = [c for c in ("R1", "R2", "D1") if checks.status(c) == "FAIL"]  # 3f: K1 does not stop\n')]
 
-
 def variants():
     """name -> (what it shows, base application, app edits, base module, module edits)."""
     return {
@@ -106,11 +105,9 @@ def variants():
                                (STARTER_COPIES, COPIES.replace("\n", "  # ex02 n3: salts 0..salts-1\n"))]),
     }
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply_edits(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -124,12 +121,10 @@ def apply_edits(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def main(argv):
     table = variants()
@@ -154,7 +149,6 @@ def main(argv):
         write(out, after)
     print("run: python %s [--empty | --mutation] [--pause]" % os.path.join(out_dir, "healix_joins.py"))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

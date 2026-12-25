@@ -5,11 +5,9 @@ from healix_pipeline.config import Config, ConfigError, load_config
 
 ALL3 = ("HX-BLK", "HX-CBD", "HX-PAR")
 
-
 def cfg(profile, clinics, sp, files, out):
     return Config(profile=profile, app_name="healix-hourly", session_time_zone="UTC", shuffle_partitions=sp,
                   clinics=clinics, input_files=files, output_dir=out)
-
 
 LAYERS = {
     "a": ("dev", {}, (), cfg("dev", ALL3, 4, SIX, "output/ch31/dev")),
@@ -30,12 +28,10 @@ REFUSED = {
     "k9": ("test", {}, ("shuffle=3",), "unknown key 'shuffle' in --set"),
 }
 
-
 @pytest.mark.parametrize("name", sorted(LAYERS))
 def test_layers(name):
     profile, environ, sets, expected = LAYERS[name]
     assert load_config(CONF, profile, environ=environ, sets=sets) == expected
-
 
 @pytest.mark.parametrize("name", sorted(REFUSED))
 def test_refused(name, tmp_path):
@@ -49,11 +45,9 @@ def test_refused(name, tmp_path):
         load_config(conf, profile, environ=environ, sets=sets)
     assert str(err.value) == message
 
-
 def test_clinics_normalised():
     got = load_config(CONF, "test", environ={}, sets=("clinics=HX-PAR,HX-BLK,HX-PAR",))
     assert got.clinics == ("HX-BLK", "HX-PAR")
-
 
 def test_shell_environment_ignored(monkeypatch):
     monkeypatch.setenv("HEALIX_CLINICS", "HX-CBD")

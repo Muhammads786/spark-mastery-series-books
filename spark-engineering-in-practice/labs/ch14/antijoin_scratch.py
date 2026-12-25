@@ -13,7 +13,6 @@ import sys
 PREDICTED = {" HX-CBD ": 77, "hx-cbd": 73, " HX-BLK ": 28, " HX-PAR ": 28, "hx-blk": 25, "hx-par": 24,
              " hx-cbd ": 1}
 
-
 def main():
     for rel in ("labs/ch14", "labs/ch12", "labs/ch11"):
         sys.path.insert(1, os.path.abspath(rel))
@@ -45,7 +44,6 @@ def main():
         return 1
     print("ANTI AS PREDICTED: 256 rows in the seven spellings of Section 14.5.6")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

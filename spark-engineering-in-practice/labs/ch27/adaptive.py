@@ -1,6 +1,6 @@
 """Chapter 27 module: one report under four sets of settings, and the facts that say which plan ran.
 
-Reference module for b1-hx-ch27-ex01 (spec v2), chapter Section 27.5.9: ten names.
+Reference module for b1-hx-ch27-ex01 , chapter Section 27.5.9: ten names.
 No Spark action, no write, no Python UDF. initial_facts, final_nodes, is_final, aqe_reads and scan_stage are plain
 Python over strings and parsed JSON and do not use Spark.
 """
@@ -65,11 +65,9 @@ FORMS = {
 _JOINS = ("SortMergeJoin", "BroadcastHashJoin", "ShuffledHashJoin", "BroadcastNestedLoopJoin")
 _OPERATOR = re.compile(r"^\((\d+)\) (.*?)\s*(\[codegen id : \d+\])?\s*$")
 
-
 def report(appointments, patients):
     """The inner equi-join on patient_id, without any hint, then consent_report."""
     return consent_report(appointments.join(patients, "patient_id"))
-
 
 def apply_settings(spark, settings):
     """Remember spark.conf.get(name, None) for each name, then set it. Returns the remembered dictionary."""
@@ -79,7 +77,6 @@ def apply_settings(spark, settings):
         spark.conf.set(name, value)
     return previous
 
-
 def restore_settings(spark, previous):
     """Set each remembered value back; unset a name whose remembered value is None."""
     for name, value in previous.items():
@@ -88,12 +85,11 @@ def restore_settings(spark, previous):
         else:
             spark.conf.set(name, value)
 
-
 def initial_facts(plan_text):
     """adaptive, final and joins of one captured formatted plan."""
     lines = plan_text.splitlines()
     # The first plan line: explain(mode="formatted") prints the heading "== Physical Plan ==" above the plan's
-    # root; a heading line is not part of the plan (MISMATCHES W2-M entry for Ch27 initial_facts).
+    # root; a heading line is not part of the plan ( W2-M entry for Ch27 initial_facts).
     first = next((ln.strip() for ln in lines if ln.strip() and not ln.strip().startswith("==")), "")
     m = re.search(r"isFinalPlan=(true|false)", plan_text)
     joins = []
@@ -105,7 +101,6 @@ def initial_facts(plan_text):
             if base in _JOINS:
                 joins.append(base)
     return {"adaptive": first.startswith("AdaptiveSparkPlan"), "final": m.group(1) if m else None, "joins": joins}
-
 
 def final_nodes(execution):
     """The nodeName of each node of /sql/<id>?details=true, in order."""
@@ -119,7 +114,6 @@ def final_nodes(execution):
         out.append(n["nodeName"])
     return out
 
-
 def is_final(execution):
     """True: AdaptiveSparkPlan with isFinalPlan=true; False: without it; None: no AdaptiveSparkPlan (AQE off)."""
     text = execution.get("planDescription") if isinstance(execution, dict) else None
@@ -128,7 +122,6 @@ def is_final(execution):
     if "AdaptiveSparkPlan" not in text:
         return None
     return "isFinalPlan=true" in text
-
 
 def aqe_reads(execution):
     """For each AQEShuffleRead node, in plan order: {metric name: metric_int(value)}.
@@ -149,7 +142,6 @@ def aqe_reads(execution):
         out.append(metrics)
     return out
 
-
 def _int(obj, key):
     if key not in obj:
         raise ValueError("missing %s" % key)
@@ -157,7 +149,6 @@ def _int(obj, key):
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValueError("%s not an integer: %r" % (key, value))
     return value
-
 
 def scan_stage(attempts, input_records):
     """The one attempt with inputRecords == input_records and shuffleWriteRecords > 0; None if none; ValueError if more."""

@@ -24,7 +24,6 @@ KEYS = {"schedule": {"first_slot", "every_minutes", "state_dir"},
         "approved": {"package_version", "wheel_sha256"}}
 DASH, DOTS = "\u2014", "\u2026"
 
-
 def hourly_command():
     """The healix-hourly script installed with the package (from its RECORD); else the one next to sys.executable.
     On a virtual environment both are the same file; on Colab pip puts scripts in /usr/local/bin while
@@ -39,29 +38,22 @@ def hourly_command():
         pass
     return Path(sys.executable).parent / "healix-hourly"
 
-
 HOURLY = hourly_command()
-
 
 class ScheduleError(Exception):
     pass
 
-
 def utc(text):
     return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-
 
 def text_slot(t):
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-
 def key(slot):
     return slot[:13] + slot[14:16] + "Z"
 
-
 def canon(d):
     return json.dumps(d, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
-
 
 def load_schedule(path):
     try:
@@ -89,7 +81,6 @@ def load_schedule(path):
         raise ScheduleError("sets: expected a list of key=value strings")
     return s
 
-
 def check_slot(s, slot):
     try:
         t = utc(slot)
@@ -100,7 +91,6 @@ def check_slot(s, slot):
     if gap < timedelta(0) or gap % step:
         raise ScheduleError(f"{slot} is not on the schedule")
 
-
 # ---- logging (Section 33.5.6)
 class JsonLines(logging.Formatter):
     def format(self, record):
@@ -109,10 +99,8 @@ class JsonLines(logging.Formatter):
         d.update(getattr(record, "fields", {}))
         return json.dumps(d, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
-
 def log(level, event, slot, **fields):
     LOG.log(level, event, extra={"fields": {"slot": slot, **fields}})
-
 
 def open_log(state):
     handler = logging.FileHandler(state / "runner.log.jsonl", encoding="utf-8")   # appends
@@ -121,12 +109,10 @@ def open_log(state):
     LOG.setLevel(logging.INFO)
     LOG.propagate = False
 
-
 def finish(slot, status, code):
     log(logging.INFO if code == 0 else logging.ERROR, "end", slot, status=status, exit_code=code)
     print(f"RUN {slot} {status} exit={code}")
     return code
-
 
 # ---- alerts (Section 33.5.7)
 def alerts(state):
@@ -134,7 +120,6 @@ def alerts(state):
     if not path.is_file():
         return []
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
-
 
 def open_alerts(state):
     still = []
@@ -145,23 +130,19 @@ def open_alerts(state):
             still = [b for b in still if (b["slot"], b["code"]) != (a["slot"], a["code"])]
     return still
 
-
 def append_alert(state, d):
     with open(state / "alerts.jsonl", "a", encoding="utf-8", newline="\n") as fh:
         fh.write(canon(d) + "\n")
 
-
 def raise_alert(state, slot, code, detail):
     append_alert(state, {"action": "raised", "code": code, "detail": detail, "slot": slot})
     log(logging.ERROR, "alert", slot, code=code)
-
 
 def resolve(state, slot):
     for a in open_alerts(state):
         if a["slot"] == slot:
             append_alert(state, {"action": "resolved", "code": a["code"], "slot": slot})
             log(logging.INFO, "resolved", slot, code=a["code"])
-
 
 # ---- the lock (Section 33.5.3)
 def run_slot(s, state, slot):
@@ -179,15 +160,12 @@ def run_slot(s, state, slot):
         lock.unlink()                                # ours: released
     return code
 
-
 # ---- the run (Sections 33.5.2, 33.5.4, 33.5.5)
 def record_path(state, slot):
     return state / "runs" / f"{key(slot)}.json"
 
-
 def write_record(state, rec):
     record_path(state, rec["slot"]).write_text(canon(rec) + "\n", encoding="utf-8", newline="\n")
-
 
 def installed():
     try:
@@ -196,7 +174,6 @@ def installed():
         return None, None
     info = json.loads(dist.read_text("direct_url.json") or "{}")
     return dist.version, info.get("archive_info", {}).get("hash")
-
 
 def run_job(s, state, slot, attempt):
     env = {k: v for k, v in os.environ.items() if not k.startswith("HEALIX_")}
@@ -209,7 +186,6 @@ def run_job(s, state, slot, attempt):
     (state / "logs" / f"{key(slot)}-{attempt}.stderr").write_text(p.stderr, encoding="utf-8")
     return p.returncode, p.stdout.splitlines(), p.stderr.splitlines()
 
-
 def facts(out_lines):
     """rows, events, manifest SHA-256 from the job's HOURLY and WROTE lines (None when absent)."""
     rows = events = sha = None
@@ -221,13 +197,11 @@ def facts(out_lines):
             sha = line.split("sha256=", 1)[1]
     return rows, events, sha
 
-
 def fail(state, slot, rec, code, detail):
     rec.update(status="failed", alert=code)
     write_record(state, rec)
     raise_alert(state, slot, code, detail)
     return finish(slot, "failed", 1)
-
 
 def run_locked(s, state, slot):
     prev_path = record_path(state, slot)
@@ -262,11 +236,9 @@ def run_locked(s, state, slot):
         return fail(state, slot, rec, "CONTRACT", contract[0])
     return fail(state, slot, rec, "JOB", f"exit {code}")
 
-
 # ---- the report (Section 33.5.8)
 def short(sha):
     return f"{sha[:8]}{DOTS}{sha[-4:]}" if sha else DASH
-
 
 def report(s, state):
     records = {}
@@ -302,7 +274,6 @@ def report(s, state):
     print(f"REPORT {s['schedule']['state_dir']}/REPORT.md sha256={sha}")
     return 0
 
-
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="healix_runner.py")
     ap.add_argument("--schedule", required=True)
@@ -324,7 +295,6 @@ def main(argv=None):
     if args.report:
         return report(s, state)
     return run_slot(s, state, args.slot)
-
 
 if __name__ == "__main__":
     sys.exit(main())

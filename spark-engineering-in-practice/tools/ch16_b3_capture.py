@@ -12,7 +12,6 @@ from spark_ui_capture import app_id_of, rest_json, save_text, screenshot
 
 A7_GROUP = "ch16-A7-collect-daily"
 
-
 def capture(ui_url, out_dir):
     app_id = app_id_of(ui_url)
     print("B3 application %s at %s" % (app_id, ui_url))

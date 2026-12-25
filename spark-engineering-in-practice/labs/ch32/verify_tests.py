@@ -4,7 +4,7 @@ It starts no Spark session itself and imports nothing from healix_pipeline or py
 T3, X1, I1, U1. python labs/ch32/verify_tests.py [--empty | --mutation]
 Exit 0 OK (mutation: the planted conflict stopped the job), 1 failed, 2 bad arguments, 3 inconclusive.
 
-Colab baseline (D-144, Plan v3 T-08): V0 checks the Python 3.13 series (the master's wording says 3.12; reported,
+Colab baseline (Plan v3 T-08): V0 checks the Python 3.13 series (the master's wording says 3.12; reported,
 not edited); the console command is located from the installed distribution's RECORD; the header line T1 expects is
 derived from where the installed distribution's healix_pipeline/ is (site-packages on a .venv, dist-packages on a
 Debian-style interpreter), not assumed.
@@ -76,11 +76,9 @@ DEFECTS = {
     "m6": {T["T21"], T["T22"], T["T23"], T["T24"]},
 }
 
-
 def sha256_file(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 class Checks:
     def __init__(self):
@@ -102,12 +100,10 @@ class Checks:
             print("%s PASS%s" % (check, note))
         return self.result[check]
 
-
 def base_env(extra=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith("HEALIX_")}
     env.update(extra or {})
     return env
-
 
 def console_script():
     try:
@@ -118,7 +114,6 @@ def console_script():
         pass
     return pathlib.Path(sys.executable).parent / "healix-hourly"
 
-
 def installed_package_dir():
     """Where the installed distribution's healix_pipeline/ folder is (an archive install: site- or dist-packages)."""
     dist = md.distribution("healix-pipeline")
@@ -126,7 +121,6 @@ def installed_package_dir():
         if f.parts and f.parts[0] == "healix_pipeline" and f.name == "__init__.py" and len(f.parts) == 2:
             return pathlib.Path(f.locate()).resolve().parent
     return None
-
 
 def g0(mode, ck):
     lines = match = 0
@@ -147,12 +141,11 @@ def g0(mode, ck):
     print("INPUTS %d files; %d lines; %d match Chapters 29 and 30" % (len(paths), lines, match))
     return ck.close("G0")
 
-
 def v0(ck):
     py = sys.version.split()[0]
     print("PYTHON %s" % py)
     if not py.startswith(PYTHON_SERIES + "."):
-        ck.fail("V0", "V0 python %s expected %s.x (D-144)" % (py, PYTHON_SERIES))
+        ck.fail("V0", "V0 python %s expected %s.x" % (py, PYTHON_SERIES))
     for name, want in (("pyspark", "4.1.1"), ("pytest", "9.1.1")):
         try:
             got = md.version(name)
@@ -175,7 +168,6 @@ def v0(ck):
         ck.fail("V0", "V0 healix-pipeline not installed from %s: direct_url.json keys %s" % (WHEEL, sorted(du)))
     return ck.close("V0")
 
-
 def snapshot(out, d1out):
     snap = {}
     root = pathlib.Path("output")
@@ -189,7 +181,6 @@ def snapshot(out, d1out):
             st = p.stat()
             snap[str(p)] = (st.st_size, st.st_mtime_ns)
     return snap
-
 
 def pytest_run(label, out, target, extra_args=(), env_extra=None, defect=None):
     env = base_env({"TZ": "Australia/Sydney"})
@@ -207,7 +198,6 @@ def pytest_run(label, out, target, extra_args=(), env_extra=None, defect=None):
            "xml": xml, "args": args}
     rec.update(read_junit(xml))
     return rec
-
 
 def read_junit(xml):
     if not xml.is_file():
@@ -228,7 +218,6 @@ def read_junit(xml):
     return {"tests": counts["tests"], "counts": counts, "ids": ids, "failed": failed | err,
             "time": suite.get("time"), "hostname": suite.get("hostname"), "timestamp": suite.get("timestamp")}
 
-
 def show(rec, with_failed=False):
     c = rec["counts"] or {"tests": "-", "failures": "-", "errors": "-", "skipped": "-"}
     line = "RUN %s exit=%d tests=%s failures=%s errors=%s skipped=%s" % (
@@ -240,12 +229,10 @@ def show(rec, with_failed=False):
                                                                                   or "error" in ln or "no tests" in ln)]
     print("PYTEST %s %s" % (rec["label"], summary[-1].strip("= ") if summary else "-"))
 
-
 def header_ok(rec, pkg_dir):
     want = "healix-pipeline 0.31.0 from %s" % pkg_dir
     lines = [ln for ln in rec["stdout"].splitlines() if ln.startswith("healix-pipeline ")]
     return want in rec["stdout"].splitlines(), (lines[0] if lines else "(no header line)")
-
 
 def judge_full(ck, check, rec, pkg_dir, register, header=True):
     if rec["exit"] != 0 and not rec["failed"]:
@@ -266,7 +253,6 @@ def judge_full(ck, check, rec, pkg_dir, register, header=True):
         ok, seen = header_ok(rec, pkg_dir)
         if not ok:
             ck.fail(check, "%s tested %s" % (check, seen))
-
 
 def main(argv):
     if argv == []:
@@ -426,7 +412,6 @@ def main(argv):
         return 3
     print("VERIFY OK")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

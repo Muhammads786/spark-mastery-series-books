@@ -27,7 +27,6 @@ THRESHOLD_PCT = 5
 TS = "yyyy-MM-dd'T'HH:mm:ssX"
 OUT_COLS = ["appointment_id", "raw_record", "reason", "reasons", "rule_version"]
 
-
 def check_header(path):
     """G0 in plain Python: None when the first line is the agreed header, else the first difference."""
     with open(path, "rb") as fh:
@@ -42,11 +41,9 @@ def check_header(path):
             return "header column %d %s expected %s" % (i + 1, got[i], FIELDS[i])
     return None
 
-
 def read_landing(spark, path):
     """Every field a string, plus the corrupt-record column. Defines the read; runs nothing."""
     return spark.read.schema(RAW_SCHEMA).options(**READER_OPTIONS).csv(path)
-
 
 def split_records(parsed):
     """(included, excluded, rejected). Classify first, then filter on size(reasons): every record once."""
@@ -77,7 +74,6 @@ def split_records(parsed):
                 .select(*[F.try_to_timestamp(F.col(f), F.lit(TS)).alias(f)
                           if f in ("scheduled_start_utc", "extracted_at_utc") else F.col(f) for f in FIELDS]))
     return included, excluded, rejected
-
 
 def gate(input_records, counts, a3):
     """Plain Python: the reasons the gate is closed (empty = open). counts: included, excluded, rejected, by_reason;

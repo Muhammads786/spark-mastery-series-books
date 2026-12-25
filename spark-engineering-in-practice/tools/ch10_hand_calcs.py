@@ -6,7 +6,7 @@ It imports the reference planner labs/ch10/partition_planner.py and the ex02
 colleague planner, prints every plan, compares the planner with the chapter's
 spec plans, and counts the rows of each piece independently by scanning line
 starts (Hadoop's line rule, chapter Section 10.5.4). It also checks that no cut
-falls exactly on a line start. Exit 1 if any comparison differs (report-before-change).
+falls exactly on a line start. Exit 1 if any comparison differs (printed difference).
 """
 import importlib.util
 import os
@@ -15,13 +15,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
-
 
 ref = load("partition_planner", "labs/ch10/partition_planner.py")
 col = load("partition_planner_colleague", "labs/ch10/starter/partition_planner_colleague.py")
@@ -33,12 +31,10 @@ GRID = {1: (MPB, OC, {}), 2: (1048576, OC, {}), 3: (2097152, 65536, {}),
         4: (MPB, OC, {"spark.sql.files.minPartitionNum": "16"})}
 bad = 0
 
-
 def show(tag, split, plan):
     print("PLAN %s: split=%d partitions=%d" % (tag, split, len(plan)))
     for i, part in enumerate(plan):
         print("  P%d: %s" % (i, " ".join("%s[%d,+%d]" % p for p in part)))
-
 
 def line_starts(path):
     with open(path, "rb") as fh:
@@ -46,21 +42,17 @@ def line_starts(path):
     starts = [0] + [i + 1 for i, b in enumerate(data) if b == 10 and i + 1 < len(data)]
     return data, starts
 
-
 def rows_in_piece(starts, start, length):
     """Lines owned by the piece (start, length): start < s <= end (s >= 0 at byte 0); header dropped."""
     end = start + length
     owned = [s for s in starts if (s >= 0 if start == 0 else s > start) and s <= end]
     return len([s for s in owned if s != 0])
 
-
 def files_of(mode):
     return [os.path.join(ROOT, p) if not os.path.isabs(p) else p for p in app.INPUTS[mode]]
 
-
 def sizes_of(mode):
     return [(os.path.basename(p), os.path.getsize(p)) for p in app.INPUTS[mode]]
-
 
 def main():
     global bad
@@ -126,9 +118,8 @@ def main():
         mp = fix.min_partitions(conf, 8)
         print("fixed planner, default_parallelism 8, S%d: split=%d partitions=%d [inferred]"
               % (k, fix.split_size([s for _, s in sizes], mpb, oc, mp), len(fix.plan_partitions(sizes, mpb, oc, mp))))
-    print("hand calcs: %s" % ("ALL MATCH" if not bad else "%d DIFFERENCES (report-before-change)" % bad))
+    print("hand calcs: %s" % ("ALL MATCH" if not bad else "%d DIFFERENCES (printed difference)" % bad))
     return 1 if bad else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

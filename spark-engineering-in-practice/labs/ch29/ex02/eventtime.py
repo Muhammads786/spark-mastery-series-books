@@ -14,7 +14,6 @@ from pyspark.sql import functions as F
 WATERMARK = "2 hours"
 CLINIC_ZONE = {"HX-BLK": "Australia/Sydney", "HX-CBD": "Australia/Sydney", "HX-PAR": "Australia/Sydney"}
 
-
 def check_redeliveries(paths):
     """(redelivered_lines, conflicts): every line whose event_id was seen before is compared, field by field except
     emitted_at_utc, with its first line; a conflict is (path, line_number, event_id, [fields], first_path)."""
@@ -33,12 +32,10 @@ def check_redeliveries(paths):
                 conflicts.append((path, i, eid, diff, fpath))
     return redelivered, conflicts
 
-
 def deduplicated(events, delay=WATERMARK):
     """Section 29.5.3 / 29.5.5: the watermark on event time, then one row per distinct event line."""
     return (events.withWatermark("event_time_utc", delay)
                   .dropDuplicates())
-
 
 def hourly_counts(events):
     """Count per one-hour window of event_time_utc, clinic and status; hour_local = the window start in the
@@ -52,7 +49,6 @@ def hourly_counts(events):
                                   "yyyy-MM-dd HH:mm").alias("hour_local"),
                     "facility_code", "status", "events"))
 
-
 def write_updates(out):
     """The foreachBatch function: each non-empty batch overwrites window_updates/batch_id=<id>/."""
     def write(batch_df, batch_id):
@@ -61,14 +57,12 @@ def write_updates(out):
         batch_df.write.mode("overwrite").parquet(f"{out}/window_updates/batch_id={batch_id}")
     return write
 
-
 def hourly_table(updates):
     """Each (hour, clinic, status) key's row from its highest batch_id: update mode rows are running totals."""
     latest = Window.partitionBy("hour_start_utc", "facility_code", "status").orderBy(F.col("batch_id").desc())
     return (updates.withColumn("r", F.row_number().over(latest))
                    .where(F.col("r") == 1)
                    .select("hour_start_utc", "hour_local", "facility_code", "status", "events"))
-
 
 def drop_report(batch_counts, stream_counts):
     """The rows where the batch recompute and the stream differ: not_counted = batch_events - stream_events."""
@@ -79,7 +73,6 @@ def drop_report(batch_counts, stream_counts):
              .na.fill(0, ["batch_events", "stream_events"])
              .withColumn("not_counted", F.col("batch_events") - F.col("stream_events"))
              .where(F.col("not_counted") != 0))
-
 
 def watermark_facts(progress):
     """(batchId, numInputRows, watermark, dropped) per progress entry with a batchId; watermark from
@@ -97,7 +90,6 @@ def watermark_facts(progress):
             raise ValueError("batch %s: numRowsDroppedByWatermark missing from every state operator" % p["batchId"])
         out.append((p["batchId"], p["numInputRows"], (p.get("eventTime") or {}).get("watermark"), sum(have)))
     return out
-
 
 def state_census(checkpoint):
     """{operator: [partitions]} for the integer-named directories under state/, or None without state/."""

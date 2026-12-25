@@ -2,7 +2,7 @@
 
 Chapter 23's extract (checked first by its own SHA-256) with one field of one line changed: in the line of
 A23-1201, scheduled_start_utc 2026-03-26T21:00:00Z becomes 2026-03-18T02:20:00Z (the start of A23-0801).
-Records, bytes and SHA-256 are checked against Section 24.3; a mismatch exits 1 (report-before-change).
+Records, bytes and SHA-256 are checked against Section 24.3; a mismatch exits 1 (printed difference).
     python tools/generate_tie_extract.py
 """
 import hashlib
@@ -13,7 +13,6 @@ SRC = os.path.join("data", "healix", "ch23", "appointments-2026-03.csv")
 SRC_SHA = "ea326ee826534b5fc5d5d9d21f7ed42241c0c316bdc45ef78e024c5e3a981e59"
 OUT = os.path.join("data", "healix", "ch24", "appointments-2026-03-tie.csv")
 EXPECTED = (1280, 107683, "39e577416e197c3e01195f75a7ac698a9e85692b6555de03e904a1951b40c7b7")
-
 
 def main():
     with open(SRC, "rb") as fh:
@@ -44,7 +43,6 @@ def main():
         return 1
     print("FIXTURE OK %s (Section 24.3)" % OUT)
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

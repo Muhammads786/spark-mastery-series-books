@@ -27,10 +27,8 @@ from datetime import datetime, timezone
 
 OUT = os.path.join("labs", "ch16", "scratch", "ra")
 
-
 def classes(exc):
     return ", ".join(dict.fromkeys(re.findall(r"\[([A-Z][A-Z_]+(?:\.[A-Z_]+)*)\]", str(exc)))) or "-"
-
 
 def plan_text(df):
     buf = io.StringIO()
@@ -38,10 +36,8 @@ def plan_text(df):
         df.explain(mode="formatted")
     return buf.getvalue()
 
-
 def epoch(*args):
     return int(datetime(*args, tzinfo=timezone.utc).timestamp())
-
 
 def main():
     sys.path.insert(1, os.path.abspath(os.path.join("labs", "ch16")))
@@ -124,7 +120,6 @@ def main():
     finally:
         spark.stop()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -4,7 +4,7 @@
 Order: G0, V0, R1, B1, B2, B3, M1, P1, Z1, H1, X1, T1, C1, D1, I1, U1. Exit 0 OK (mutation: after MUTATION OK),
 1 failed, 2 bad arguments, 3 inconclusive. Every judged run is the job as a separate process (sys.executable, workspace
 root, TZ=Australia/Sydney). One Spark session of its own, for V0, the read-backs and the zone probe.
-Colab baseline (D-144, PA-11): V0 checks Python 3.13.x (the exact patch is printed), PySpark 4.1.1 and Java 21.
+Colab baseline (PA-11): V0 checks Python 3.13.x (the exact patch is printed), PySpark 4.1.1 and Java 21.
 The holdout week's expected values are held here and never printed; durations are recorded only, never judged.
 """
 import contextlib
@@ -92,7 +92,6 @@ MUST_HAVE = ["quarantined", "superseded", "outside the week", "Australia/Brisban
 BANNED = ["fast", "faster", "quick", "quickly", "slow", "slower", "speed", "seconds"]
 THREE = re.compile(r"^PUBLISHED pack-([0-9a-f]{12}) sha256=([0-9a-f]{64})$")
 
-
 class Checks:
     def __init__(self):
         self.result, self.reasons = {}, {}
@@ -113,18 +112,14 @@ class Checks:
             print("%s PASS%s" % (check, note))
         return self.result[check]
 
-
 def sha_bytes(b):
     return hashlib.sha256(b).hexdigest()
-
 
 def sha_file(p):
     return sha_bytes(pathlib.Path(p).read_bytes())
 
-
 def data_lines(p):
     return pathlib.Path(p).read_bytes().count(b"\n") - 1
-
 
 def run_job(extracts, week, out, label, defect=None, runs=None):
     argv = [sys.executable]
@@ -132,7 +127,6 @@ def run_job(extracts, week, out, label, defect=None, runs=None):
         argv += [str(DEFECTS), defect]
     argv += [str(JOB), "--week-start", week, "--facilities", FAC, "--out", str(out)] + list(extracts)
     return run(argv, label, runs)
-
 
 def run(argv, label, runs):
     env = dict(os.environ, TZ="Australia/Sydney")
@@ -145,12 +139,10 @@ def run(argv, label, runs):
     print("RUN %s exit=%d%s" % (label, p.returncode, "" if label == "holdout" else " " + last))
     return r
 
-
 def canon_weekly(rows):
     return "local_date,facility_code,status,appointments\n" + "".join(
         "%s,%s,%s,%d\n" % (r["local_date"].isoformat(), r["facility_code"], r["status"], r["appointments"])
         for r in sorted(rows, key=lambda r: (r["local_date"], r["facility_code"], r["status"])))
-
 
 def canon_clinic(rows):
     out = "facility_code,facility_name,scheduled,attended,did_not_attend,cancelled,rescheduled,booked,patients,dna_rate_pct\n"
@@ -160,11 +152,9 @@ def canon_clinic(rows):
             "scheduled", "attended", "did_not_attend", "cancelled", "rescheduled", "booked", "patients")] + [rate]) + "\n"
     return out
 
-
 def canon_quarantine(rows):
     return "file,line,reason,text\n" + "".join("%s,%d,%s,%s\n" % (r["file"], r["line"], r["reason"], r["text"])
                                                  for r in sorted(rows, key=lambda r: (r["file"], r["line"])))
-
 
 def pack_of(out):
     cur = pathlib.Path(out) / "CURRENT"
@@ -172,7 +162,6 @@ def pack_of(out):
         return None
     name = cur.read_text().strip()
     return pathlib.Path(out) / name if (pathlib.Path(out) / name).is_dir() else None
-
 
 def readback(spark, out):
     pack = pack_of(out)
@@ -191,7 +180,6 @@ def readback(spark, out):
     rb["files"] = sorted(str(p.relative_to(pack)) for p in pack.rglob("*") if p.is_file())
     return rb
 
-
 def snapshot(root, skip):
     snap = {}
     root = pathlib.Path(root)
@@ -203,10 +191,8 @@ def snapshot(root, skip):
             snap[str(p)] = (s.st_size, s.st_mtime_ns)
     return snap
 
-
 def tree(path):
     return snapshot(path, pathlib.Path("/nonexistent"))
-
 
 def pytest_counts(text):
     counts = {k: 0 for k in ("passed", "failed", "skipped", "error", "errors", "xfailed", "xpassed")}
@@ -214,7 +200,6 @@ def pytest_counts(text):
         counts[k] += int(n)
     counts["error"] += counts.pop("errors")
     return counts
-
 
 def import_job():
     sys.path.insert(0, str(JOB.parent.resolve()))
@@ -224,7 +209,6 @@ def import_job():
     with contextlib.redirect_stdout(buf):
         spec.loader.exec_module(mod)
     return mod, buf.getvalue()
-
 
 def main(argv):
     if argv not in ([], ["--empty"], ["--mutation"]):
@@ -531,7 +515,6 @@ def main(argv):
         return 3
     print("VERIFY OK")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

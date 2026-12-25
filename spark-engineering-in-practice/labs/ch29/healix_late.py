@@ -1,7 +1,7 @@
 """Chapter 29 application: hourly status counts by event time that wait two hours for a late event, remove the
 redelivered copies, and report the events that came later.
 
-Verified listing for b1-hx-ch29-ex01 (spec v2), chapter Section 29.4.2 (S1-S9). Run from the workspace root:
+Verified listing for b1-hx-ch29-ex01 , chapter Section 29.4.2 (S1-S9). Run from the workspace root:
     python labs/ch29/healix_late.py [--empty | --mutation] [--pause]
 Imports labs/ch29/eventtime.py from the directory of this file (so a copy of this application next to another
 eventtime.py runs that module, ex02) and labs/ch28/streaming.py (Chapter 28's module, unchanged).
@@ -77,7 +77,6 @@ STREAM = ("R1", "R2", "C1", "U1")
 EMPTY_NOTE = "empty mode: a file with no rows is not evidence of a micro-batch"
 USAGE = "usage: healix_late.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -------------------------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -94,7 +93,6 @@ def parse_args(argv):
         else:
             return None
     return (mode or "normal", pause)
-
 
 class Checks:
     def __init__(self):
@@ -117,14 +115,11 @@ class Checks:
     def first(self, cid, reasons, ok_text=""):
         self.put(cid, *(("FAIL", reasons[0]) if reasons else ("PASS", ok_text)))
 
-
 def row_key(row):
     return tuple((v is None, "" if v is None else v) for v in row)
 
-
 def fields(schema):
     return sorted((f.name, f.dataType.simpleString()) for f in schema.fields)
-
 
 def source_basenames(checkpoint):
     d = os.path.join(checkpoint, "sources", "0")
@@ -137,7 +132,6 @@ def source_basenames(checkpoint):
                 if line.strip():
                     names.append(os.path.basename(json.loads(line)["path"]))
     return names
-
 
 def main(argv):
     parsed = parse_args(argv)
@@ -513,7 +507,6 @@ def main(argv):
             except Exception:
                 pass
         spark.stop()
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

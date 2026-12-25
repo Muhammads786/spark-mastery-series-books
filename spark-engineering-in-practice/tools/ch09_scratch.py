@@ -57,7 +57,6 @@ UDF_3D = (CM_VALUE +
 CHECKER = "CHECKER TEST (edits the checker, not Spark)"
 GENUINE = "genuine Spark run"
 
-
 def variants():
     return {
         "n1": (GENUINE, "ACCEPTED", [(TZ_LINE, TZ_LINE + '        .config("spark.sql.adaptive.enabled", "false")\n'
@@ -107,7 +106,6 @@ def variants():
                                                  '  # ex02 n4: counted on the driver (breaks spec section 5)\n')]),
     }
 
-
 STARTER_EDITS = [
     ("tz_bc = None\ndriver_counter = 0\n", "tz_bc = None\ndriver_counter = 0\ncross_midnight_count = 0\n"),
     ('    """A8: accumulators added to inside an action; the broadcast dictionary read with .value."""\n',
@@ -118,11 +116,9 @@ STARTER_EDITS = [
     (CM_VALUE, '            cm_value = cross_midnight_count\n'),
 ]
 
-
 def sha(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def edit(src, edits, name):
     out = src
@@ -134,7 +130,6 @@ def edit(src, edits, name):
         out = out.replace(old, new, 1)
     return out
 
-
 def write(src_path, src, dst, out, label):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, "w", encoding="utf-8") as fh:
@@ -143,7 +138,6 @@ def write(src_path, src, dst, out, label):
     sys.stdout.writelines(difflib.unified_diff(src.splitlines(True), out.splitlines(True),
                                                fromfile=src_path, tofile=dst))
     print("wrote %s bytes=%d sha256=%s" % (dst, os.path.getsize(dst), sha(dst)))
-
 
 def apply(name):
     table = variants()
@@ -161,7 +155,6 @@ def apply(name):
     write(src_path, src, dst, out, "variant %s: %s" % (name, kind))
     return 0
 
-
 def write_starter():
     with open(ACCEPTED, encoding="utf-8") as fh:
         src = fh.read()
@@ -170,7 +163,6 @@ def write_starter():
         return 1
     write(ACCEPTED, src, STARTER, out, "ex02 starter (one change: cross_midnight as a module-level integer)")
     return 0
-
 
 def input_copies():
     src = os.path.join("data", "healix", "ch09", "appointments.csv")
@@ -189,7 +181,6 @@ def input_copies():
                                                            hashlib.sha256(out).hexdigest()))
     return 0
 
-
 def main(argv):
     if argv == ["--input-copies"]:
         return input_copies()
@@ -199,7 +190,6 @@ def main(argv):
         print(__doc__)
         return 2
     return apply(argv[0])
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

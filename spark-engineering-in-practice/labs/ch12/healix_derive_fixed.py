@@ -1,8 +1,7 @@
 """Healix Chapter 12: derive what finance needs, null by null.
 
-Exercise b1-hx-ch12-ex01 (spec v3), chapter Draft v3 Section 12.4.2 (S1-S9).
-Wave 2 session S02 pack (Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch12-ex01, chapter Draft v3 Section 12.4.2 (S1-S9).
+Chapter listing.
 
 Run from the workspace root. The application imports your Chapter 11 reader
 (labs/ch11/healix_reader.py) and your derivations (labs/ch12/derive.py) after
@@ -72,7 +71,6 @@ NEEDS = dict({"B1": ("A1", "A2", "A3"), "E1": ("A3",), "M1": ("A2", "A3")}, **{d
 CHECK_ORDER = ["V0", "B1", "S1", "Q1"] + list(D_IDS) + ["E1", "M1", "X1", "X3"]
 USAGE = "usage: healix_derive.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -90,7 +88,6 @@ def parse_args(argv):
         else:
             return None
     return (mode or "normal", pause)
-
 
 class Checks:
     def __init__(self):
@@ -110,7 +107,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def judge_q1(plan_text):
     """Q1: the captured formatted plan has a physical plan and no Python evaluation operator (fail closed)."""
     if not plan_text or "== Physical Plan ==" not in plan_text:
@@ -120,7 +116,6 @@ def judge_q1(plan_text):
             return "FAIL", "python udf in plan: %s" % op
     return "PASS", "physical plan present; no %s" % ", ".join(PY_OPERATORS)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -128,7 +123,6 @@ def fmt_table(header, rows):
     for r in rows:
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -507,7 +501,6 @@ def main(argv):
         spark.stop()
     return code
 
-
 def judge_d(cid, p, e):
     """D1-D7 (normal and mutation); returns (status, detail); the first failing reason wins."""
     if cid == "D1":
@@ -564,7 +557,6 @@ def judge_d(cid, p, e):
     return "PASS", "%d + %d = %d of %d; with %d nulls = %d" % (got[0], got[1], got[0] + got[1], p["rows"], got[2],
                                                              sum(got))
 
-
 def judge_e1(p):
     """E1 (empty): rows 0, every count 0, and the four sums null (Spark's sum of no rows), fail closed."""
     counts = {k: v for k, v in p.items() if k.startswith(("null_", "band_", "billable_", "disc_", "key_"))}
@@ -577,7 +569,6 @@ def judge_e1(p):
     if not_null:
         return "FAIL", "sums not null: %s" % ", ".join("%s=%s" % (k, p[k]) for k in not_null)
     return "PASS", "rows 0; counts 0; four sums null"
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

@@ -43,7 +43,6 @@ DP_LINE = "        dp = sc.defaultParallelism\n"
 CHECKER = "CHECKER TEST (edits the checker, not Spark)"
 GENUINE = "genuine run"
 
-
 def variants():
     """name -> (kind, (app source, app edits), (planner source, planner file name, planner edits) or None)."""
     return {
@@ -95,11 +94,9 @@ def variants():
                      [(CORES, "CORES = None  # ex02 n3: set by the application\n")])),
     }
 
-
 def sha256(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
-
 
 def apply(src, edits, label):
     with open(src, encoding="utf-8") as fh:
@@ -113,12 +110,10 @@ def apply(src, edits, label):
         out = out.replace(old, new)
     return text, out
 
-
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("wrote %s bytes=%d sha256=%s" % (path, os.path.getsize(path), sha256(path)))
-
 
 def main(argv):
     table = variants()
@@ -145,7 +140,6 @@ def main(argv):
         write(p_out, after)
     print("run: python %s [--empty | --mutation]" % app_out)
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

@@ -7,7 +7,7 @@ and 30 seconds), file 6 three; five beyond-watermark events (file 4: 07:30:30, 0
 appointment A29-((i - 1) mod 150 + 1); clinic by i mod 3; status by i mod 10). Files 2-6 redeliver the minute
 14, 29, 44, 59 events of the file before with the repeating file's emitted_at_utc. Lines sorted by event time, then
 event_id. The mutation file is events-04.json with the redelivery of E29-0154 (line 6) saying cancelled. Each file's
-lines, bytes and SHA-256 are checked against Section 29.3; a mismatch exits 1 (report-before-change).
+lines, bytes and SHA-256 are checked against Section 29.3; a mismatch exits 1 (printed difference).
     python tools/generate_ch29_files.py
 """
 import hashlib
@@ -32,10 +32,8 @@ STATUS = ["attended", "attended", "attended", "cancelled", "did_not_attend", "re
 FAC = {0: "HX-BLK", 1: "HX-CBD", 2: "HX-PAR"}
 BEYOND = {4: ["07:30:30", "07:45:30"], 5: ["08:10:30", "08:40:30"], 6: ["09:25:30"]}
 
-
 def z(t):
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
-
 
 def build():
     d0 = datetime(2026, 4, 7, 8, 0, 0)
@@ -76,16 +74,13 @@ def build():
     mut[idx[0]]["status"] = "cancelled" if mut[idx[0]]["status"] != "cancelled" else "attended"
     return rows, mut
 
-
 def text(rows):
     return "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
-
 
 def write(name, body):
     os.makedirs(D, exist_ok=True)
     with open(os.path.join(D, name), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(body)
-
 
 def main():
     rows, mut = build()
@@ -102,9 +97,8 @@ def main():
         if got != want:
             print("    expected lines=%d bytes=%d sha256=%s" % want)
             ok = False
-    print("FIXTURE OK" if ok else "FIXTURE MISMATCH (report-before-change; nothing changed)")
+    print("FIXTURE OK" if ok else "FIXTURE MISMATCH (nothing changed)")
     return 0 if ok else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -1,6 +1,6 @@
 """Chapter 21 module: one Delta table, MERGE by the rule, the history and a way back.
 
-Reference module for b1-hx-ch21-ex01 (spec v3), chapter Section 21.5.11: thirteen names.
+Reference module for b1-hx-ch21-ex01 , chapter Section 21.5.11: thirteen names.
 No Spark action, no Python UDF, no collect, no write, no execute(). Built-in functions only.
 """
 from delta.tables import DeltaTable
@@ -16,12 +16,10 @@ CHANGE_COLUMNS = ["version", "operation", "label", "report_date", "facility_code
 CHANGE_SCHEMA = ("version BIGINT, operation STRING, label STRING, report_date DATE, facility_code STRING, "
                  "status STRING, old_count BIGINT, new_count BIGINT")
 
-
 def create_builder(spark, path):
     """Section 21.5.3: the table at path, created once, empty, with Chapter 20's schema. Not executed."""
     schema = spark.createDataFrame([], STATE_SCHEMA).schema       # no action: an empty DataFrame's schema
     return DeltaTable.createIfNotExists(spark).location(path).addColumns(schema)
-
 
 def prepare(delta):
     """Section 21.5.4: every distinct line once, with copies and in_extract (null = the line to keep)."""
@@ -33,11 +31,9 @@ def prepare(delta):
                   .when(F.col("at_top") > 1, "conflict"))
     return lines.withColumn("in_extract", in_extract).drop("top", "at_top")
 
-
 def latest_of(prepared):
     """One line per booking: the lines prepare kept, in FIELDS order."""
     return prepared.filter(F.col("in_extract").isNull()).select(*FIELDS)
-
 
 def merge_builder(table, latest):
     """Section 21.5.5: the rule in one statement. Not executed."""
@@ -46,12 +42,10 @@ def merge_builder(table, latest):
             .whenMatchedUpdateAll()
             .whenNotMatchedInsertAll())
 
-
 def summary(df):
     """Bookings per report date (the clinic's local date), clinic and status."""
     report_date = F.to_date(F.from_utc_timestamp("scheduled_start_utc", CLINIC_TZ))
     return df.groupBy(report_date.alias("report_date"), "facility_code", "status").agg(F.count("*").alias("n"))
-
 
 def summary_changes(before, after, version, operation, label):
     """Section 21.5.8: the summary cells a commit changed, in CHANGE_COLUMNS order."""
@@ -63,7 +57,6 @@ def summary_changes(before, after, version, operation, label):
         F.lit(version).cast("bigint").alias("version"), F.lit(operation).alias("operation"),
         F.lit(label).alias("label"), *keys, old.cast("bigint").alias("old_count"), new.cast("bigint").alias("new_count"))
 
-
 def gate(a2, counts):
     """Plain Python, before any commit: the reasons the gate is closed (K2, R1, conflict), or []."""
     reasons = []
@@ -74,7 +67,6 @@ def gate(a2, counts):
     if counts["conflict"]:
         reasons.append("conflict %d (%s)" % (counts["conflict"], ", ".join(counts.get("conflict_ids", []))))
     return reasons
-
 
 def post_commit(prev_version, prev_rows, counts, a5, a6):
     """Plain Python, after a commit: the reasons it is not what the classification predicted (M2, K1, R4), or []."""

@@ -1,8 +1,6 @@
 """Healix Chapter 10: plan the week's read on paper, then prove it.
 
-Exercise b1-hx-ch10-ex01 (spec v2), chapter Draft v3 Section 10.4.2 (S1-S12).
-Wave 2 session S01 pack (D-142; Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch10-ex01, chapter Draft v3 Section 10.4.2 (S1-S12).
 
 Run from the workspace root (the planner labs/ch10/partition_planner.py sits
 beside this file and is imported after the arguments are read):
@@ -133,7 +131,6 @@ UNIT = {None: 1, "b": 1, "k": 1024, "kb": 1024, "m": 1024 ** 2, "mb": 1024 ** 2,
 # Driver objects the task functions refer to (assigned before each action; copies travel with each task).
 layout_acc_1 = layout_acc_2 = layout_acc_3 = layout_acc_4 = None
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -152,7 +149,6 @@ def parse_args(argv):
             return None
     return (mode or "normal", pause)
 
-
 def parse_bytes(text):
     """Spark size string -> bytes (powers of 1 024), or None if it does not parse."""
     if text is None:
@@ -161,7 +157,6 @@ def parse_bytes(text):
     if not m:
         return None
     return int(m.group(1)) * UNIT[m.group(2).lower() if m.group(2) else None]
-
 
 class Checks:
     def __init__(self):
@@ -181,10 +176,8 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def is_int(value):
     return type(value) is int
-
 
 # Task-side functions (S8): module-level, run in Python workers ---------------------
 def layout_record(rows):
@@ -196,25 +189,19 @@ def layout_record(rows):
     return {"partition": TaskContext.get().partitionId(), "rows": n, "files": files,
             "pid": os.getpid(), "host": socket.gethostname()}
 
-
 def measure_1(rows):
     layout_acc_1.add([layout_record(rows)])
-
 
 def measure_2(rows):
     layout_acc_2.add([layout_record(rows)])
 
-
 def measure_3(rows):
     layout_acc_3.add([layout_record(rows)])
-
 
 def measure_4(rows):
     layout_acc_4.add([layout_record(rows)])
 
-
 MEASURE_FN = {1: measure_1, 2: measure_2, 3: measure_3, 4: measure_4}
-
 
 # Planner output validation (fail closed) ------------------------------------------
 def plan_shape_problem(plan):
@@ -230,11 +217,9 @@ def plan_shape_problem(plan):
                 return "partition %d piece %r is not (str, int, int)" % (i, piece)
     return None
 
-
 def fmt_pieces(part):
     return " ".join("%s[%d,+%d]" % (n, s, ln) if is_int(s) and is_int(ln) else "%s[%r,+%r]" % (n, s, ln)
                     for n, s, ln in part)
-
 
 def print_plan(tag, split, plan, error):
     if error:
@@ -248,7 +233,6 @@ def print_plan(tag, split, plan, error):
                 print("  P%d: %s" % (i, fmt_pieces(part)))
             except Exception:  # malformed piece; printed as found
                 print("  P%d: %r" % (i, part))
-
 
 def judge_plan(split, plan, error, spec_split, spec_plan):
     """PL1-PL4 (and PL0): the first reason that applies, or None for PASS."""
@@ -267,7 +251,6 @@ def judge_plan(split, plan, error, spec_split, spec_plan):
         if got != exp:
             return "partition %d pieces %s expected %s" % (i, fmt_pieces(got), fmt_pieces(exp))
     return None
-
 
 # Layout measurement completeness (Section 10.4.4; as Chapter 9 with files) ----------
 def incomplete_reason(records):
@@ -299,13 +282,11 @@ def incomplete_reason(records):
         return "partitions not 0..%d" % (len(records) - 1)
     return None
 
-
 # S9 Executors: monitoring REST with one monotonic deadline -------------------------
 def well_formed_executors(doc):
     return isinstance(doc, list) and all(
         isinstance(e, dict) and isinstance(e.get("id"), str) and is_int(e.get("totalCores"))
         and isinstance(e.get("isActive"), bool) for e in doc)
-
 
 def fetch_executors(url):
     """Return (doc, raw, last_state, requests). doc is None unless a well-formed body arrived."""
@@ -339,7 +320,6 @@ def fetch_executors(url):
             last_state = "%s: %s" % (exc.__class__.__name__, exc)
         time.sleep(min(0.25, max(0.0, deadline - time.monotonic())))
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -348,10 +328,8 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def fmt_files(files):
     return ", ".join("%s %d" % (k, files[k]) for k in sorted(files)) if isinstance(files, dict) else repr(files)
-
 
 def main(argv):
     global layout_acc_1, layout_acc_2, layout_acc_3, layout_acc_4
@@ -905,7 +883,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

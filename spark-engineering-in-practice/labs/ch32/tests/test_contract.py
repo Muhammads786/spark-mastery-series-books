@@ -3,11 +3,9 @@ import json
 
 from healix_pipeline.contract import EVENT_KEYS, check_redeliveries
 
-
 def line(e, status, emitted):
     v = [e, "A" + e[1:], "HX-CBD", status, "2026-04-07T08:20:00Z", int(e[-4:]), emitted]
     return json.dumps(dict(zip(EVENT_KEYS, v)), separators=(",", ":")) + "\n"
-
 
 def two_files(tmp_path, second_status):
     first, second = tmp_path / "first.json", tmp_path / "second.json"
@@ -16,10 +14,8 @@ def two_files(tmp_path, second_status):
     second.write_text(line("E32-0002", second_status, "2026-04-07T09:05:00Z"), encoding="utf-8")
     return [str(first), str(second)]
 
-
 def test_redelivery_consistent(tmp_path):
     assert check_redeliveries(two_files(tmp_path, "cancelled")) == (1, [])
-
 
 def test_redelivery_conflict(tmp_path):
     redelivered, conflicts = check_redeliveries(two_files(tmp_path, "attended"))

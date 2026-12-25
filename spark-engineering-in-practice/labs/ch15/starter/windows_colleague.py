@@ -1,4 +1,4 @@
-"""Healix Chapter 15: a colleague's windows (b1-hx-ch15-ex02 starter; spec v2 Section 4).
+"""Healix Chapter 15: a colleague's windows (b1-hx-ch15-ex02 starter; Section 4).
 
 The starter is never edited: copy it to labs/ch15/windows_fixed.py and fix the copy.
 No Spark action, no Python UDF, and money is never cast to a float.
@@ -10,7 +10,6 @@ STATUS_SCHEMA = ("appointment_id STRING, status STRING, status_changed_at_utc TI
                  "source_system STRING")
 WTD_COLUMNS = ["facility_key", "visit_date", "visits", "net", "wtd_visits", "wtd_net", "day_rank"]
 
-
 def read_status_history(spark, path):
     """Define the history read: header, enforceSchema=false, STATUS_SCHEMA, FAILFAST, the timestamp format."""
     return (spark.read
@@ -21,7 +20,6 @@ def read_status_history(spark, path):
             .schema(STATUS_SCHEMA)
             .csv(path))
 
-
 def split_missing_time(history):
     """Return (timed, missing): rows with a time, and the rest with reason missing_status_time."""
     timed = history.filter(F.col("status_changed_at_utc").isNotNull())
@@ -29,11 +27,9 @@ def split_missing_time(history):
                .withColumn("reason", F.lit("missing_status_time")))
     return timed, missing
 
-
 def dedupe(timed):
     """Collapse exact duplicate rows (all columns) before the tie check."""
     return timed.dropDuplicates()
-
 
 def latest_status(deduped):
     """Return (current, rejected): the newest row per appointment (the latest time, joined back)."""
@@ -43,7 +39,6 @@ def latest_status(deduped):
                .select("appointment_id", "status", "status_changed_at_utc", "source_sequence"))
     rejected = deduped.limit(0).select("appointment_id", F.lit("unresolvable_tie").alias("reason"))
     return current, rejected
-
 
 def week_to_date(derived):
     """Billable visits per clinic and day, with running totals (explicit frame) and the day rank."""

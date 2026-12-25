@@ -1,9 +1,9 @@
 """Healix Chapter 11: the schema-enforced reader (chapter deliverable, part 1).
 
-Reference copy for b1-hx-ch11-ex01 (spec v2), chapter Draft v3 Section 11.5.6.
+Reference copy for b1-hx-ch11-ex01, chapter Draft v3 Section 11.5.6.
 Withheld from the learner edition until after the exercise. No Spark action and
 no Python UDF anywhere in this module: it defines; the application runs.
-Chapters 12 and 13 import it (AMB-HX-73).
+Chapters 12 and 13 import it.
 """
 import re
 
@@ -43,11 +43,9 @@ READER_OPTIONS = {
 FEE_RE = re.compile(r"-?[0-9]{1,6}(\.[0-9]{1,2})?")
 DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
-
 def read_visits(spark, path):
     """Define the read with the declared schema and the options. Runs nothing."""
     return spark.read.schema(VISIT_SCHEMA).options(**READER_OPTIONS).csv(path)
-
 
 def split_visits(parsed):
     """Return (clean, quarantine) from the (cached) parsed DataFrame.
@@ -62,9 +60,8 @@ def split_visits(parsed):
     quarantine = parsed.filter(F.col(CORRUPT).isNotNull()).select(CORRUPT)
     return clean, quarantine
 
-
 def classify(raw_line):
-    """Name the first rule a quarantined raw line breaks (pure Python; AMB-HX-64)."""
+    """Name the first rule a quarantined raw line breaks (pure Python; the chapter rule)."""
     fields = raw_line.split(",")
     if len(fields) != 9:
         return "field_count"
@@ -74,9 +71,8 @@ def classify(raw_line):
         return "visit_date"
     return "unknown"
 
-
 def count_records(path):
-    """Number of newline-terminated lines after the header, counted without Spark (AMB-HX-65)."""
+    """Number of newline-terminated lines after the header, counted without Spark."""
     with open(path, "rb") as fh:
         data = fh.read()
     if not data:

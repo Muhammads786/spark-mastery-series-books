@@ -12,7 +12,7 @@ Chapter 8 generator first), checks its size and SHA-256, then writes
 in increasing i, UTF-8, "\n" line endings, final "\n", no BOM, no quoting. Every
 file's size and SHA-256 is checked against chapter 10 Section 10.3 and
 b1-hx-ch10-ex01 v2 section 4. A mismatch stops the pack (exit 1,
-report-before-change); expected values are never regenerated.
+printed difference); expected values are never regenerated.
 
     python data/healix/ch10/generate_ch10.py
 """
@@ -40,7 +40,6 @@ LATE = (os.path.join("late", "hx-late-feed.csv"), 84,
         "599adbf5ffabeec9ba63d55d649c800f294f520b31c29f96790ea3704ab6ca85")
 FACILITIES = ("facilities.csv", 177, "d9d81c772b5562e0eb1836b59398242300d89695356d9ce70a31d6f1a4e04af5")
 
-
 def check(path, size, sha):
     with open(path, "rb") as fh:
         data = fh.read()
@@ -50,13 +49,12 @@ def check(path, size, sha):
           % ("MATCH" if ok else "MISMATCH", path, got[0], got[1], size, sha))
     return ok
 
-
 def main():
     bad = 0
     for name, (size, sha) in CH08_EXPECTED.items():
         bad += not check(os.path.join(CH08, name), size, sha)
     if bad:
-        print("FIXTURE MISMATCH: Chapter 8 source files differ; stop and report (report-before-change)")
+        print("FIXTURE MISMATCH: Chapter 8 source files differ; stop and report (printed difference)")
         return 1
     with open(os.path.join(CH08, "appointments.csv"), "rb") as fh:
         lines = fh.read().split(b"\n")
@@ -89,11 +87,10 @@ def main():
     shutil.copyfile(os.path.join(CH08, "facilities.csv"), fac_path)
     bad += not check(fac_path, FACILITIES[1], FACILITIES[2])
     if bad:
-        print("FIXTURE MISMATCH: stop and report (report-before-change); nothing was changed")
+        print("FIXTURE MISMATCH: stop and report (printed difference); nothing was changed")
         return 1
     print("chapter 10 fixtures: 5 files, all MATCH")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

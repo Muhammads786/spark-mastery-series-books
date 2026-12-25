@@ -1,8 +1,7 @@
 """Healix Chapter 15: the latest status of every appointment, and the week to date.
 
-Exercise b1-hx-ch15-ex01 (spec v3), chapter Draft v2 Section 15.4.2 (S1-S11).
-Wave 2 session S03 pack (Colab baseline D-143/D-144). Execution pending
-(D-084-Colab) until a fresh-runtime Restart session and run all is returned.
+Exercise b1-hx-ch15-ex01, chapter Draft v2 Section 15.4.2 (S1-S11).
+Chapter listing.
 
 Run from the workspace root. The application imports your Chapter 11 reader
 (labs/ch11/healix_reader.py), your Chapter 12 derivations (labs/ch12/derive.py)
@@ -41,12 +40,10 @@ EXPECTED_WTD = ("struct<facility_key:string,visit_date:date,visits:bigint,net:de
 EXPECTED_REJECTED = "struct<appointment_id:string,reason:string>"
 D = Decimal
 
-
 def utc_s(hms, day=6):
     """Seconds since 1970-01-01 00:00 UTC of 2026-04-<day> <hms> UTC (explicit UTC zone)."""
     h, m, s = (int(x) for x in hms.split(":"))
     return int(datetime(2026, 4, day, h, m, s, tzinfo=timezone.utc).timestamp())
-
 
 # History counts: (missing_status_time, duplicate, kept) per mode.
 HISTORY_PARTS = {"normal": (6, 7, 4005), "mutation": (6, 7, 4005), "empty": (0, 0, 0)}
@@ -129,7 +126,6 @@ CHECK_ORDER = ["V0", "B1", "S1", "S2", "S3", "H1", "H2", "H3", "H4", "H5", "H6",
                "W1", "W2", "W3", "W4", "R1", "R2", "R3", "E1", "M1", "X1", "X3"]
 USAGE = "usage: healix_windows.py [--empty | --mutation] [--pause]"
 
-
 # S2 Arguments -----------------------------------------------------------------
 def parse_args(argv):
     """Return (mode, pause) or None for a usage error. Checked before Spark starts."""
@@ -147,7 +143,6 @@ def parse_args(argv):
         else:
             return None
     return (mode or "normal", pause)
-
 
 class Checks:
     def __init__(self):
@@ -167,7 +162,6 @@ class Checks:
             return "CHECK %s PASS" % cid + (" (%s)" % detail if detail else "")
         return "CHECK %s %s: %s" % (cid, status, detail)
 
-
 def fmt_table(header, rows):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) if rows else len(str(h))
               for i, h in enumerate(header)]
@@ -176,7 +170,6 @@ def fmt_table(header, rows):
         out.append("  ".join(str(v).ljust(w) for v, w in zip(r, widths)))
     return "\n".join(out)
 
-
 def dsum(values):
     """Exact Decimal sum; None (Spark's null) when there is nothing to add or any value is null."""
     values = list(values)
@@ -184,24 +177,20 @@ def dsum(values):
         return None
     return sum((v if isinstance(v, Decimal) else Decimal(repr(v)) for v in values), Decimal("0"))
 
-
 def status_counts(current):
     counts = {}
     for r in current:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
     return counts
 
-
 def status_order(*dicts):
     return sorted(set().union(*dicts), key=lambda s: (s is None, str(s)))
-
 
 def judge_counts(counts, expected):
     for s in status_order(counts, expected):
         if counts.get(s, 0) != expected.get(s, 0):
             return "%s=%d expected %d" % (s, counts.get(s, 0), expected.get(s, 0))
     return None
-
 
 def judge_named(by_id, aid, want):
     """None when appointment aid is in A6 exactly as want=(status, hms, sequence); else the reason."""
@@ -218,10 +207,8 @@ def judge_named(by_id, aid, want):
             return "%s %s=%s expected %s" % (aid, col, got, exp)
     return None
 
-
 def row_tuple(r):
     return (str(r["appointment_id"]), str(r["status"]), r["changed_s"], r["source_sequence"])
-
 
 def judge_d1(first, r7):
     a = sorted(row_tuple(r) for r in first)
@@ -235,10 +222,8 @@ def judge_d1(first, r7):
                 return "FAIL", "%s %s r7=%s first=%s" % (x[0], col, y[i], x[i])
     return "PASS", "repartition(7) copy equals the first result, %d rows row for row" % len(a)
 
-
 def wtd_key(r):
     return (str(r["facility_key"]), str(r["visit_date"]))
-
 
 def judge_w(cid, wtd_rows):
     if cid == "W1":
@@ -271,13 +256,11 @@ def judge_w(cid, wtd_rows):
         return "PASS", "21 day ranks equal the table; each clinic's ranks are 1-7"
     return "PASS", "21 rows' %s equal the table" % " and ".join(cols)
 
-
 def last_per_clinic(wtd_rows):
     last = {}
     for r in sorted(wtd_rows, key=wtd_key):
         last[str(r["facility_key"])] = r
     return last
-
 
 def judge_r1(wtd_rows, mode):
     if mode == "empty":
@@ -299,7 +282,6 @@ def judge_r1(wtd_rows, mode):
         if r["wtd_net"] != want_n:
             return "FAIL", "%s last wtd_net=%s chapter13=%s" % (code, r["wtd_net"], want_n)
     return "PASS", "visits 11044, net 1301212.50; each clinic's last running total = its Chapter 13 line"
-
 
 def main(argv):
     parsed_args = parse_args(argv)
@@ -774,7 +756,6 @@ def main(argv):
     finally:
         spark.stop()
     return code
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

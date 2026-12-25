@@ -42,10 +42,8 @@ Arguments: isFinalPlan=false
 FINAL_TEXT = ("AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   BroadcastHashJoin\n"
               "+- == Initial Plan ==\n   SortMergeJoin\n")
 
-
 def node(nid, name, metrics=()):
     return {"nodeId": nid, "nodeName": name, "metrics": [{"name": n, "value": v} for n, v in metrics]}
-
 
 class InitialFactsTests(unittest.TestCase):
     def test_static(self):
@@ -63,7 +61,6 @@ class InitialFactsTests(unittest.TestCase):
     def test_join_names_only_from_numbered_lines(self):
         text = "== Physical Plan ==\n(1) BroadcastHashJoin\n(2) Scan csv \n(3) ShuffledHashJoin [codegen id : 2]\n"
         self.assertEqual(adaptive.initial_facts(text)["joins"], ["BroadcastHashJoin", "ShuffledHashJoin"])
-
 
 class ExecutionTests(unittest.TestCase):
     EXEC = {"planDescription": FINAL_TEXT,
@@ -97,7 +94,6 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(got[1]["partition data size"], "17.8 KiB")  # a size text is kept, never a count
         self.assertEqual(adaptive.aqe_reads({"nodes": [node(1, "SortMergeJoin")]}), [])
 
-
 class ScanStageTests(unittest.TestCase):
     def a(self, sid, inp, write):
         return {"stageId": sid, "inputRecords": inp, "shuffleWriteRecords": write}
@@ -113,7 +109,6 @@ class ScanStageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             adaptive.scan_stage([{"stageId": 1, "inputRecords": 2000}], 2000)
 
-
 class FormsTests(unittest.TestCase):
     def test_constants(self):
         self.assertEqual(adaptive.SESSION_SETTINGS["spark.shuffle.compress"], "false")
@@ -123,7 +118,6 @@ class FormsTests(unittest.TestCase):
         for f in adaptive.FORMS.values():
             self.assertEqual(set(f), names)
             self.assertTrue(all(isinstance(v, str) for v in f.values()))
-
 
 class SettingsTests(unittest.TestCase):
     @classmethod
@@ -159,7 +153,6 @@ class SettingsTests(unittest.TestCase):
         df = adaptive.report(a, p)
         self.assertEqual(df.columns, ["facility_code", "sms_consent", "appointments"])
         self.assertEqual([tuple(r) for r in df.collect()], [("HX-BLK", "yes", 1)])
-
 
 if __name__ == "__main__":
     result = unittest.main(exit=False, verbosity=2).result

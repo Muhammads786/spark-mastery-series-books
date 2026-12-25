@@ -5,7 +5,7 @@ minutes UTC, a rescheduled event 60 minutes later for odd n, and a final event 1
 (cancelled when n mod 5 = 0, did_not_attend when n mod 5 = 3, otherwise attended). The 250 events are sorted by
 (event time, appointment, event kind) and numbered E28-0001 ...; file f holds events 50f - 49 ... 50f. The mutation
 file is events-03.json with line 17's "facility_code" key written "facilty_code"; the empty file has no bytes.
-Each file's lines, bytes and SHA-256 are checked against Section 28.3; a mismatch exits 1 (report-before-change).
+Each file's lines, bytes and SHA-256 are checked against Section 28.3; a mismatch exits 1 (printed difference).
     python tools/generate_ch28_files.py
 """
 import hashlib
@@ -27,10 +27,8 @@ EXPECTED = {
     "events-empty.json": (0, 0, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"),
 }
 
-
 def final_status(n):
     return {0: "cancelled", 3: "did_not_attend"}.get(n % 5, "attended")
-
 
 def event_lines():
     t0 = datetime(2026, 4, 6, 8, 0, 0)
@@ -51,12 +49,10 @@ def event_lines():
         out.append(json.dumps(rec, separators=(",", ":")))
     return out
 
-
 def write(name, text):
     os.makedirs(D, exist_ok=True)
     with open(os.path.join(D, name), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
-
 
 def main():
     lines = event_lines()
@@ -76,9 +72,8 @@ def main():
         if got != want:
             print("    expected lines=%d bytes=%d sha256=%s" % want)
             ok = False
-    print("FIXTURE OK" if ok else "FIXTURE MISMATCH (report-before-change; nothing changed)")
+    print("FIXTURE OK" if ok else "FIXTURE MISMATCH (nothing changed)")
     return 0 if ok else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

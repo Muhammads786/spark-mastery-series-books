@@ -26,32 +26,25 @@ EXPECTED = {  # file -> (records, bytes, sha256), chapter Section 20.3
     "delta-empty.csv": (0, 100, "9a88c4c80c9d24591d08a52d0b96c4c2553f3f8c65427ea9a00abbf077d770e0"),
 }
 
-
 def z(t):
     return t.strftime("%Y-%m-%dT%H:%M:00Z")
-
 
 def scheduled(n):
     first = datetime(2026, 3, 2) if n <= 500 else datetime(2026, 3, 9)  # new bookings are in the following week
     return first + timedelta(days=(n - 1) % 5, hours=8 + n % 9, minutes=15 * (n % 4))
 
-
 def extracted(d):
     return datetime(2026, 3, 5, 14) + timedelta(days=d)
 
-
 def aid(n):
     return "A20-%04d" % n
-
 
 def base_row(n, status, seq, d):
     return [aid(n), "P20-%04d" % ((7 * n) % 300 + 1), FACILITY[n % 3], z(scheduled(n)), status, str(seq),
             z(extracted(d))]
 
-
 def baseline():
     return [base_row(n, "cancelled" if n % 10 == 0 else "booked", 100000 + n, 0) for n in range(1, 501)]
-
 
 def changed_ids(d):
     ids = [((37 * d + 41 * k) % 500) + 1 for k in range(1, 11)]
@@ -61,10 +54,8 @@ def changed_ids(d):
         ids += [500 + 25 * (d - 2) + 1, 500 + 25 * (d - 2) + 2]
     return ids
 
-
 def sent_again_ids(d):
     return [3, 6, 9] if d == 1 else [500 + 25 * (d - 2) + 3, changed_ids(d - 1)[0], changed_ids(d - 1)[1]]
-
 
 def current(state, rows):
     for r in rows:
@@ -72,7 +63,6 @@ def current(state, rows):
         if c is None or int(r[5]) > int(c[5]):
             state[r[0]] = r
     return state
-
 
 def extract(d, state):
     rows = [base_row(500 + 25 * (d - 1) + j, "booked", 100000 * (d + 1) + j, d) for j in range(1, 26)]
@@ -95,10 +85,8 @@ def extract(d, state):
         raise SystemExit("extract %d: %d distinct of %d" % (d, len(set(ids)), len(ids)))
     return sorted(rows)
 
-
 def blob(rows):
     return (HEADER + "\n" + "".join(",".join(r) + "\n" for r in rows)).encode("utf-8")
-
 
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -133,7 +121,6 @@ def main():
     print("mutation target %s" % target)
     print("FIXTURES OK (6 files)" if not bad else "FIXTURES DIFFER: %d of 6 (stop and report)" % bad)
     return 1 if bad else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

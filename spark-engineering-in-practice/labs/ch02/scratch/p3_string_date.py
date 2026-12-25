@@ -1,5 +1,5 @@
 # labs/ch02/scratch/p3_string_date.py (scratch copy: Part 3 item 3 / T2-3: string instead of a date)
-# Chapter 2: appointment records by facility (b1-hx-ch02-ex01 spec v2.1).
+# Chapter 2: appointment records by facility.
 # Run from the workspace root:
 #   python labs/ch02/healix_first_app.py            normal run (10 inline rows)
 #   python labs/ch02/healix_first_app.py --empty    empty-input verification run
