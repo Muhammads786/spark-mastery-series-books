@@ -1,0 +1,38 @@
+{
+  "required": [
+    {
+      "object": "b2_ch29_prod.bronze.files",
+      "privilege": "READ_VOLUME"
+    },
+    {
+      "object": "b2_ch29_prod.silver.files",
+      "privilege": "READ_VOLUME"
+    },
+    {
+      "object": "b2_ch29_prod.silver.files",
+      "privilege": "WRITE_VOLUME"
+    },
+    {
+      "object": "b2_ch29_prod.gold.files",
+      "privilege": "READ_VOLUME"
+    },
+    {
+      "object": "b2_ch29_prod.gold.files",
+      "privilege": "WRITE_VOLUME"
+    }
+  ],
+  "must_not_hold": [
+    {
+      "object": "b2_ch29_prod.bronze.files",
+      "privilege": "WRITE_VOLUME"
+    },
+    {
+      "object": "b2_ch29_prod.gold.files",
+      "privilege": "MANAGE"
+    },
+    {
+      "object": "b2_ch29_prod.gold.files",
+      "privilege": "ALL_PRIVILEGES"
+    }
+  ]
+}

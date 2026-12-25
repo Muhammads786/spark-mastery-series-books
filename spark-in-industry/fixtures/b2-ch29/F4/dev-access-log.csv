@@ -1,0 +1,5 @@
+time_utc,principal,table,action
+2026-04-06T05:40:00Z,dev-mei,healix_dev.gold.clinic_week,SELECT
+2026-04-06T06:40:00Z,dev-arun,healix_dev.gold.clinic_week,SELECT
+2026-04-06T07:14:00Z,dev-arun,healix_dev.silver.appointments,SELECT
+2026-04-06T07:50:00Z,contractor-07,healix_dev.silver.appointments,SELECT

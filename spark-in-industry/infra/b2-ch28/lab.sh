@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Book 2, Chapter 28, platform lab b2-ch28: carries out the lab steps and saves the evidence (draft v0.11). Staged, NOT RUN.
+# Book 2, Chapter 28, platform lab b2-ch28: carries out the lab steps and saves the evidence (draft v0.12). Staged, NOT RUN.
 set -euo pipefail
 LAB=b2-ch28
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,6 +25,6 @@ b2_dbx_fetch "$ROOT/evidence/pack" recovery-pack.json
 # Prevention: with the guard on, the empty folder must make the run fail.
 b2_dbx_run b2-ch28-weekly guarded-run.json '{"min_rows": "1"}'
 databricks jobs list-runs --job-id "$(b2_job_id b2-ch28-weekly)" --output json | jq '(if type == "array" then . else .runs end) | sort_by(.start_time) | {results: map(.state.result_state)}' > "$STATE/evidence/history.json"
-if [ ! -e "$STATE/evidence/incident-record.json" ]; then cp "$HERE/incident-record-form.json" "$STATE/evidence/incident-record.json"; fi
-echo "Fill in $STATE/evidence/incident-record.json, then run verify.sh."
+if [ ! -e "$STATE/evidence/post-incident-report.json" ]; then cp "$HERE/post-incident-report-form.json" "$STATE/evidence/post-incident-report.json"; fi
+echo "Fill in $STATE/evidence/post-incident-report.json, then run verify.sh."
 b2_lab_end

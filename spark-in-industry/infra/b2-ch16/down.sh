@@ -15,6 +15,7 @@ list_lab_resources() {
   b2_dbx_sps || return 1
 }
 
+b2_down_begin
 if [ -s "$STATE/terraform.tfstate" ]; then
   "${TF[@]}" init -input=false -reconfigure -backend-config="path=$STATE/terraform.tfstate"
   "${TF[@]}" destroy -input=false -auto-approve -var "analysts_group=${TF_VAR_analysts_group:?set TF_VAR_analysts_group as for up.sh}"

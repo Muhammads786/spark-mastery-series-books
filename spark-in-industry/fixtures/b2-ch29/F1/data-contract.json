@@ -1,0 +1,48 @@
+{
+  "contract": "healix.appointments.nightly",
+  "version": "1.0",
+  "owner": "Booking system team",
+  "columns": [
+    {
+      "name": "appointment_id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "patient_id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "facility_code",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "scheduled_start_utc",
+      "type": "timestamp",
+      "required": true
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "source_sequence",
+      "type": "bigint",
+      "required": true
+    },
+    {
+      "name": "extracted_at_utc",
+      "type": "timestamp",
+      "required": true
+    }
+  ],
+  "change_policy": {
+    "new optional column": "compatible: ignore it, record it, review the contract",
+    "missing or renamed required column": "breaking: do not publish; a reviewed mapping is needed",
+    "changed type of a required column": "breaking: do not publish; a reviewed mapping is needed",
+    "row that cannot be mapped": "quarantine the row, report it to the owner, and count it"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "week_start_local": "2026-03-30",
+  "week_end_local": "2026-04-05",
+  "report_cut_off_utc": "2026-04-06T06:00:00Z",
+  "published_utc": "2026-04-06T06:04:00Z",
+  "watermark_delay_hours": 24,
+  "consumers": [
+    "clinic managers",
+    "operations director",
+    "partner reporting feed"
+  ]
+}

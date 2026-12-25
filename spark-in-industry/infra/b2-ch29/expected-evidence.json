@@ -1,5 +1,29 @@
 {
-  "f3-failed.json": [
+  "f1-baseline.json": [
+    {
+      "path": "gate.decision",
+      "equals": "ACCEPTED"
+    },
+    {
+      "path": "rows",
+      "equals": 34
+    }
+  ],
+  "f1-inject.json": [
+    {
+      "path": "failed_part",
+      "equals": "part-2.csv"
+    },
+    {
+      "path": "rows_loaded",
+      "equals": 17
+    },
+    {
+      "path": "error",
+      "matches": "(?i)status|cannot be resolved|UNRESOLVED"
+    }
+  ],
+  "f1-inject-run.json": [
     {
       "path": "state.life_cycle_state",
       "equals": "TERMINATED"
@@ -9,10 +33,371 @@
       "equals": "FAILED"
     }
   ],
+  "f1-recover.json": [
+    {
+      "path": "gate.missing",
+      "equals": [
+        "status"
+      ]
+    },
+    {
+      "path": "gate.new",
+      "equals": [
+        "appointment_status",
+        "booking_channel"
+      ]
+    },
+    {
+      "path": "gate.wrong_type",
+      "equals": [
+        "source_sequence"
+      ]
+    },
+    {
+      "path": "rows_part_1",
+      "equals": 17
+    },
+    {
+      "path": "rows_in_quarantine",
+      "equals": 2
+    },
+    {
+      "path": "rows_before_resend",
+      "equals": 32
+    },
+    {
+      "path": "rows_after_resend",
+      "equals": 34
+    },
+    {
+      "path": "extract_sha256",
+      "equals": "4cfd32028047345be871cb3717f45a364c0cb569cf6f4182f7fc0609be987340"
+    },
+    {
+      "path": "repeat_unchanged",
+      "equals": true
+    }
+  ],
+  "f1-negative.json": [
+    {
+      "path": "decision",
+      "equals": "REFUSED"
+    },
+    {
+      "path": "rows_before_and_after",
+      "equals": 34
+    }
+  ],
+  "f1-negative-error.json": [
+    {
+      "path": "error",
+      "contains": "CONTRACT REFUSED"
+    }
+  ],
+  "f2-baseline.json": [
+    {
+      "path": "rows",
+      "equals": 6
+    },
+    {
+      "path": "state",
+      "equals": [
+        [
+          "A12-001",
+          "HX-BLK",
+          "booked",
+          201,
+          false
+        ],
+        [
+          "A12-002",
+          "HX-CBD",
+          "booked",
+          188,
+          false
+        ],
+        [
+          "A12-003",
+          "HX-PAR",
+          "booked",
+          190,
+          false
+        ],
+        [
+          "A12-004",
+          "HX-BNE",
+          "booked",
+          195,
+          false
+        ],
+        [
+          "A12-005",
+          "HX-BNE",
+          "booked",
+          196,
+          false
+        ],
+        [
+          "A12-006",
+          "HX-CBD",
+          "attended",
+          230,
+          false
+        ]
+      ]
+    }
+  ],
+  "f2-inject.json": [
+    {
+      "path": "state",
+      "equals": [
+        [
+          "A12-001",
+          "booked"
+        ],
+        [
+          "A12-002",
+          "attended"
+        ],
+        [
+          "A12-003",
+          "attended"
+        ],
+        [
+          "A12-004",
+          "booked"
+        ],
+        [
+          "A12-005",
+          "rescheduled"
+        ],
+        [
+          "A12-006",
+          "booked"
+        ],
+        [
+          "A12-013",
+          "booked"
+        ],
+        [
+          "A12-014",
+          "booked"
+        ]
+      ]
+    },
+    {
+      "path": "run_ended",
+      "equals": "without an error"
+    }
+  ],
+  "f2-inject-run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "f2-recover.json": [
+    {
+      "path": "delivered",
+      "equals": 13
+    },
+    {
+      "path": "distinct_events",
+      "equals": 10
+    },
+    {
+      "path": "repeated_events",
+      "equals": [
+        "C-9001",
+        "C-9002",
+        "C-9003"
+      ]
+    },
+    {
+      "path": "state",
+      "equals": [
+        [
+          "A12-001",
+          "HX-BLK",
+          "booked",
+          201,
+          false
+        ],
+        [
+          "A12-002",
+          "HX-CBD",
+          "attended",
+          215,
+          false
+        ],
+        [
+          "A12-003",
+          "HX-PAR",
+          "booked",
+          221,
+          true
+        ],
+        [
+          "A12-004",
+          "HX-BNE",
+          "booked",
+          195,
+          false
+        ],
+        [
+          "A12-005",
+          "HX-BNE",
+          "cancelled",
+          219,
+          false
+        ],
+        [
+          "A12-006",
+          "HX-CBD",
+          "attended",
+          230,
+          false
+        ],
+        [
+          "A12-013",
+          "HX-BLK",
+          "attended",
+          224,
+          false
+        ],
+        [
+          "A12-014",
+          "HX-PAR",
+          "booked",
+          226,
+          false
+        ]
+      ]
+    },
+    {
+      "path": "replay_unchanged",
+      "equals": true
+    }
+  ],
+  "f2-negative.json": [
+    {
+      "path": "table_unchanged",
+      "equals": true
+    }
+  ],
+  "f2-negative-error.json": [
+    {
+      "path": "error",
+      "contains": "CONTRADICTION"
+    }
+  ],
+  "f3-access-baseline.json": [
+    {
+      "path": "ready",
+      "equals": true
+    }
+  ],
+  "f3-packs-baseline.json": [
+    {
+      "path": "packs",
+      "equals": [
+        "pack-db87dae171f9"
+      ]
+    }
+  ],
+  "f3-access-broken.json": [
+    {
+      "path": "ready",
+      "equals": false
+    },
+    {
+      "path": "missing",
+      "equals": [
+        {
+          "object": "b2_ch29_prod.gold.files",
+          "privilege": "WRITE_VOLUME"
+        }
+      ]
+    },
+    {
+      "path": "excess",
+      "equals": []
+    }
+  ],
+  "f3-stages.json": [
+    {
+      "path": "extract",
+      "equals": "SUCCESS"
+    },
+    {
+      "path": "publish",
+      "equals": "FAILED"
+    }
+  ],
   "f3-error.json": [
     {
       "path": "error",
-      "matches": "(?i)permission|privilege|access denied|READ.VOLUME"
+      "matches": "(?i)permission|privilege|access denied|WRITE.VOLUME"
+    }
+  ],
+  "f3-packs-broken.json": [
+    {
+      "path": "packs",
+      "equals": [
+        "pack-db87dae171f9"
+      ]
+    }
+  ],
+  "f3-change.json": [
+    {
+      "path": "privilege",
+      "equals": "WRITE_VOLUME"
+    },
+    {
+      "path": "object",
+      "equals": "schema b2_ch29_prod.gold"
+    }
+  ],
+  "f3-access-restored.json": [
+    {
+      "path": "ready",
+      "equals": true
+    },
+    {
+      "path": "missing",
+      "equals": []
+    },
+    {
+      "path": "excess",
+      "equals": []
+    }
+  ],
+  "f3-repaired-run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "f3-resume.json": [
+    {
+      "path": "extracts_before",
+      "equals": 1
+    },
+    {
+      "path": "extracts_after",
+      "equals": 1
+    },
+    {
+      "path": "same",
+      "equals": true
     }
   ],
   "f3-pack.json": [
@@ -61,26 +446,60 @@
       "equals": "UTC"
     }
   ],
-  "f4-failed.json": [
+  "f3-packs-recovered.json": [
+    {
+      "path": "packs",
+      "equals": [
+        "pack-1530d1fc922d",
+        "pack-db87dae171f9"
+      ]
+    }
+  ],
+  "f4-baseline-run.json": [
     {
       "path": "state.life_cycle_state",
       "equals": "TERMINATED"
     },
     {
       "path": "state.result_state",
-      "equals": "FAILED"
+      "equals": "SUCCESS"
     }
   ],
-  "f4-error.json": [
+  "f4-incident-run.json": [
     {
-      "path": "error",
-      "contains": "target prod does not match catalog b2_ch29_dev"
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
     }
   ],
-  "f4-dev-untouched.json": [
+  "f4-prod-stale.json": [
     {
-      "path": "objects_in_dev_gold",
-      "equals": 0
+      "path": "packs",
+      "equals": [
+        "pack-db87dae171f9"
+      ]
+    }
+  ],
+  "f4-dev-contaminated.json": [
+    {
+      "path": "packs",
+      "equals": [
+        "dev-own-pack.json",
+        "pack-1530d1fc922d"
+      ]
+    }
+  ],
+  "f4-preserved-manifest.json": [
+    {
+      "path": "counts.appointments",
+      "equals": 170
+    },
+    {
+      "path": "week.start",
+      "equals": "2026-03-30"
     }
   ],
   "f4-pack.json": [
@@ -127,6 +546,37 @@
     {
       "path": "session_time_zone",
       "equals": "UTC"
+    }
+  ],
+  "f4-prod-recovered.json": [
+    {
+      "path": "packs",
+      "equals": [
+        "pack-1530d1fc922d",
+        "pack-db87dae171f9"
+      ]
+    }
+  ],
+  "f4-dev-clean.json": [
+    {
+      "path": "packs",
+      "equals": [
+        "dev-own-pack.json"
+      ]
+    }
+  ],
+  "f4-negative-error.json": [
+    {
+      "path": "error",
+      "contains": "target prod does not match catalog b2_ch29_dev"
+    }
+  ],
+  "f4-dev-after-negative.json": [
+    {
+      "path": "packs",
+      "equals": [
+        "dev-own-pack.json"
+      ]
     }
   ]
 }

@@ -1,12 +1,17 @@
-"""Book 2, Chapter 29, platform lab b2-ch29: the weekly pack with a check of target and catalog (draft v0.11, not run).
+"""Book 2, Chapter 29, platform lab b2-ch29: the weekly pack in two stages, extract and publish (draft v0.12, not run).
 
-    healix_job.py --week-start 2026-03-30 --input <landing> --output <gold> --evidence <evidence folder>
+    healix_job.py --stage extract --week-start 2026-03-30 --input <landing> --stage-dir <folder> ...
+    healix_job.py --stage publish ... --output <gold> --evidence <evidence folder>
+
+extract validates the input and writes the silver stage. publish reads that stage and writes the pack. A failed publish can
+therefore be repeated without a second extract.
 """
 import argparse
 import datetime as dt
 import hashlib
 import json
 import sys
+import uuid
 
 from pyspark.sql import SparkSession, Window
 from pyspark.sql import functions as F
@@ -165,19 +170,52 @@ def monday(text):
     return day
 # --- end of the weekly-pack core ---
 
+
+def save_stage(spark, folder, silver, quarantine, stats, inputs):
+    """The stage's two tables, then its record. The record is written last, so it exists only for a complete stage."""
+    silver.write.mode("overwrite").parquet(folder + "/silver")
+    quarantine.write.mode("overwrite").parquet(folder + "/quarantine")
+    write_text(spark, json.dumps({"stats": stats, "inputs": inputs}, sort_keys=True), folder + "/complete")
+    # One folder for each execution, so the number of extracts can be counted afterwards.
+    write_text(spark, "extract finished", folder + "/executions/" + uuid.uuid4().hex)
+
+
+def load_stage(spark, folder):
+    record = json.loads(spark.read.text(folder + "/complete").first()[0])
+    return spark.read.parquet(folder + "/silver"), spark.read.parquet(folder + "/quarantine"), record["stats"], record["inputs"]
+
+
+def check_environment(target, catalog):
+    """The control of F4: the output catalog must belong to the target. It runs before anything is read or written."""
+    if not catalog.endswith("_" + target):
+        raise SystemExit("REFUSED: target %s does not match catalog %s" % (target, catalog))
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Healix weekly pack")
+    parser = argparse.ArgumentParser(description="Healix weekly pack in two stages")
+    parser.add_argument("--stage", choices=["extract", "publish"], required=True)
     parser.add_argument("--week-start", type=monday, required=True)
-    parser.add_argument("--input", required=True, help="prefix that holds the eight extracts and facilities.csv")
-    parser.add_argument("--output", required=True, help="gold prefix")
-    parser.add_argument("--evidence", required=True, help="prefix for the evidence JSON")
+    parser.add_argument("--input", required=True, help="folder with the extracts and facilities.csv")
+    parser.add_argument("--stage-dir", required=True, help="folder for the silver stage of this week and this input")
+    parser.add_argument("--output", required=True, help="gold folder")
+    parser.add_argument("--evidence", required=True, help="folder for the evidence JSON")
     parser.add_argument("--target", choices=["dev", "prod"], required=True)
-    parser.add_argument("--catalog", required=True)
+    parser.add_argument("--catalog", required=True, help="the output catalog that the deployment resolved")
+    parser.add_argument("--environment-check", choices=["on", "off"], required=True)
     args = parser.parse_args(argv)
-    if not args.catalog.endswith("_" + args.target):
-        raise SystemExit("REFUSED: target %s does not match catalog %s" % (args.target, args.catalog))
-    spark = get_spark("b2-ch29-weekly-pack")
-    tables, manifest, evidence = build_pack(spark, args.input, args.week_start)
+    if args.environment_check == "on":
+        check_environment(args.target, args.catalog)
+    spark = get_spark("b2-ch29-weekly-" + args.stage)
+    facilities = read_facilities(spark, args.input)
+    folder = args.stage_dir.rstrip("/")
+    if args.stage == "extract":
+        lines, inputs = read_inputs(spark, args.input)
+        silver, quarantine, stats = silver_stage(lines, facilities)
+        save_stage(spark, folder, silver, quarantine, stats, inputs)
+        print("EXTRACTED %d lines, %d appointments" % (stats["lines"], stats["silver"]))
+        return
+    silver, quarantine, stats, inputs = load_stage(spark, folder)
+    tables, manifest, evidence = gold_stage(spark, facilities, silver, quarantine, stats, inputs, args.week_start, args.input)
     write_pack(spark, tables, manifest, evidence, args.output)
     write_text(spark, json.dumps(evidence, sort_keys=True), args.evidence)
     print("PUBLISHED %s sha256=%s" % (evidence["pack"], evidence["manifest_sha256"]))

@@ -1,6 +1,6 @@
 # Lab b2-ch28: The run that was green and empty
 
-Book 2, Chapter 28. Platform: Databricks. Draft v0.11, 23 December 2026. **Not run:** the scripts passed static checks only.
+Book 2, Chapter 28. Platform: Databricks. Draft v0.12, 23 December 2026. **Not run:** the scripts passed static checks only.
 
 ## Before you start
 
@@ -21,7 +21,7 @@ Book 2, Chapter 28. Platform: Databricks. Draft v0.11, 23 December 2026. **Not r
 3. Open the first run in **Jobs & Pipelines** and look only at its color. Then read its output, and find the line that tells the truth.
 4. Compare `incident-landing.json` with the folder `landing/2026-03-30-late` in **Catalog**. This is the evidence for the cause.
 5. Open the third run and read why it failed. The guard refused to publish.
-6. Fill in `.state/evidence/incident-record.json` with one or two sentences for each field, and use the names of the evidence files as proof.
+6. Fill in `.state/evidence/post-incident-report.json`. Answer each of the seven questions in one or two sentences, and name at least one evidence file in the answer about the recovery.
 
 ## What to expect
 
@@ -36,7 +36,7 @@ Book 2, Chapter 28. Platform: Databricks. Draft v0.11, 23 December 2026. **Not r
 | `up.sh`, `lab.sh`, `verify.sh`, `down.sh` | the four lab scripts; they share `../lib/b2lab.sh` |
 | `healix_job.py` | the weekly pack job, with the rules of Book 1, Chapter 34 |
 | `job.json` | job definition; `up.sh` fills the names between double underscores |
-| `incident-record-form.json` | empty form that you fill in |
+| `post-incident-report-form.json` | the seven questions of the post-incident report, empty; `lab.sh` copies it once |
 | `expected-evidence.json` | the rules that `verify.sh` applies to each evidence file |
 
 ## Evidence
@@ -51,7 +51,7 @@ All evidence is in `.state/evidence/`. `down.sh` moves `.state` to `.archive/<ti
 | `recovery-pack.json` | `lab.sh` | 11 |
 | `guarded-run.json` | `lab.sh` | 2 |
 | `history.json` | `lab.sh` | 1 |
-| `incident-record.json` | you, by hand | 6 |
+| `post-incident-report.json` | you, by hand | 7 |
 
 ## Official documentation
 

@@ -18,5 +18,7 @@ list_lab_resources() {
 b2_lab_begin
 b2_dbx_run b2-ch08-weekly-pack run.json
 b2_dbx_fetch "$ROOT/evidence/pack" pack.json
-databricks jobs get "$(b2_job_id b2-ch08-weekly-pack)" --output json | jq --arg name "$(python3 -c 'import sys, tomllib; print(tomllib.load(open(sys.argv[1], "rb"))["paths"]["landing"])' "$HERE/book2.toml")" '{uses_configured_input: ([.settings.tasks[0].spark_python_task.parameters[]] | index($name) != null)}' > "$STATE/evidence/config.json"
+databricks jobs get "$(b2_job_id b2-ch08-weekly-pack)" --output json > "$STATE/job-definition.json"
+# The check runs in Python: on Windows, jq.exe receives a "/Volumes/..." argument rewritten as a Windows path (MSYS).
+python3 "$HERE/../lib/ch08_config_check.py" "$HERE/book2.toml" < "$STATE/job-definition.json" > "$STATE/evidence/config.json"
 b2_lab_end

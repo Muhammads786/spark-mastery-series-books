@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Book 2, Chapter 28, platform lab b2-ch28: creates the lab's resources (draft v0.11). Staged, NOT RUN.
+# Book 2, Chapter 28, platform lab b2-ch28: creates the lab's resources (draft v0.12). Staged, NOT RUN.
 set -euo pipefail
 LAB=b2-ch28
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

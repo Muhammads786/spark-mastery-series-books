@@ -1,0 +1,10 @@
+table,version,time_utc,run_id,identity,operation,rows_written
+healix_prod.gold.clinic_week,11,2026-03-30T06:06:00Z,run-0330,svc-healix-weekly,OVERWRITE,4
+healix_prod.gold.weekly_summary,11,2026-03-30T06:05:40Z,run-0330,svc-healix-weekly,OVERWRITE,140
+healix_dev.gold.clinic_week,57,2026-04-03T02:10:00Z,dev-233,dev-arun,OVERWRITE,4
+healix_dev.gold.weekly_summary,56,2026-04-03T02:09:10Z,dev-233,dev-arun,OVERWRITE,140
+healix_dev.silver.appointments,80,2026-04-03T02:05:00Z,dev-233,dev-arun,OVERWRITE,60
+healix_dev.silver.appointments,81,2026-04-06T06:03:00Z,run-0406,svc-healix-weekly,APPEND,171
+healix_dev.gold.weekly_summary,57,2026-04-06T06:06:10Z,run-0406,svc-healix-weekly,OVERWRITE,140
+healix_dev.gold.clinic_week,58,2026-04-06T06:07:00Z,run-0406,svc-healix-weekly,OVERWRITE,4
+healix_dev.silver.appointments,82,2026-04-06T07:15:00Z,dev-240,dev-arun,APPEND,12

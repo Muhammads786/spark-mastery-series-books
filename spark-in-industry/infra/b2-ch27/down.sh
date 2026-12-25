@@ -27,6 +27,7 @@ list_lab_resources() {
   b2_gcp_common || return 1
 }
 
+b2_down_begin
 b2_snapshot
 b2_each bigquery-dataset delete_dataset
 b2_each bucket drop_bucket

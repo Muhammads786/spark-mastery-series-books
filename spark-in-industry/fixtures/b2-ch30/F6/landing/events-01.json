@@ -1,0 +1,4 @@
+{"event_id": "E301", "appointment_id": "A34-0601", "facility_code": "HX-BNE", "event_type": "check_in", "event_time": "2026-04-06T00:15:00Z"}
+{"event_id": "E302", "appointment_id": "A34-0602", "facility_code": "HX-CBD", "event_type": "check_in", "event_time": "2026-04-06T01:15:00Z"}
+{"event_id": "E303", "appointment_id": "A34-0603", "facility_code": "HX-PAR", "event_type": "check_in", "event_time": "2026-04-06T02:15:00Z"}
+{"event_id": "E304", "appointment_id": "A34-0604", "facility_code": "HX-BLK", "event_type": "check_in", "event_time": "2026-04-06T03:15:00Z"}

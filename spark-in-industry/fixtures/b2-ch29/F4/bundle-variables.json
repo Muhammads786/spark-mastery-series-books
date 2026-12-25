@@ -1,0 +1,19 @@
+{
+  "variables": {
+    "catalog": {
+      "default": "healix_dev"
+    }
+  },
+  "targets": {
+    "dev": {
+      "variables": {
+        "catalog": "healix_dev"
+      }
+    },
+    "prod": {
+      "variables": {
+        "catalog": "healix_prod"
+      }
+    }
+  }
+}

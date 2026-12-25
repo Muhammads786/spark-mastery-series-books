@@ -1,0 +1,14 @@
+arrival,event_id,appointment_id,facility_code,status,op,source_seq
+1,C-9001,A12-002,HX-CBD,rescheduled,U,202
+2,C-9002,A12-002,HX-CBD,attended,U,215
+3,C-9003,A12-013,HX-BLK,booked,I,203
+4,C-9001,A12-002,HX-CBD,rescheduled,U,202
+5,C-9005,A12-005,HX-BNE,cancelled,U,219
+6,C-9004,A12-005,HX-BNE,rescheduled,U,206
+7,C-9007,A12-003,HX-PAR,,D,221
+8,C-9006,A12-003,HX-PAR,attended,U,210
+9,C-9008,A12-006,HX-CBD,booked,U,212
+10,C-9009,A12-013,HX-BLK,attended,U,224
+11,C-9002,A12-002,HX-CBD,attended,U,215
+12,C-9010,A12-014,HX-PAR,booked,I,226
+13,C-9003,A12-013,HX-BLK,booked,I,203

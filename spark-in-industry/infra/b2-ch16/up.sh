@@ -22,5 +22,8 @@ b2_up_begin
 "${TF[@]}" plan -input=false -out="$STATE/b2-ch16.tfplan"
 "${TF[@]}" show -json "$STATE/b2-ch16.tfplan" > "$STATE/plan-full.json"
 b2_made "terraform-state $STATE/terraform.tfstate"
-"${TF[@]}" apply -input=false "$STATE/b2-ch16.tfplan"
+if "${TF[@]}" apply -input=false "$STATE/b2-ch16.tfplan"; then applied=0; else applied=$?; fi
+# Terraform creates these resources itself, so they are recorded from the listings, also after a partial apply.
+for kind in catalog warehouse service-principal; do b2_record_new "$kind"; done
+[ "$applied" = 0 ] || b2_die "terraform apply failed (exit $applied)"
 b2_up_end

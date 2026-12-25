@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Book 2, Chapter 28, platform lab b2-ch28: removes the lab's resources and proves that none is left (draft v0.11). Staged, NOT RUN.
+# Book 2, Chapter 28, platform lab b2-ch28: removes the lab's resources and proves that none is left (draft v0.12). Staged, NOT RUN.
 set -euo pipefail
 LAB=b2-ch28
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,6 +15,7 @@ list_lab_resources() {
   b2_dbx_code || return 1
 }
 
+b2_down_begin
 b2_snapshot
 b2_each job databricks jobs delete
 b2_each warehouse databricks warehouses delete

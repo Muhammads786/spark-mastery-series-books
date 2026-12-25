@@ -1,81 +1,720 @@
 {
-  "stream-1.json": [
+  "f5-baseline.json": [
+    {
+      "path": "attended",
+      "equals": [
+        [
+          "HX-BLK",
+          5
+        ],
+        [
+          "HX-BNE",
+          2
+        ],
+        [
+          "HX-CBD",
+          5
+        ],
+        [
+          "HX-PAR",
+          4
+        ]
+      ]
+    },
+    {
+      "path": "missing_check_ins",
+      "equals": 0
+    }
+  ],
+  "f5-inject.json": [
+    {
+      "path": "attended",
+      "equals": [
+        [
+          "HX-BLK",
+          5
+        ],
+        [
+          "HX-BNE",
+          2
+        ],
+        [
+          "HX-CBD",
+          5
+        ],
+        [
+          "HX-PAR",
+          4
+        ]
+      ]
+    },
+    {
+      "path": "missing_check_ins",
+      "equals": 6
+    }
+  ],
+  "f5-recover.json": [
+    {
+      "path": "inside_delay",
+      "equals": [
+        "E220",
+        "E221",
+        "E223"
+      ]
+    },
+    {
+      "path": "beyond_delay",
+      "equals": [
+        "E224",
+        "E225",
+        "E226"
+      ]
+    },
+    {
+      "path": "attended",
+      "equals": [
+        [
+          "HX-BLK",
+          6
+        ],
+        [
+          "HX-BNE",
+          4
+        ],
+        [
+          "HX-CBD",
+          7
+        ],
+        [
+          "HX-PAR",
+          5
+        ]
+      ]
+    },
+    {
+      "path": "version_1_kept",
+      "equals": [
+        [
+          "HX-BLK",
+          5
+        ],
+        [
+          "HX-BNE",
+          2
+        ],
+        [
+          "HX-CBD",
+          5
+        ],
+        [
+          "HX-PAR",
+          4
+        ]
+      ]
+    },
+    {
+      "path": "missing_check_ins",
+      "equals": 0
+    },
+    {
+      "path": "repeat_unchanged",
+      "equals": true
+    },
+    {
+      "path": "consumers_to_notify",
+      "contains": "operations director"
+    }
+  ],
+  "f5-negative-error.json": [
+    {
+      "path": "error",
+      "contains": "REPORT INCOMPLETE: 6 check-ins"
+    }
+  ],
+  "f5-negative-run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "FAILED"
+    }
+  ],
+  "f6-baseline.json": [
     {
       "path": "rows_before",
       "equals": 0
     },
     {
       "path": "rows_after",
-      "equals": 20
-    },
-    {
-      "path": "rows_read_from_files",
-      "equals": 20
+      "equals": 12
     },
     {
       "path": "distinct_event_ids",
-      "equals": 20
-    },
-    {
-      "path": "copies_of_E001",
-      "equals": 1
+      "equals": 12
     }
   ],
-  "stream-2.json": [
+  "f6-inject.json": [
     {
       "path": "rows_before",
+      "equals": 12
+    },
+    {
+      "path": "rows_read",
       "equals": 20
     },
     {
       "path": "rows_after",
-      "equals": 20
-    },
-    {
-      "path": "rows_read_from_files",
-      "equals": 20
+      "equals": 32
     },
     {
       "path": "distinct_event_ids",
+      "equals": 19
+    }
+  ],
+  "f6-negative-error.json": [
+    {
+      "path": "error",
+      "contains": "REFUSED"
+    },
+    {
+      "path": "error",
+      "contains": "does not exist"
+    }
+  ],
+  "f6-recover.json": [
+    {
+      "path": "rows_before",
+      "equals": 12
+    },
+    {
+      "path": "rows_read",
       "equals": 20
     },
     {
-      "path": "copies_of_E001",
-      "equals": 1
+      "path": "rows_after",
+      "equals": 19
+    },
+    {
+      "path": "distinct_event_ids",
+      "equals": 19
     }
   ],
-  "checkpoint.json": [
+  "f6-continue.json": [
     {
-      "path": "new_query",
+      "path": "rows_after",
+      "equals": 22
+    },
+    {
+      "path": "distinct_event_ids",
+      "equals": 22
+    }
+  ],
+  "f6-repeat.json": [
+    {
+      "path": "rows_read",
+      "equals": 0
+    },
+    {
+      "path": "rows_after",
+      "equals": 22
+    }
+  ],
+  "f7-baseline.json": [
+    {
+      "path": "attended",
+      "equals": 107
+    },
+    {
+      "path": "input_version",
+      "equals": 41
+    },
+    {
+      "path": "ledger_rows",
+      "equals": 0
+    }
+  ],
+  "f7-overlap.json": [
+    {
+      "path": "overlapped",
       "equals": true
     }
   ],
-  "overlap.json": [
+  "f7-inject.json": [
     {
-      "path": "first.result_state",
-      "equals": "SUCCESS"
+      "path": "attended",
+      "equals": 107
     },
     {
-      "path": "overlapped",
-      "equals": false
+      "path": "input_version",
+      "equals": 41
+    },
+    {
+      "path": "written_by",
+      "equals": [
+        "R-0600"
+      ]
+    },
+    {
+      "path": "ledger_rows",
+      "equals": 2
+    },
+    {
+      "path": "ledger_sum",
+      "equals": 217
     }
   ],
-  "overlap-job.json": [
+  "f7-job.json": [
     {
       "path": "settings.max_concurrent_runs",
       "equals": 1
     }
   ],
-  "leftovers.json": [
+  "f7-recover.json": [
     {
-      "path": "before",
+      "path": "attended",
+      "equals": 110
+    },
+    {
+      "path": "input_version",
+      "equals": 42
+    },
+    {
+      "path": "written_by",
       "equals": [
-        "part-1",
-        "part-2"
+        "R-0800"
+      ]
+    },
+    {
+      "path": "ledger_rows",
+      "equals": 1
+    },
+    {
+      "path": "ledger_sum",
+      "equals": 110
+    }
+  ],
+  "f7-negative-overlap.json": [
+    {
+      "path": "overlapped",
+      "equals": false
+    }
+  ],
+  "f7-negative-error.json": [
+    {
+      "path": "error",
+      "contains": "input version 41 is older"
+    }
+  ],
+  "f7-negative.json": [
+    {
+      "path": "attended",
+      "equals": 110
+    },
+    {
+      "path": "input_version",
+      "equals": 42
+    },
+    {
+      "path": "ledger_rows",
+      "equals": 1
+    },
+    {
+      "path": "ledger_sum",
+      "equals": 110
+    }
+  ],
+  "f8-baseline.json": [
+    {
+      "path": "files",
+      "equals": [
+        "appointments_cdc/part-00000-t-c5d0.csv",
+        "appointments_cdc/part-00001-t-c5d0.csv",
+        "weekly_pack/part-00000-t-7a10.csv",
+        "weekly_pack/part-00001-t-7a10.csv"
+      ]
+    },
+    {
+      "path": "result.rows",
+      "equals": 170
+    }
+  ],
+  "f8-inject.json": [
+    {
+      "path": "parts_written",
+      "equals": 2
+    },
+    {
+      "path": "rows_written",
+      "equals": 86
+    }
+  ],
+  "f8-inject-run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "FAILED"
+    }
+  ],
+  "f8-rerun.json": [
+    {
+      "path": "rows_expected",
+      "equals": 170
+    },
+    {
+      "path": "rows_read",
+      "equals": 256
+    },
+    {
+      "path": "distinct_rows",
+      "equals": 170
+    }
+  ],
+  "f8-rerun-error.json": [
+    {
+      "path": "error",
+      "contains": "PUBLICATION REFUSED"
+    }
+  ],
+  "f8-recover.json": [
+    {
+      "path": "groups.committed",
+      "equals": [
+        "weekly_pack/part-00000-t-7a10.csv",
+        "weekly_pack/part-00001-t-7a10.csv"
+      ]
+    },
+    {
+      "path": "groups.live",
+      "equals": [
+        "appointments_cdc/part-00000-t-c5d0.csv",
+        "appointments_cdc/part-00001-t-c5d0.csv"
+      ]
+    },
+    {
+      "path": "groups.orphaned",
+      "equals": [
+        "weekly_pack/part-00000-t-91c4.csv",
+        "weekly_pack/part-00000-t-b2e8.csv",
+        "weekly_pack/part-00001-t-91c4.csv",
+        "weekly_pack/part-00001-t-b2e8.csv"
       ]
     },
     {
       "path": "after",
+      "equals": [
+        "appointments_cdc/part-00000-t-c5d0.csv",
+        "appointments_cdc/part-00001-t-c5d0.csv",
+        "weekly_pack/part-00000-t-7a10.csv",
+        "weekly_pack/part-00001-t-7a10.csv"
+      ]
+    },
+    {
+      "path": "unrelated_files_unchanged",
+      "equals": true
+    },
+    {
+      "path": "result.rows",
+      "equals": 170
+    },
+    {
+      "path": "repeat_unchanged",
+      "equals": true
+    }
+  ],
+  "f8-negative.json": [
+    {
+      "path": "result.rows",
+      "equals": 170
+    },
+    {
+      "path": "files",
+      "equals": [
+        "appointments_cdc/part-00000-t-c5d0.csv",
+        "appointments_cdc/part-00001-t-c5d0.csv",
+        "weekly_pack/part-00000-t-7a10.csv",
+        "weekly_pack/part-00001-t-7a10.csv"
+      ]
+    }
+  ],
+  "f9-baseline.json": [
+    {
+      "path": "report",
+      "equals": [
+        [
+          "HX-BLK",
+          42,
+          28
+        ],
+        [
+          "HX-BNE",
+          43,
+          29
+        ],
+        [
+          "HX-CBD",
+          43,
+          29
+        ],
+        [
+          "HX-PAR",
+          42,
+          24
+        ]
+      ]
+    },
+    {
+      "path": "differences",
       "equals": []
+    }
+  ],
+  "f9-inject.json": [
+    {
+      "path": "report",
+      "equals": [
+        [
+          "HX-BLK",
+          42,
+          28
+        ],
+        [
+          "HX-BNE",
+          19,
+          13
+        ],
+        [
+          "HX-CBD",
+          43,
+          29
+        ],
+        [
+          "HX-PAR",
+          18,
+          12
+        ]
+      ]
+    },
+    {
+      "path": "differences",
+      "equals": [
+        [
+          "HX-BNE",
+          16
+        ],
+        [
+          "HX-PAR",
+          12
+        ]
+      ]
+    }
+  ],
+  "f9-inject-run.json": [
+    {
+      "path": "state.life_cycle_state",
+      "equals": "TERMINATED"
+    },
+    {
+      "path": "state.result_state",
+      "equals": "SUCCESS"
+    }
+  ],
+  "f9-recover.json": [
+    {
+      "path": "report",
+      "equals": [
+        [
+          "HX-BLK",
+          42,
+          28
+        ],
+        [
+          "HX-BNE",
+          43,
+          29
+        ],
+        [
+          "HX-CBD",
+          43,
+          29
+        ],
+        [
+          "HX-PAR",
+          42,
+          24
+        ]
+      ]
+    },
+    {
+      "path": "rows_read",
+      "equals": 174
+    },
+    {
+      "path": "rows_without_type",
+      "equals": 48
+    },
+    {
+      "path": "test_rows",
+      "equals": 4
+    },
+    {
+      "path": "repeat_unchanged",
+      "equals": true
+    }
+  ],
+  "f9-negative-error.json": [
+    {
+      "path": "error",
+      "contains": "QUALITY GATE"
+    }
+  ],
+  "f9-negative.json": [
+    {
+      "path": "published_report",
+      "equals": [
+        [
+          "HX-BLK",
+          42,
+          28
+        ],
+        [
+          "HX-BNE",
+          43,
+          29
+        ],
+        [
+          "HX-CBD",
+          43,
+          29
+        ],
+        [
+          "HX-PAR",
+          42,
+          24
+        ]
+      ]
+    }
+  ],
+  "f10-baseline.json": [
+    {
+      "path": "rows",
+      "equals": 1000000
+    },
+    {
+      "path": "top_device.rows",
+      "equals": 25000
+    },
+    {
+      "path": "top_device.share_percent",
+      "equals": 2.5
+    }
+  ],
+  "f10-inject.json": [
+    {
+      "path": "rows",
+      "equals": 1000000
+    },
+    {
+      "path": "top_device",
+      "equals": {
+        "device_id": "K-017",
+        "rows": 805000,
+        "share_percent": 80.5
+      }
+    },
+    {
+      "path": "result",
+      "equals": [
+        [
+          "HX-BLK",
+          50000
+        ],
+        [
+          "HX-BNE",
+          850000
+        ],
+        [
+          "HX-CBD",
+          50000
+        ],
+        [
+          "HX-PAR",
+          50000
+        ]
+      ]
+    },
+    {
+      "path": "largest_partition",
+      "at_least": 805000
+    }
+  ],
+  "f10-recover.json": [
+    {
+      "path": "same_result",
+      "equals": true
+    },
+    {
+      "path": "broadcast_same_result",
+      "equals": true
+    },
+    {
+      "path": "before.result",
+      "equals": [
+        [
+          "HX-BLK",
+          50000
+        ],
+        [
+          "HX-BNE",
+          850000
+        ],
+        [
+          "HX-CBD",
+          50000
+        ],
+        [
+          "HX-PAR",
+          50000
+        ]
+      ]
+    },
+    {
+      "path": "after.result",
+      "equals": [
+        [
+          "HX-BLK",
+          50000
+        ],
+        [
+          "HX-BNE",
+          850000
+        ],
+        [
+          "HX-CBD",
+          50000
+        ],
+        [
+          "HX-PAR",
+          50000
+        ]
+      ]
+    },
+    {
+      "path": "largest_partition_before",
+      "at_least": 805000
+    },
+    {
+      "path": "largest_partition_after",
+      "less_than_path": "limit"
+    }
+  ],
+  "f10-negative-error.json": [
+    {
+      "path": "error",
+      "contains": "SKEW ALERT: device K-017"
     }
   ]
 }

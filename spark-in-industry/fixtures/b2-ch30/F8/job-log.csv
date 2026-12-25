@@ -1,0 +1,6 @@
+time_utc,run_id,level,message
+2026-04-06T06:02:40Z,run-022,INFO,wrote staging part 2 of 4
+2026-04-06T06:03:10Z,run-022,ERROR,worker lost; run ended before publication
+2026-04-06T06:33:30Z,run-023,INFO,wrote staging part 2 of 2
+2026-04-06T06:35:40Z,run-023,INFO,read staging/weekly_pack/ written since 2026-04-06T00:00:00Z: 256 rows
+2026-04-06T06:36:00Z,run-023,ERROR,"publication check failed: 170 appointments expected, 256 read"

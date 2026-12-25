@@ -20,6 +20,7 @@ list_lab_resources() {
   ch23_fabric || return 1
 }
 
+b2_down_begin
 b2_snapshot
 b2_each fabric-workspace delete_fabric
 b2_each resource-group az group delete --yes --name

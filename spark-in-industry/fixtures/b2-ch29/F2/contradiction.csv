@@ -1,0 +1,3 @@
+arrival,event_id,appointment_id,facility_code,status,op,source_seq
+1,C-9101,A12-001,HX-BLK,attended,U,240
+2,C-9102,A12-001,HX-BLK,cancelled,U,240

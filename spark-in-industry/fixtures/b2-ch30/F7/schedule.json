@@ -1,0 +1,8 @@
+{
+  "job": "healix-attendance-refresh",
+  "schedule": "every hour at minute 0",
+  "max_concurrent_runs": 4,
+  "usual_duration_minutes": 24,
+  "timeout_minutes": null,
+  "writer_checks_input_version": false
+}

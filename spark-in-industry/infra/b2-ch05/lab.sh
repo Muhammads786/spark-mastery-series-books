@@ -17,7 +17,8 @@ list_lab_resources() {
 }
 
 b2_lab_begin
-WH="$(awk '$1 == "warehouse" { print $2 }' "$STATE/created.txt")"
+WH="$(cat "$STATE/warehouse-id" 2>/dev/null || awk '$1 == "warehouse" || $1 == "warehouse-reused" { print $2 }' "$STATE/created.txt")"
+[ -n "$WH" ] || b2_die "no warehouse id recorded by up.sh"
 b2_dbx_run b2-ch05-tables run.json
 b2_dbx_fetch "$ROOT/evidence/pack" pack.json
 b2_dbx_sql "$WH" status-counts.json "SELECT status, count(*) AS n FROM b2_ch05_lab.silver.appointments GROUP BY status ORDER BY status"

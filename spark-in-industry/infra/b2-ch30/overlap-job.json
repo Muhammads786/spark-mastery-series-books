@@ -1,19 +1,36 @@
 {
-  "name": "b2-ch30-overlap",
+  "name": "b2-ch30-refresh",
   "tags": {
     "lab": "b2-ch30",
     "book": "spark-mastery-book2",
     "chapter": "30"
   },
-  "max_concurrent_runs": 1,
+  "max_concurrent_runs": 2,
   "tasks": [
     {
-      "task_key": "slow",
+      "task_key": "partition_task",
       "max_retries": 0,
       "timeout_seconds": 1800,
       "spark_python_task": {
-        "python_file": "__WORKSPACE_DIR__/b2-ch30/slow_task.py",
-        "parameters": []
+        "python_file": "__WORKSPACE_DIR__/b2-ch30/partition_task.py",
+        "parameters": [
+          "--action",
+          "{{job.parameters.action}}",
+          "--run-label",
+          "{{job.parameters.run_label}}",
+          "--input-version",
+          "{{job.parameters.input_version}}",
+          "--hold-seconds",
+          "{{job.parameters.hold_seconds}}",
+          "--fence",
+          "{{job.parameters.fence}}",
+          "--files",
+          "/Volumes/b2_ch30_lab/ops/files",
+          "--schema",
+          "b2_ch30_lab.ops",
+          "--evidence-name",
+          "{{job.parameters.evidence}}"
+        ]
       },
       "environment_key": "default"
     }
@@ -24,6 +41,32 @@
       "spec": {
         "environment_version": "5"
       }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "action",
+      "default": "report"
+    },
+    {
+      "name": "run_label",
+      "default": "R-0500"
+    },
+    {
+      "name": "input_version",
+      "default": "41"
+    },
+    {
+      "name": "hold_seconds",
+      "default": "0"
+    },
+    {
+      "name": "fence",
+      "default": "off"
+    },
+    {
+      "name": "evidence",
+      "default": "f7-report"
     }
   ]
 }

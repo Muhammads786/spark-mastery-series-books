@@ -1,94 +1,4 @@
 {
- "p": {
-  "5": [
-   [
-    "history rows (versions, operations)",
-    "history is written by Delta commits; plain Python and SQLite cannot reproduce Delta transaction-log semantics"
-   ],
-   [
-    "what dropping a managed vs external table leaves behind",
-    "depends on Delta/Spark DROP TABLE behavior and file layout, recorded from the real run"
-   ]
-  ],
-  "6": [
-   [
-    "gold counts and SHA-256 after rerun/retry",
-    "outputs are written by Spark; the Book 1 Chapter 34 agreed pack values can be cited as the reference, but byte-level SHA-256 of Spark-written Parquet is not derivable"
-   ]
-  ],
-  "9": [
-   [
-    "file counts before/after compaction, history versions, VACUUM effects, time travel",
-    "depend on Delta write layout, OPTIMIZE and VACUUM behavior; recorded from the run"
-   ]
-  ],
-  "11": [
-   [
-    "enforcement of row filters, masks and views on the platform",
-    "the model derives what each role should see; whether the platform enforces it is shown only by the real platform run"
-   ]
-  ],
-  "15": [
-   [
-    "actual GitHub Actions run results, approval prompts, logs",
-    "recorded by the real platform run"
-   ]
-  ],
-  "16": [
-   [
-    "terraform plan/apply output, state contents",
-    "recorded by the real platform run"
-   ]
-  ],
-  "17": [
-   [
-    "streaming checkpoint contents, restart and exactly-once behavior, output file layout",
-    "depend on Spark Structured Streaming semantics; recorded from the run"
-   ]
-  ],
-  "19": [
-   [
-    "actual S3/IAM enforcement and error texts on AWS",
-    "recorded by the real platform run"
-   ]
-  ],
-  "20": [
-   [
-    "output hashes of the Glue-written pack",
-    "written by Spark on Glue; recorded from the run"
-   ]
-  ],
-  "21": [
-   [
-    "comparison of EMR outputs with the reference pack",
-    "outputs are produced by the EMR run; recorded from the run"
-   ]
-  ],
-  "22": [
-   [
-    "actual Azure RBAC and ACL enforcement and error texts",
-    "recorded by the real platform run"
-   ]
-  ],
-  "23": [
-   [
-    "outputs of Synapse and Fabric runs",
-    "recorded by the real platform run"
-   ]
-  ],
-  "25": [
-   [
-    "actual Cloud Storage/IAM enforcement and error texts",
-    "recorded by the real platform run"
-   ]
-  ],
-  "26": [
-   [
-    "effect of session time zone on dates computed by Spark, and runtime/cost comparisons",
-    "needs Spark session time-zone semantics and real runs; recorded from the run"
-   ]
-  ]
- },
  "r": {
   "1": {
    "input extract-2026-03-29.csv: data lines, bytes, sha256": [
@@ -207,6 +117,14 @@
     386,
     386
    ],
+   "silver appointments (latest state, all appointments): rows": [
+    171,
+    171
+   ],
+   "silver appointments in practice week: rows": [
+    170,
+    170
+   ],
    "practice extracts: raw data lines / quarantined": [
     [
      382,
@@ -217,63 +135,871 @@
      6
     ]
    ],
-   "silver appointments (latest state, all appointments): rows": [
-    171,
-    171
-   ],
    "silver appointments canonical text SHA-256": [
     "a2d302c171a6ba0c04fd5d649495ed3e98f8bccdd614b16dcbfe76124738f77b",
     "a2d302c171a6ba0c04fd5d649495ed3e98f8bccdd614b16dcbfe76124738f77b"
-   ],
-   "silver appointments in practice week: rows": [
-    170,
-    170
    ]
   },
-  "10": {
-   "ex02 dev job target environment vs job environment": [
+  "2": {
+   "requests-normal: svc-healix-weekly list bronze/appointments/": [
+    "ALLOW (weekly-pack-job)",
+    "ALLOW (weekly-pack-job)"
+   ],
+   "requests-normal: svc-healix-weekly read bronze/appointments/": [
+    "ALLOW (weekly-pack-job)",
+    "ALLOW (weekly-pack-job)"
+   ],
+   "requests-normal: svc-healix-weekly write silver/appointments/": [
+    "ALLOW (weekly-pack-job)",
+    "ALLOW (weekly-pack-job)"
+   ],
+   "requests-normal: svc-healix-weekly read silver/appointments/": [
+    "ALLOW (weekly-pack-job)",
+    "ALLOW (weekly-pack-job)"
+   ],
+   "requests-normal: svc-healix-weekly write gold/weekly_pack/": [
+    "ALLOW (weekly-pack-job)",
+    "ALLOW (weekly-pack-job)"
+   ],
+   "requests-denied: svc-healix-weekly write landing/": [
+    "DENY (zone-rule-landing-immutable)",
+    "DENY (zone-rule-landing-immutable)"
+   ],
+   "requests-denied: svc-healix-weekly read silver/patients/": [
+    "DENY (default deny)",
+    "DENY (default deny)"
+   ],
+   "requests-denied: svc-healix-weekly delete gold/weekly_pack/": [
+    "DENY (default deny)",
+    "DENY (default deny)"
+   ],
+   "requests-denied: svc-healix-weekly write bronze/appointments/": [
+    "DENY (default deny)",
+    "DENY (default deny)"
+   ],
+   "A6 grants held by svc-healix-weekly": [
     [
-     "prod",
-     "dev"
+     [
+      "bronze/appointments/",
+      "list"
+     ],
+     [
+      "bronze/appointments/",
+      "read"
+     ],
+     [
+      "gold/weekly_pack/",
+      "write"
+     ],
+     [
+      "silver/appointments/",
+      "read"
+     ],
+     [
+      "silver/appointments/",
+      "write"
+     ]
     ],
     [
-     "prod",
-     "dev"
+     [
+      "bronze/appointments/",
+      "list"
+     ],
+     [
+      "bronze/appointments/",
+      "read"
+     ],
+     [
+      "gold/weekly_pack/",
+      "write"
+     ],
+     [
+      "silver/appointments/",
+      "read"
+     ],
+     [
+      "silver/appointments/",
+      "write"
+     ]
     ]
    ],
-   "ex02 guard refuses (target env differs from job env)": [
+   "A6 grants equal the needed set": [
     true,
     true
    ],
-   "grants in plan": [
-    11,
-    11
+   "ex02 secret scan finds teaching token": [
+    true,
+    true
    ],
-   "namespace objects": [
-    14,
-    14
+   "normal policy files contain no token": [
+    false,
+    false
+   ]
+  },
+  "3": {
+   "N0 manifest valid": [
+    true,
+    true
    ],
-   "objects by catalog": [
+   "N1 blocked run-time dependencies (normal)": [
+    [],
+    []
+   ],
+   "ex02 blocked start-up download sources": [
+    [
+     "packages.example.invalid"
+    ],
+    [
+     "packages.example.invalid"
+    ]
+   ],
+   "deployment-phase dependencies not on allow-list (allowed at deployment)": [
+    [
+     "packages.example.invalid"
+    ],
+    [
+     "packages.example.invalid"
+    ]
+   ]
+  },
+  "4": {
+   "Book 1 healix-pipeline file README.md sha256": [
+    "8de455d01a285eb4ac3e0795c665e2596f4b4dfb296e48efc070503ddda7a10d",
+    "8de455d01a285eb4ac3e0795c665e2596f4b4dfb296e48efc070503ddda7a10d"
+   ],
+   "Book 1 healix-pipeline file conf/dev.toml sha256": [
+    "68df6a2e7cc7403a341f0dd08ab4060a3aabe002f53439326d64f21138f92920",
+    "68df6a2e7cc7403a341f0dd08ab4060a3aabe002f53439326d64f21138f92920"
+   ],
+   "Book 1 healix-pipeline file conf/empty.toml sha256": [
+    "ee46898bafe059c8d10dc2214c3f6632615f7c506fc01973ffb3b4b1739a8821",
+    "ee46898bafe059c8d10dc2214c3f6632615f7c506fc01973ffb3b4b1739a8821"
+   ],
+   "Book 1 healix-pipeline file conf/mutation.toml sha256": [
+    "ca6af910a450078ba74fca04ee25c9e5045d19bdd61288e6f7d6ea5599ac844b",
+    "ca6af910a450078ba74fca04ee25c9e5045d19bdd61288e6f7d6ea5599ac844b"
+   ],
+   "Book 1 healix-pipeline file conf/test.toml sha256": [
+    "659ce647c553757ff5c55cc44b0c7517d1f8577e2d7607dff3075848ec69a44c",
+    "659ce647c553757ff5c55cc44b0c7517d1f8577e2d7607dff3075848ec69a44c"
+   ],
+   "Book 1 healix-pipeline file pyproject.toml sha256": [
+    "c91dd1e6f9320ec818089f532a68bd77801730efe1525017af66e12f45fa283a",
+    "c91dd1e6f9320ec818089f532a68bd77801730efe1525017af66e12f45fa283a"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/__init__.py sha256": [
+    "ce5a7fb6a5304a4c262956d1c52ba260fefeb81abce198946047249f07104974",
+    "ce5a7fb6a5304a4c262956d1c52ba260fefeb81abce198946047249f07104974"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/__main__.py sha256": [
+    "a3af1e071618671fb984e962346737c765e995c84c99ed75d1735f7f4a39f7fd",
+    "a3af1e071618671fb984e962346737c765e995c84c99ed75d1735f7f4a39f7fd"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/cli.py sha256": [
+    "1aa9accadfe143a6e60d18b0b1e777c100ce68a718723f7561ea72596fbf1d74",
+    "1aa9accadfe143a6e60d18b0b1e777c100ce68a718723f7561ea72596fbf1d74"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/config.py sha256": [
+    "452846cf65b99feb5963916627a75509c06685d0520208fa85da4250258795cc",
+    "452846cf65b99feb5963916627a75509c06685d0520208fa85da4250258795cc"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/contract.py sha256": [
+    "d2873e40043d36ba2c139a59db4b60645e4ba485f68e829404b6489227b8f9bd",
+    "d2873e40043d36ba2c139a59db4b60645e4ba485f68e829404b6489227b8f9bd"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/defaults.toml sha256": [
+    "351bfb9f4bdf827ac78c3733d7a393af5b99882a7b43a7c80f685fc396daaac6",
+    "351bfb9f4bdf827ac78c3733d7a393af5b99882a7b43a7c80f685fc396daaac6"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/jobs/__init__.py sha256": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/jobs/hourly.py sha256": [
+    "7d79065776119413eb37dbd0bbcc2a6978f9ef0156bada2b2d430f314c6aa705",
+    "7d79065776119413eb37dbd0bbcc2a6978f9ef0156bada2b2d430f314c6aa705"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/manifest.py sha256": [
+    "3f481f1d17e10b2eb566be735a5900b818f2ef114b3f31a9dbfc3c8cb35249af",
+    "3f481f1d17e10b2eb566be735a5900b818f2ef114b3f31a9dbfc3c8cb35249af"
+   ],
+   "Book 1 healix-pipeline file src/healix_pipeline/transforms.py sha256": [
+    "e180eb7acd14768c58a97a2ab69597ff9ff6eb67c68c160e3c39a4ff30d16d1a",
+    "e180eb7acd14768c58a97a2ab69597ff9ff6eb67c68c160e3c39a4ff30d16d1a"
+   ],
+   "pins": [
+    {
+     "delta-spark": "4.3.1",
+     "pyspark": "4.1.1"
+    },
+    {
+     "delta-spark": "4.3.1",
+     "pyspark": "4.1.1"
+    }
+   ],
+   "ex02 unpinned dependency differs": [
+    true,
+    true
+   ]
+  },
+  "5": {
+   "silver.appointments contents: rows": [
+    170,
+    170
+   ],
+   "silver.appointments rows by clinic": [
     [
      [
-      "healix_dev",
-      7
+      "HX-BLK",
+      42
      ],
      [
-      "healix_prod",
-      7
+      "HX-BNE",
+      43
+     ],
+     [
+      "HX-CBD",
+      43
+     ],
+     [
+      "HX-PAR",
+      42
      ]
     ],
     [
      [
-      "healix_dev",
-      7
+      "HX-BLK",
+      42
      ],
      [
-      "healix_prod",
-      7
+      "HX-BNE",
+      43
+     ],
+     [
+      "HX-CBD",
+      43
+     ],
+     [
+      "HX-PAR",
+      42
      ]
     ]
+   ],
+   "silver.appointments rows by status": [
+    [
+     [
+      "attended",
+      110
+     ],
+     [
+      "booked",
+      5
+     ],
+     [
+      "cancelled",
+      14
+     ],
+     [
+      "did_not_attend",
+      26
+     ],
+     [
+      "rescheduled",
+      15
+     ]
+    ],
+    [
+     [
+      "attended",
+      110
+     ],
+     [
+      "booked",
+      5
+     ],
+     [
+      "cancelled",
+      14
+     ],
+     [
+      "did_not_attend",
+      26
+     ],
+     [
+      "rescheduled",
+      15
+     ]
+    ]
+   ]
+  },
+  "6": {
+   "task order (dependencies respected)": [
+    [
+     "ingest",
+     "validate",
+     "transform",
+     "publish"
+    ],
+    [
+     "ingest",
+     "validate",
+     "transform",
+     "publish"
+    ]
+   ],
+   "normal run: task states": [
+    {
+     "ingest": "success",
+     "validate": "success",
+     "transform": "success",
+     "publish": "success"
+    },
+    {
+     "ingest": "success",
+     "validate": "success",
+     "transform": "success",
+     "publish": "success"
+    }
+   ],
+   "normal run: log (task, attempt, state)": [
+    [
+     [
+      "ingest",
+      1,
+      "success"
+     ],
+     [
+      "validate",
+      1,
+      "success"
+     ],
+     [
+      "transform",
+      1,
+      "success"
+     ],
+     [
+      "publish",
+      1,
+      "success"
+     ]
+    ],
+    [
+     [
+      "ingest",
+      1,
+      "success"
+     ],
+     [
+      "validate",
+      1,
+      "success"
+     ],
+     [
+      "transform",
+      1,
+      "success"
+     ],
+     [
+      "publish",
+      1,
+      "success"
+     ]
+    ]
+   ],
+   "transform fails first attempt then retry: log": [
+    [
+     [
+      "ingest",
+      1,
+      "success"
+     ],
+     [
+      "validate",
+      1,
+      "success"
+     ],
+     [
+      "transform",
+      1,
+      "failed"
+     ],
+     [
+      "transform",
+      2,
+      "success"
+     ],
+     [
+      "publish",
+      1,
+      "success"
+     ]
+    ],
+    [
+     [
+      "ingest",
+      1,
+      "success"
+     ],
+     [
+      "validate",
+      1,
+      "success"
+     ],
+     [
+      "transform",
+      1,
+      "failed"
+     ],
+     [
+      "transform",
+      2,
+      "success"
+     ],
+     [
+      "publish",
+      1,
+      "success"
+     ]
+    ]
+   ],
+   "validate fails (0 retries): states of later tasks": [
+    {
+     "ingest": "success",
+     "validate": "failed",
+     "transform": "skipped",
+     "publish": "skipped"
+    },
+    {
+     "ingest": "success",
+     "validate": "failed",
+     "transform": "skipped",
+     "publish": "skipped"
+    }
+   ],
+   "validate fails: log": [
+    [
+     [
+      "ingest",
+      1,
+      "success"
+     ],
+     [
+      "validate",
+      1,
+      "failed"
+     ],
+     [
+      "transform",
+      0,
+      "skipped"
+     ],
+     [
+      "publish",
+      0,
+      "skipped"
+     ]
+    ],
+    [
+     [
+      "ingest",
+      1,
+      "success"
+     ],
+     [
+      "validate",
+      1,
+      "failed"
+     ],
+     [
+      "transform",
+      0,
+      "skipped"
+     ],
+     [
+      "publish",
+      0,
+      "skipped"
+     ]
+    ]
+   ],
+   "ex02 publish writes mode / fails first attempt": [
+    [
+     "append",
+     true
+    ],
+    [
+     "append",
+     true
+    ]
+   ]
+  },
+  "7": {
+   "resources in lab list": [
+    8,
+    8
+   ],
+   "to remove (keep=no)": [
+    [
+     "compute-interactive",
+     "staging/run-001/",
+     "staging/run-002/"
+    ],
+    [
+     "compute-interactive",
+     "staging/run-001/",
+     "staging/run-002/"
+    ]
+   ],
+   "to keep (keep=yes)": [
+    [
+     "bronze/",
+     "gold/",
+     "healix_gold.weekly_pack",
+     "landing/",
+     "silver/"
+    ],
+    [
+     "bronze/",
+     "gold/",
+     "healix_gold.weekly_pack",
+     "landing/",
+     "silver/"
+    ]
+   ],
+   "leftovers after correct cleanup (keep=no removed)": [
+    [],
+    []
+   ],
+   "ex02 leftovers after cleanup that reports success": [
+    [
+     "staging/run-001/",
+     "staging/run-002/"
+    ],
+    [
+     "staging/run-001/",
+     "staging/run-002/"
+    ]
+   ],
+   "ex02 cleanup reports": [
+    "success",
+    "success"
+   ]
+  },
+  "8": {
+   "dev config keys": [
+    [
+     "bronze",
+     "gold",
+     "lake_root",
+     "landing",
+     "silver",
+     "week_start"
+    ],
+    [
+     "bronze",
+     "gold",
+     "lake_root",
+     "landing",
+     "silver",
+     "week_start"
+    ]
+   ],
+   "keys that differ between dev and prod": [
+    [
+     "lake_root"
+    ],
+    [
+     "lake_root"
+    ]
+   ],
+   "lake_root dev / prod": [
+    [
+     "output/b2-ch08/dev/lake",
+     "output/b2-ch08/prod/lake"
+    ],
+    [
+     "output/b2-ch08/dev/lake",
+     "output/b2-ch08/prod/lake"
+    ]
+   ],
+   "zone paths identical in dev and prod (relative to lake_root)": [
+    [
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   "Book 1 laptop config keys": [
+    [
+     "input_dir",
+     "output_dir",
+     "week_start"
+    ],
+    [
+     "input_dir",
+     "output_dir",
+     "week_start"
+    ]
+   ],
+   "ex02 dev config keys not in the normal dev config (laptop paths)": [
+    [
+     "input_dir"
+    ],
+    [
+     "input_dir"
+    ]
+   ],
+   "ex02 laptop path present": [
+    true,
+    true
+   ],
+   "resolved dev paths (lake_root/zone)": [
+    {
+     "landing": "output/b2-ch08/dev/lake/landing/appointments",
+     "bronze": "output/b2-ch08/dev/lake/bronze/appointments",
+     "silver": "output/b2-ch08/dev/lake/silver/appointments",
+     "gold": "output/b2-ch08/dev/lake/gold/weekly_pack"
+    },
+    {
+     "landing": "output/b2-ch08/dev/lake/landing/appointments",
+     "bronze": "output/b2-ch08/dev/lake/bronze/appointments",
+     "silver": "output/b2-ch08/dev/lake/silver/appointments",
+     "gold": "output/b2-ch08/dev/lake/gold/weekly_pack"
+    }
+   ]
+  },
+  "9": {
+   "nightly loads: rows / distinct nights": [
+    [
+     168,
+     14
+    ],
+    [
+     168,
+     14
+    ]
+   ],
+   "rows per night": [
+    [
+     [
+      "2026-03-23",
+      12
+     ],
+     [
+      "2026-03-24",
+      12
+     ],
+     [
+      "2026-03-25",
+      12
+     ],
+     [
+      "2026-03-26",
+      12
+     ],
+     [
+      "2026-03-27",
+      12
+     ],
+     [
+      "2026-03-28",
+      12
+     ],
+     [
+      "2026-03-29",
+      12
+     ],
+     [
+      "2026-03-30",
+      12
+     ],
+     [
+      "2026-03-31",
+      12
+     ],
+     [
+      "2026-04-01",
+      12
+     ],
+     [
+      "2026-04-02",
+      12
+     ],
+     [
+      "2026-04-03",
+      12
+     ],
+     [
+      "2026-04-04",
+      12
+     ],
+     [
+      "2026-04-05",
+      12
+     ]
+    ],
+    [
+     [
+      "2026-03-23",
+      12
+     ],
+     [
+      "2026-03-24",
+      12
+     ],
+     [
+      "2026-03-25",
+      12
+     ],
+     [
+      "2026-03-26",
+      12
+     ],
+     [
+      "2026-03-27",
+      12
+     ],
+     [
+      "2026-03-28",
+      12
+     ],
+     [
+      "2026-03-29",
+      12
+     ],
+     [
+      "2026-03-30",
+      12
+     ],
+     [
+      "2026-03-31",
+      12
+     ],
+     [
+      "2026-04-01",
+      12
+     ],
+     [
+      "2026-04-02",
+      12
+     ],
+     [
+      "2026-04-03",
+      12
+     ],
+     [
+      "2026-04-04",
+      12
+     ],
+     [
+      "2026-04-05",
+      12
+     ]
+    ]
+   ],
+   "distinct appointment ids": [
+    168,
+    168
+   ],
+   "cumulative rows after each night (append model)": [
+    [
+     12,
+     24,
+     36,
+     48,
+     60,
+     72,
+     84,
+     96,
+     108,
+     120,
+     132,
+     144,
+     156,
+     168
+    ],
+    [
+     12,
+     24,
+     36,
+     48,
+     60,
+     72,
+     84,
+     96,
+     108,
+     120,
+     132,
+     144,
+     156,
+     168
+    ]
+   ],
+   "rows by clinic": [
+    [
+     [
+      "HX-BLK",
+      42
+     ],
+     [
+      "HX-BNE",
+      42
+     ],
+     [
+      "HX-CBD",
+      42
+     ],
+     [
+      "HX-PAR",
+      42
+     ]
+    ],
+    [
+     [
+      "HX-BLK",
+      42
+     ],
+     [
+      "HX-BNE",
+      42
+     ],
+     [
+      "HX-CBD",
+      42
+     ],
+     [
+      "HX-PAR",
+      42
+     ]
+    ]
+   ],
+   "canonical content SHA-256 of the loaded rows (not a Spark checksum)": [
+    "0de63f2dafe9822955188861c98f2f7eebe24cf2c97df23aae14649a42882c7c",
+    "0de63f2dafe9822955188861c98f2f7eebe24cf2c97df23aae14649a42882c7c"
+   ],
+   "maintenance settings: retention days (normal / ex02)": [
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     0
+    ]
+   ]
+  },
+  "10": {
+   "namespace objects": [
+    14,
+    14
    ],
    "objects by kind": [
     [
@@ -313,9 +1039,47 @@
      ]
     ]
    ],
+   "objects by catalog": [
+    [
+     [
+      "healix_dev",
+      7
+     ],
+     [
+      "healix_prod",
+      7
+     ]
+    ],
+    [
+     [
+      "healix_dev",
+      7
+     ],
+     [
+      "healix_prod",
+      7
+     ]
+    ]
+   ],
+   "grants in plan": [
+    11,
+    11
+   ],
+   "request svc-healix-dev SELECT on healix_dev.silver.appointments": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "request svc-healix-prod MODIFY on healix_prod.gold.weekly_pack": [
+    "ALLOW",
+    "ALLOW"
+   ],
    "request analysts SELECT on healix_prod.gold.weekly_pack": [
     "ALLOW",
     "ALLOW"
+   ],
+   "request svc-healix-dev SELECT on healix_prod.silver.appointments": [
+    "DENY",
+    "DENY"
    ],
    "request analysts SELECT on healix_prod.silver.appointments": [
     "DENY",
@@ -325,27 +1089,163 @@
     "DENY",
     "DENY"
    ],
-   "request svc-healix-dev SELECT on healix_dev.silver.appointments": [
-    "ALLOW",
-    "ALLOW"
+   "ex02 dev job target environment vs job environment": [
+    [
+     "prod",
+     "dev"
+    ],
+    [
+     "prod",
+     "dev"
+    ]
    ],
-   "request svc-healix-dev SELECT on healix_prod.silver.appointments": [
-    "DENY",
-    "DENY"
-   ],
-   "request svc-healix-prod MODIFY on healix_prod.gold.weekly_pack": [
-    "ALLOW",
-    "ALLOW"
+   "ex02 guard refuses (target env differs from job env)": [
+    true,
+    true
    ]
   },
   "11": {
-   "analysts: patient_id shown": [
+   "data-team: rows visible": [
+    170,
+    170
+   ],
+   "data-team: patient_id shown": [
+    true,
+    true
+   ],
+   "data-team: visible rows by clinic": [
+    [
+     [
+      "HX-BLK",
+      42
+     ],
+     [
+      "HX-BNE",
+      43
+     ],
+     [
+      "HX-CBD",
+      43
+     ],
+     [
+      "HX-PAR",
+      42
+     ]
+    ],
+    [
+     [
+      "HX-BLK",
+      42
+     ],
+     [
+      "HX-BNE",
+      43
+     ],
+     [
+      "HX-CBD",
+      43
+     ],
+     [
+      "HX-PAR",
+      42
+     ]
+    ]
+   ],
+   "manager-HX-BLK: rows visible": [
+    42,
+    42
+   ],
+   "manager-HX-BLK: patient_id shown": [
     false,
     false
+   ],
+   "manager-HX-BLK: visible rows by clinic": [
+    [
+     [
+      "HX-BLK",
+      42
+     ]
+    ],
+    [
+     [
+      "HX-BLK",
+      42
+     ]
+    ]
+   ],
+   "manager-HX-BNE: rows visible": [
+    43,
+    43
+   ],
+   "manager-HX-BNE: patient_id shown": [
+    false,
+    false
+   ],
+   "manager-HX-BNE: visible rows by clinic": [
+    [
+     [
+      "HX-BNE",
+      43
+     ]
+    ],
+    [
+     [
+      "HX-BNE",
+      43
+     ]
+    ]
+   ],
+   "manager-HX-CBD: rows visible": [
+    43,
+    43
+   ],
+   "manager-HX-CBD: patient_id shown": [
+    false,
+    false
+   ],
+   "manager-HX-CBD: visible rows by clinic": [
+    [
+     [
+      "HX-CBD",
+      43
+     ]
+    ],
+    [
+     [
+      "HX-CBD",
+      43
+     ]
+    ]
+   ],
+   "manager-HX-PAR: rows visible": [
+    42,
+    42
+   ],
+   "manager-HX-PAR: patient_id shown": [
+    false,
+    false
+   ],
+   "manager-HX-PAR: visible rows by clinic": [
+    [
+     [
+      "HX-PAR",
+      42
+     ]
+    ],
+    [
+     [
+      "HX-PAR",
+      42
+     ]
+    ]
    ],
    "analysts: rows visible": [
     170,
     170
+   ],
+   "analysts: patient_id shown": [
+    false,
+    false
    ],
    "analysts: visible rows by clinic": [
     [
@@ -423,146 +1323,20 @@
      ]
     ]
    ],
-   "data-team: patient_id shown": [
-    true,
-    true
-   ],
-   "data-team: rows visible": [
-    170,
-    170
-   ],
-   "data-team: visible rows by clinic": [
-    [
-     [
-      "HX-BLK",
-      42
-     ],
-     [
-      "HX-BNE",
-      43
-     ],
-     [
-      "HX-CBD",
-      43
-     ],
-     [
-      "HX-PAR",
-      42
-     ]
-    ],
-    [
-     [
-      "HX-BLK",
-      42
-     ],
-     [
-      "HX-BNE",
-      43
-     ],
-     [
-      "HX-CBD",
-      43
-     ],
-     [
-      "HX-PAR",
-      42
-     ]
-    ]
-   ],
-   "manager-HX-BLK: patient_id shown": [
-    false,
-    false
-   ],
-   "manager-HX-BLK: rows visible": [
-    42,
-    42
-   ],
-   "manager-HX-BLK: visible rows by clinic": [
-    [
-     [
-      "HX-BLK",
-      42
-     ]
-    ],
-    [
-     [
-      "HX-BLK",
-      42
-     ]
-    ]
-   ],
-   "manager-HX-BNE: patient_id shown": [
-    false,
-    false
-   ],
-   "manager-HX-BNE: rows visible": [
-    43,
-    43
-   ],
-   "manager-HX-BNE: visible rows by clinic": [
-    [
-     [
-      "HX-BNE",
-      43
-     ]
-    ],
-    [
-     [
-      "HX-BNE",
-      43
-     ]
-    ]
-   ],
-   "manager-HX-CBD: patient_id shown": [
-    false,
-    false
-   ],
-   "manager-HX-CBD: rows visible": [
-    43,
-    43
-   ],
-   "manager-HX-CBD: visible rows by clinic": [
-    [
-     [
-      "HX-CBD",
-      43
-     ]
-    ],
-    [
-     [
-      "HX-CBD",
-      43
-     ]
-    ]
-   ],
-   "manager-HX-PAR: patient_id shown": [
-    false,
-    false
-   ],
-   "manager-HX-PAR: rows visible": [
-    42,
-    42
-   ],
-   "manager-HX-PAR: visible rows by clinic": [
-    [
-     [
-      "HX-PAR",
-      42
-     ]
-    ],
-    [
-     [
-      "HX-PAR",
-      42
-     ]
-    ]
-   ],
    "silver rows used (practice week)": [
     170,
     170
    ]
   },
   "12": {
+   "initial table: rows": [
+    12,
+    12
+   ],
+   "after night 1: live rows": [
+    12,
+    12
+   ],
    "after night 1: changes by op I/U/D": [
     [
      1,
@@ -574,18 +1348,6 @@
      2,
      1
     ]
-   ],
-   "after night 1: deleted rows kept marked": [
-    [
-     "A12-003"
-    ],
-    [
-     "A12-003"
-    ]
-   ],
-   "after night 1: live rows": [
-    12,
-    12
    ],
    "after night 1: live state (id, clinic, status, seq)": [
     [
@@ -737,6 +1499,18 @@
      ]
     ]
    ],
+   "after night 1: deleted rows kept marked": [
+    [
+     "A12-003"
+    ],
+    [
+     "A12-003"
+    ]
+   ],
+   "after night 2: live rows": [
+    13,
+    13
+   ],
    "after night 2: changes by op I/U/D": [
     [
      1,
@@ -748,18 +1522,6 @@
      3,
      0
     ]
-   ],
-   "after night 2: deleted rows kept marked": [
-    [
-     "A12-003"
-    ],
-    [
-     "A12-003"
-    ]
-   ],
-   "after night 2: live rows": [
-    13,
-    13
    ],
    "after night 2: live state (id, clinic, status, seq)": [
     [
@@ -923,6 +1685,18 @@
      ]
     ]
    ],
+   "after night 2: deleted rows kept marked": [
+    [
+     "A12-003"
+    ],
+    [
+     "A12-003"
+    ]
+   ],
+   "after night 3: live rows": [
+    13,
+    13
+   ],
    "after night 3: changes by op I/U/D": [
     [
      1,
@@ -934,20 +1708,6 @@
      2,
      1
     ]
-   ],
-   "after night 3: deleted rows kept marked": [
-    [
-     "A12-003",
-     "A12-009"
-    ],
-    [
-     "A12-003",
-     "A12-009"
-    ]
-   ],
-   "after night 3: live rows": [
-    13,
-    13
    ],
    "after night 3: live state (id, clinic, status, seq)": [
     [
@@ -1111,6 +1871,38 @@
      ]
     ]
    ],
+   "after night 3: deleted rows kept marked": [
+    [
+     "A12-003",
+     "A12-009"
+    ],
+    [
+     "A12-003",
+     "A12-009"
+    ]
+   ],
+   "replay of night 3 changes nothing": [
+    true,
+    true
+   ],
+   "late older change (A12-007 seq 200) not applied: A12-007 state": [
+    [
+     [
+      "A12-007",
+      "HX-PAR",
+      "attended",
+      207
+     ]
+    ],
+    [
+     [
+      "A12-007",
+      "HX-PAR",
+      "attended",
+      207
+     ]
+    ]
+   ],
    "ex02 (file order, no guard): A12-007 state (id, clinic, status, seq) and deleted flag": [
     [
      [
@@ -1138,73 +1930,9 @@
    "ex02 A12-007 differs from guarded result": [
     true,
     true
-   ],
-   "initial table: rows": [
-    12,
-    12
-   ],
-   "late older change (A12-007 seq 200) not applied: A12-007 state": [
-    [
-     [
-      "A12-007",
-      "HX-PAR",
-      "attended",
-      207
-     ]
-    ],
-    [
-     [
-      "A12-007",
-      "HX-PAR",
-      "attended",
-      207
-     ]
-    ]
-   ],
-   "replay of night 3 changes nothing": [
-    true,
-    true
    ]
   },
   "13": {
-   "ex02: publish depends on": [
-    [],
-    []
-   ],
-   "ex02: publish waits for no task, so it can run before build_pack": [
-    true,
-    true
-   ],
-   "normal: dependencies that name a missing task": [
-    [],
-    []
-   ],
-   "normal: publish depends on": [
-    [
-     "build_pack"
-    ],
-    [
-     "build_pack"
-    ]
-   ],
-   "parameters": [
-    {
-     "environment": "dev",
-     "week_start": "2026-03-30"
-    },
-    {
-     "environment": "dev",
-     "week_start": "2026-03-30"
-    }
-   ],
-   "retries": [
-    {
-     "cdc_apply": 1
-    },
-    {
-     "cdc_apply": 1
-    }
-   ],
    "task order": [
     [
      "ingest",
@@ -1218,48 +1946,96 @@
      "build_pack",
      "publish"
     ]
+   ],
+   "parameters": [
+    {
+     "week_start": "2026-03-30",
+     "environment": "dev"
+    },
+    {
+     "week_start": "2026-03-30",
+     "environment": "dev"
+    }
+   ],
+   "retries": [
+    {
+     "cdc_apply": 1
+    },
+    {
+     "cdc_apply": 1
+    }
+   ],
+   "normal: dependencies that name a missing task": [
+    [],
+    []
+   ],
+   "normal: publish depends on": [
+    [
+     "build_pack"
+    ],
+    [
+     "build_pack"
+    ]
+   ],
+   "ex02: publish depends on": [
+    [],
+    []
+   ],
+   "ex02: publish waits for no task, so it can run before build_pack": [
+    true,
+    true
    ]
   },
   "14": {
-   "ex02: prod catalog equals dev catalog": [
+   "normal: variable defaults": [
+    {
+     "catalog": "healix_dev",
+     "lake_root": "/Volumes/healix_dev/landing/files"
+    },
+    {
+     "catalog": "healix_dev",
+     "lake_root": "/Volumes/healix_dev/landing/files"
+    }
+   ],
+   "normal: target dev rendered job values": [
+    {
+     "mode": "development",
+     "rendered": {
+      "name": "healix-weekly",
+      "catalog": "healix_dev",
+      "lake_root": "/Volumes/healix_dev/landing/files"
+     }
+    },
+    {
+     "mode": "development",
+     "rendered": {
+      "name": "healix-weekly",
+      "catalog": "healix_dev",
+      "lake_root": "/Volumes/healix_dev/landing/files"
+     }
+    }
+   ],
+   "normal: target prod rendered job values": [
+    {
+     "mode": "production",
+     "rendered": {
+      "name": "healix-weekly",
+      "catalog": "healix_prod",
+      "lake_root": "/Volumes/healix_prod/landing/files"
+     }
+    },
+    {
+     "mode": "production",
+     "rendered": {
+      "name": "healix-weekly",
+      "catalog": "healix_prod",
+      "lake_root": "/Volumes/healix_prod/landing/files"
+     }
+    }
+   ],
+   "normal: prod catalog differs from dev catalog": [
     true,
     true
-   ],
-   "ex02: target dev rendered job values": [
-    {
-     "mode": "development",
-     "rendered": {
-      "catalog": "healix_dev",
-      "lake_root": "/Volumes/healix_dev/landing/files",
-      "name": "healix-weekly"
-     }
-    },
-    {
-     "mode": "development",
-     "rendered": {
-      "catalog": "healix_dev",
-      "lake_root": "/Volumes/healix_dev/landing/files",
-      "name": "healix-weekly"
-     }
-    }
-   ],
-   "ex02: target prod rendered job values": [
-    {
-     "mode": "production",
-     "rendered": {
-      "catalog": "healix_dev",
-      "lake_root": "/Volumes/healix_prod/landing/files",
-      "name": "healix-weekly"
-     }
-    },
-    {
-     "mode": "production",
-     "rendered": {
-      "catalog": "healix_dev",
-      "lake_root": "/Volumes/healix_prod/landing/files",
-      "name": "healix-weekly"
-     }
-    }
    ],
    "ex02: variable defaults": [
     {
@@ -1271,115 +2047,99 @@
      "lake_root": "/Volumes/healix_dev/landing/files"
     }
    ],
-   "normal: prod catalog differs from dev catalog": [
+   "ex02: target dev rendered job values": [
+    {
+     "mode": "development",
+     "rendered": {
+      "name": "healix-weekly",
+      "catalog": "healix_dev",
+      "lake_root": "/Volumes/healix_dev/landing/files"
+     }
+    },
+    {
+     "mode": "development",
+     "rendered": {
+      "name": "healix-weekly",
+      "catalog": "healix_dev",
+      "lake_root": "/Volumes/healix_dev/landing/files"
+     }
+    }
+   ],
+   "ex02: target prod rendered job values": [
+    {
+     "mode": "production",
+     "rendered": {
+      "name": "healix-weekly",
+      "catalog": "healix_dev",
+      "lake_root": "/Volumes/healix_prod/landing/files"
+     }
+    },
+    {
+     "mode": "production",
+     "rendered": {
+      "name": "healix-weekly",
+      "catalog": "healix_dev",
+      "lake_root": "/Volumes/healix_prod/landing/files"
+     }
+    }
+   ],
+   "ex02: prod catalog equals dev catalog": [
     true,
     true
-   ],
-   "normal: target dev rendered job values": [
-    {
-     "mode": "development",
-     "rendered": {
-      "catalog": "healix_dev",
-      "lake_root": "/Volumes/healix_dev/landing/files",
-      "name": "healix-weekly"
-     }
-    },
-    {
-     "mode": "development",
-     "rendered": {
-      "catalog": "healix_dev",
-      "lake_root": "/Volumes/healix_dev/landing/files",
-      "name": "healix-weekly"
-     }
-    }
-   ],
-   "normal: target prod rendered job values": [
-    {
-     "mode": "production",
-     "rendered": {
-      "catalog": "healix_prod",
-      "lake_root": "/Volumes/healix_prod/landing/files",
-      "name": "healix-weekly"
-     }
-    },
-    {
-     "mode": "production",
-     "rendered": {
-      "catalog": "healix_prod",
-      "lake_root": "/Volumes/healix_prod/landing/files",
-      "name": "healix-weekly"
-     }
-    }
-   ],
-   "normal: variable defaults": [
-    {
-     "catalog": "healix_dev",
-     "lake_root": "/Volumes/healix_dev/landing/files"
-    },
-    {
-     "catalog": "healix_dev",
-     "lake_root": "/Volumes/healix_dev/landing/files"
-    }
    ]
   },
   "15": {
-   "ex02 deploy-prod has if: always() and no needs": [
+   "normal workflow: triggers": [
     [
-     "always()",
-     []
+     "pull_request",
+     "push"
     ],
     [
-     "always()",
-     []
+     "pull_request",
+     "push"
     ]
    ],
-   "ex02 scenario main-tests-fail: outcome": [
+   "normal workflow: jobs and their needs/if/environment": [
     {
-     "deploy-prod": "runs",
-     "test": "failure",
-     "triggered": true
-    },
-    {
-     "deploy-prod": "runs",
-     "test": "failure",
-     "triggered": true
-    }
-   ],
-   "ex02 scenario main-tests-pass: outcome": [
-    {
-     "deploy-prod": "runs",
-     "test": "success",
-     "triggered": true
-    },
-    {
-     "deploy-prod": "runs",
-     "test": "success",
-     "triggered": true
-    }
-   ],
-   "ex02 workflow: jobs and their needs/if/environment": [
-    {
-     "deploy-prod": {
-      "environment": "prod",
-      "if": "always()",
-      "needs": []
-     },
      "test": {
-      "environment": null,
+      "needs": [],
       "if": null,
-      "needs": []
+      "environment": null
+     },
+     "deploy-dev": {
+      "needs": [
+       "test"
+      ],
+      "if": "github.ref == 'refs/heads/main'",
+      "environment": null
+     },
+     "deploy-prod": {
+      "needs": [
+       "test"
+      ],
+      "if": "github.ref == 'refs/heads/main'",
+      "environment": "prod"
      }
     },
     {
-     "deploy-prod": {
-      "environment": "prod",
-      "if": "always()",
-      "needs": []
-     },
      "test": {
-      "environment": null,
+      "needs": [],
       "if": null,
-      "needs": []
+      "environment": null
+     },
+     "deploy-dev": {
+      "needs": [
+       "test"
+      ],
+      "if": "github.ref == 'refs/heads/main'",
+      "environment": null
+     },
+     "deploy-prod": {
+      "needs": [
+       "test"
+      ],
+      "if": "github.ref == 'refs/heads/main'",
+      "environment": "prod"
      }
     }
    ],
@@ -1391,138 +2151,124 @@
      "push"
     ]
    ],
-   "normal workflow: jobs and their needs/if/environment": [
+   "ex02 workflow: jobs and their needs/if/environment": [
     {
-     "deploy-dev": {
-      "environment": null,
-      "if": "github.ref == 'refs/heads/main'",
-      "needs": [
-       "test"
-      ]
+     "test": {
+      "needs": [],
+      "if": null,
+      "environment": null
      },
      "deploy-prod": {
-      "environment": "prod",
-      "if": "github.ref == 'refs/heads/main'",
-      "needs": [
-       "test"
-      ]
-     },
-     "test": {
-      "environment": null,
-      "if": null,
-      "needs": []
+      "needs": [],
+      "if": "always()",
+      "environment": "prod"
      }
     },
     {
-     "deploy-dev": {
-      "environment": null,
-      "if": "github.ref == 'refs/heads/main'",
-      "needs": [
-       "test"
-      ]
+     "test": {
+      "needs": [],
+      "if": null,
+      "environment": null
      },
      "deploy-prod": {
-      "environment": "prod",
-      "if": "github.ref == 'refs/heads/main'",
-      "needs": [
-       "test"
-      ]
-     },
-     "test": {
-      "environment": null,
-      "if": null,
-      "needs": []
+      "needs": [],
+      "if": "always()",
+      "environment": "prod"
      }
-    }
-   ],
-   "normal workflow: triggers": [
-    [
-     "pull_request",
-     "push"
-    ],
-    [
-     "pull_request",
-     "push"
-    ]
-   ],
-   "scenario main-tests-fail: outcome": [
-    {
-     "deploy-dev": "skipped",
-     "deploy-prod": "skipped",
-     "test": "failure",
-     "triggered": true
-    },
-    {
-     "deploy-dev": "skipped",
-     "deploy-prod": "skipped",
-     "test": "failure",
-     "triggered": true
-    }
-   ],
-   "scenario main-tests-pass: outcome": [
-    {
-     "deploy-dev": "runs",
-     "deploy-prod": "runs",
-     "test": "success",
-     "triggered": true
-    },
-    {
-     "deploy-dev": "runs",
-     "deploy-prod": "runs",
-     "test": "success",
-     "triggered": true
-    }
-   ],
-   "scenario pr-tests-fail: outcome": [
-    {
-     "deploy-dev": "skipped",
-     "deploy-prod": "skipped",
-     "test": "failure",
-     "triggered": true
-    },
-    {
-     "deploy-dev": "skipped",
-     "deploy-prod": "skipped",
-     "test": "failure",
-     "triggered": true
     }
    ],
    "scenario pr-tests-pass: outcome": [
     {
-     "deploy-dev": "skipped",
-     "deploy-prod": "skipped",
+     "triggered": true,
      "test": "success",
-     "triggered": true
+     "deploy-dev": "skipped",
+     "deploy-prod": "skipped"
     },
     {
-     "deploy-dev": "skipped",
-     "deploy-prod": "skipped",
+     "triggered": true,
      "test": "success",
-     "triggered": true
+     "deploy-dev": "skipped",
+     "deploy-prod": "skipped"
     }
+   ],
+   "scenario pr-tests-fail: outcome": [
+    {
+     "triggered": true,
+     "test": "failure",
+     "deploy-dev": "skipped",
+     "deploy-prod": "skipped"
+    },
+    {
+     "triggered": true,
+     "test": "failure",
+     "deploy-dev": "skipped",
+     "deploy-prod": "skipped"
+    }
+   ],
+   "scenario main-tests-pass: outcome": [
+    {
+     "triggered": true,
+     "test": "success",
+     "deploy-dev": "runs",
+     "deploy-prod": "runs"
+    },
+    {
+     "triggered": true,
+     "test": "success",
+     "deploy-dev": "runs",
+     "deploy-prod": "runs"
+    }
+   ],
+   "scenario main-tests-fail: outcome": [
+    {
+     "triggered": true,
+     "test": "failure",
+     "deploy-dev": "skipped",
+     "deploy-prod": "skipped"
+    },
+    {
+     "triggered": true,
+     "test": "failure",
+     "deploy-dev": "skipped",
+     "deploy-prod": "skipped"
+    }
+   ],
+   "ex02 scenario main-tests-pass: outcome": [
+    {
+     "triggered": true,
+     "test": "success",
+     "deploy-prod": "runs"
+    },
+    {
+     "triggered": true,
+     "test": "success",
+     "deploy-prod": "runs"
+    }
+   ],
+   "ex02 scenario main-tests-fail: outcome": [
+    {
+     "triggered": true,
+     "test": "failure",
+     "deploy-prod": "runs"
+    },
+    {
+     "triggered": true,
+     "test": "failure",
+     "deploy-prod": "runs"
+    }
+   ],
+   "ex02 deploy-prod has if: always() and no needs": [
+    [
+     "always()",
+     []
+    ],
+    [
+     "always()",
+     []
+    ]
    ]
   },
   "16": {
-   "drift: in actual but not intended (added outside Terraform)": [
-    [
-     [
-      "clinic-managers",
-      "healix_prod.silver.appointments",
-      "SELECT"
-     ]
-    ],
-    [
-     [
-      "clinic-managers",
-      "healix_prod.silver.appointments",
-      "SELECT"
-     ]
-    ]
-   ],
-   "drift: in intended but not actual (missing)": [
-    [],
-    []
-   ],
    "grants declared in grants.tf": [
     [
      [
@@ -1569,6 +2315,10 @@
      ]
     ]
    ],
+   "intended grants equal grants.tf": [
+    true,
+    true
+   ],
    "intended grants count / actual state count": [
     [
      4,
@@ -1579,26 +2329,28 @@
      5
     ]
    ],
-   "intended grants equal grants.tf": [
-    true,
-    true
+   "drift: in actual but not intended (added outside Terraform)": [
+    [
+     [
+      "clinic-managers",
+      "healix_prod.silver.appointments",
+      "SELECT"
+     ]
+    ],
+    [
+     [
+      "clinic-managers",
+      "healix_prod.silver.appointments",
+      "SELECT"
+     ]
+    ]
+   ],
+   "drift: in intended but not actual (missing)": [
+    [],
+    []
    ]
   },
   "17": {
-   "after deduplication by event id: events": [
-    20,
-    20
-   ],
-   "all batches incl. redelivery: events / distinct event ids": [
-    [
-     22,
-     20
-    ],
-    [
-     22,
-     20
-    ]
-   ],
    "batch 1: events / distinct event ids": [
     [
      10,
@@ -1627,6 +2379,52 @@
     [
      2,
      2
+    ]
+   ],
+   "all batches incl. redelivery: events / distinct event ids": [
+    [
+     22,
+     20
+    ],
+    [
+     22,
+     20
+    ]
+   ],
+   "redelivered event ids (in batch 3 and earlier)": [
+    [
+     "E001",
+     "E014"
+    ],
+    [
+     "E001",
+     "E014"
+    ]
+   ],
+   "after deduplication by event id: events": [
+    20,
+    20
+   ],
+   "deduplicated events by type": [
+    [
+     [
+      "check_in",
+      14
+     ],
+     [
+      "no_show",
+      6
+     ]
+    ],
+    [
+     [
+      "check_in",
+      14
+     ],
+     [
+      "no_show",
+      6
+     ]
     ]
    ],
    "deduplicated events by clinic": [
@@ -1667,70 +2465,12 @@
      ]
     ]
    ],
-   "deduplicated events by type": [
-    [
-     [
-      "check_in",
-      14
-     ],
-     [
-      "no_show",
-      6
-     ]
-    ],
-    [
-     [
-      "check_in",
-      14
-     ],
-     [
-      "no_show",
-      6
-     ]
-    ]
-   ],
    "ex02 checkpoint paths differ between run 1 and run 2": [
     true,
     true
-   ],
-   "redelivered event ids (in batch 3 and earlier)": [
-    [
-     "E001",
-     "E014"
-    ],
-    [
-     "E001",
-     "E014"
-    ]
    ]
   },
   "18": {
-   "ex02 compared week / current week": [
-    [
-     "2026-03-23",
-     "2026-04-06"
-    ],
-    [
-     "2026-03-23",
-     "2026-04-06"
-    ]
-   ],
-   "ex02 freshness check compares against wrong week": [
-    true,
-    true
-   ],
-   "failed runs": [
-    [
-     "R3"
-    ],
-    [
-     "R3"
-    ]
-   ],
-   "latest successful output week": [
-    "2026-04-06",
-    "2026-04-06"
-   ],
    "runs in log / scheduled weeks": [
     [
      5,
@@ -1763,6 +2503,14 @@
      "2026-04-13"
     ]
    ],
+   "failed runs": [
+    [
+     "R3"
+    ],
+    [
+     "R3"
+    ]
+   ],
    "successful runs whose output week differs from scheduled week": [
     [],
     []
@@ -1780,34 +2528,70 @@
       2
      ]
     ]
+   ],
+   "latest successful output week": [
+    "2026-04-06",
+    "2026-04-06"
+   ],
+   "ex02 freshness check compares against wrong week": [
+    true,
+    true
+   ],
+   "ex02 compared week / current week": [
+    [
+     "2026-03-23",
+     "2026-04-06"
+    ],
+    [
+     "2026-03-23",
+     "2026-04-06"
+    ]
    ]
   },
   "19": {
+   "zone URIs": [
+    {
+     "dev": {
+      "landing": "s3://healix-lake-dev/landing/",
+      "bronze": "s3://healix-lake-dev/bronze/",
+      "silver": "s3://healix-lake-dev/silver/",
+      "gold": "s3://healix-lake-dev/gold/"
+     },
+     "prod": {
+      "landing": "s3://healix-lake-prod/landing/",
+      "bronze": "s3://healix-lake-prod/bronze/",
+      "silver": "s3://healix-lake-prod/silver/",
+      "gold": "s3://healix-lake-prod/gold/"
+     }
+    },
+    {
+     "dev": {
+      "landing": "s3://healix-lake-dev/landing/",
+      "bronze": "s3://healix-lake-dev/bronze/",
+      "silver": "s3://healix-lake-dev/silver/",
+      "gold": "s3://healix-lake-dev/gold/"
+     },
+     "prod": {
+      "landing": "s3://healix-lake-prod/landing/",
+      "bronze": "s3://healix-lake-prod/bronze/",
+      "silver": "s3://healix-lake-prod/silver/",
+      "gold": "s3://healix-lake-prod/gold/"
+     }
+    }
+   ],
    "dev and prod use different buckets": [
     true,
     true
    ],
-   "ex02 policy: s3:DeleteObject healix-lake-prod/landing/appointments/x.csv": [
-    "DENY",
-    "DENY"
-   ],
-   "ex02 policy: s3:GetObject healix-lake-prod/bronze/appointments/x.csv": [
+   "normal policy: s3:GetObject healix-lake-prod/bronze/appointments/x.csv": [
     "ALLOW",
     "ALLOW"
    ],
-   "ex02 policy: s3:GetObject healix-lake-prod/silver-archive/p.parquet": [
+   "normal policy: s3:PutObject healix-lake-prod/silver/appointments/p.parquet": [
     "ALLOW",
     "ALLOW"
    ],
-   "ex02 policy: s3:PutObject healix-lake-prod/gold/weekly_pack/p.parquet": [
-    "ALLOW",
-    "ALLOW"
-   ],
-   "ex02 policy: s3:PutObject healix-lake-prod/landing/appointments/x.csv": [
-    "DENY",
-    "DENY"
-   ],
-   "ex02 policy: s3:PutObject healix-lake-prod/silver/appointments/p.parquet": [
+   "normal policy: s3:PutObject healix-lake-prod/gold/weekly_pack/p.parquet": [
     "ALLOW",
     "ALLOW"
    ],
@@ -1815,157 +2599,87 @@
     "DENY",
     "DENY"
    ],
-   "normal policy: s3:GetObject healix-lake-prod/bronze/appointments/x.csv": [
-    "ALLOW",
-    "ALLOW"
+   "normal policy: s3:PutObject healix-lake-prod/landing/appointments/x.csv": [
+    "DENY",
+    "DENY"
    ],
    "normal policy: s3:GetObject healix-lake-prod/silver-archive/p.parquet": [
     "DENY",
     "DENY"
    ],
-   "normal policy: s3:PutObject healix-lake-prod/gold/weekly_pack/p.parquet": [
+   "ex02 policy: s3:GetObject healix-lake-prod/bronze/appointments/x.csv": [
     "ALLOW",
     "ALLOW"
    ],
-   "normal policy: s3:PutObject healix-lake-prod/landing/appointments/x.csv": [
+   "ex02 policy: s3:PutObject healix-lake-prod/silver/appointments/p.parquet": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "ex02 policy: s3:PutObject healix-lake-prod/gold/weekly_pack/p.parquet": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "ex02 policy: s3:DeleteObject healix-lake-prod/landing/appointments/x.csv": [
     "DENY",
     "DENY"
    ],
-   "normal policy: s3:PutObject healix-lake-prod/silver/appointments/p.parquet": [
+   "ex02 policy: s3:PutObject healix-lake-prod/landing/appointments/x.csv": [
+    "DENY",
+    "DENY"
+   ],
+   "ex02 policy: s3:GetObject healix-lake-prod/silver-archive/p.parquet": [
     "ALLOW",
     "ALLOW"
-   ],
-   "zone URIs": [
-    {
-     "dev": {
-      "bronze": "s3://healix-lake-dev/bronze/",
-      "gold": "s3://healix-lake-dev/gold/",
-      "landing": "s3://healix-lake-dev/landing/",
-      "silver": "s3://healix-lake-dev/silver/"
-     },
-     "prod": {
-      "bronze": "s3://healix-lake-prod/bronze/",
-      "gold": "s3://healix-lake-prod/gold/",
-      "landing": "s3://healix-lake-prod/landing/",
-      "silver": "s3://healix-lake-prod/silver/"
-     }
-    },
-    {
-     "dev": {
-      "bronze": "s3://healix-lake-dev/bronze/",
-      "gold": "s3://healix-lake-dev/gold/",
-      "landing": "s3://healix-lake-dev/landing/",
-      "silver": "s3://healix-lake-dev/silver/"
-     },
-     "prod": {
-      "bronze": "s3://healix-lake-prod/bronze/",
-      "gold": "s3://healix-lake-prod/gold/",
-      "landing": "s3://healix-lake-prod/landing/",
-      "silver": "s3://healix-lake-prod/silver/"
-     }
-    }
-   ]
-  },
-  "2": {
-   "A6 grants equal the needed set": [
-    true,
-    true
-   ],
-   "A6 grants held by svc-healix-weekly": [
-    [
-     [
-      "bronze/appointments/",
-      "list"
-     ],
-     [
-      "bronze/appointments/",
-      "read"
-     ],
-     [
-      "gold/weekly_pack/",
-      "write"
-     ],
-     [
-      "silver/appointments/",
-      "read"
-     ],
-     [
-      "silver/appointments/",
-      "write"
-     ]
-    ],
-    [
-     [
-      "bronze/appointments/",
-      "list"
-     ],
-     [
-      "bronze/appointments/",
-      "read"
-     ],
-     [
-      "gold/weekly_pack/",
-      "write"
-     ],
-     [
-      "silver/appointments/",
-      "read"
-     ],
-     [
-      "silver/appointments/",
-      "write"
-     ]
-    ]
-   ],
-   "ex02 secret scan finds teaching token": [
-    true,
-    true
-   ],
-   "normal policy files contain no token": [
-    false,
-    false
-   ],
-   "requests-denied: svc-healix-weekly delete gold/weekly_pack/": [
-    "DENY (default deny)",
-    "DENY (default deny)"
-   ],
-   "requests-denied: svc-healix-weekly read silver/patients/": [
-    "DENY (default deny)",
-    "DENY (default deny)"
-   ],
-   "requests-denied: svc-healix-weekly write bronze/appointments/": [
-    "DENY (default deny)",
-    "DENY (default deny)"
-   ],
-   "requests-denied: svc-healix-weekly write landing/": [
-    "DENY (zone-rule-landing-immutable)",
-    "DENY (zone-rule-landing-immutable)"
-   ],
-   "requests-normal: svc-healix-weekly list bronze/appointments/": [
-    "ALLOW (weekly-pack-job)",
-    "ALLOW (weekly-pack-job)"
-   ],
-   "requests-normal: svc-healix-weekly read bronze/appointments/": [
-    "ALLOW (weekly-pack-job)",
-    "ALLOW (weekly-pack-job)"
-   ],
-   "requests-normal: svc-healix-weekly read silver/appointments/": [
-    "ALLOW (weekly-pack-job)",
-    "ALLOW (weekly-pack-job)"
-   ],
-   "requests-normal: svc-healix-weekly write gold/weekly_pack/": [
-    "ALLOW (weekly-pack-job)",
-    "ALLOW (weekly-pack-job)"
-   ],
-   "requests-normal: svc-healix-weekly write silver/appointments/": [
-    "ALLOW (weekly-pack-job)",
-    "ALLOW (weekly-pack-job)"
    ]
   },
   "20": {
-   "catalog locations all under the prod bucket": [
-    true,
-    true
+   "normal: parameters the script reads that the job does not pass": [
+    [],
+    []
+   ],
+   "normal: arguments passed that the script does not read": [
+    [],
+    []
+   ],
+   "normal: resolved arguments": [
+    {
+     "--INPUT_PREFIX": "s3://healix-lake-prod/landing/",
+     "--OUTPUT_PREFIX": "s3://healix-lake-prod/gold/",
+     "--WEEK_START": "2026-03-30"
+    },
+    {
+     "--INPUT_PREFIX": "s3://healix-lake-prod/landing/",
+     "--OUTPUT_PREFIX": "s3://healix-lake-prod/gold/",
+     "--WEEK_START": "2026-03-30"
+    }
+   ],
+   "ex02: parameters the script reads that the job does not pass": [
+    [
+     "--INPUT_PREFIX"
+    ],
+    [
+     "--INPUT_PREFIX"
+    ]
+   ],
+   "ex02: arguments passed that the script does not read": [
+    [
+     "--INPUT_PATH"
+    ],
+    [
+     "--INPUT_PATH"
+    ]
+   ],
+   "ex02: resolved arguments": [
+    {
+     "--INPUT_PATH": "s3://healix-lake-prod/landing/",
+     "--OUTPUT_PREFIX": "s3://healix-lake-prod/gold/",
+     "--WEEK_START": "2026-03-30"
+    },
+    {
+     "--INPUT_PATH": "s3://healix-lake-prod/landing/",
+     "--OUTPUT_PREFIX": "s3://healix-lake-prod/gold/",
+     "--WEEK_START": "2026-03-30"
+    }
    ],
    "catalog mapping rows": [
     3,
@@ -2001,83 +2715,19 @@
      ]
     ]
    ],
-   "ex02: arguments passed that the script does not read": [
-    [
-     "--INPUT_PATH"
-    ],
-    [
-     "--INPUT_PATH"
-    ]
-   ],
-   "ex02: parameters the script reads that the job does not pass": [
-    [
-     "--INPUT_PREFIX"
-    ],
-    [
-     "--INPUT_PREFIX"
-    ]
-   ],
-   "ex02: resolved arguments": [
-    {
-     "--INPUT_PATH": "s3://healix-lake-prod/landing/",
-     "--OUTPUT_PREFIX": "s3://healix-lake-prod/gold/",
-     "--WEEK_START": "2026-03-30"
-    },
-    {
-     "--INPUT_PATH": "s3://healix-lake-prod/landing/",
-     "--OUTPUT_PREFIX": "s3://healix-lake-prod/gold/",
-     "--WEEK_START": "2026-03-30"
-    }
-   ],
-   "normal: arguments passed that the script does not read": [
-    [],
-    []
-   ],
-   "normal: parameters the script reads that the job does not pass": [
-    [],
-    []
-   ],
-   "normal: resolved arguments": [
-    {
-     "--INPUT_PREFIX": "s3://healix-lake-prod/landing/",
-     "--OUTPUT_PREFIX": "s3://healix-lake-prod/gold/",
-     "--WEEK_START": "2026-03-30"
-    },
-    {
-     "--INPUT_PREFIX": "s3://healix-lake-prod/landing/",
-     "--OUTPUT_PREFIX": "s3://healix-lake-prod/gold/",
-     "--WEEK_START": "2026-03-30"
-    }
+   "catalog locations all under the prod bucket": [
+    true,
+    true
    ]
   },
   "21": {
-   "Book 1 practice-week reference totals (attended, booked, cancelled, did_not_attend, rescheduled), from silver status counts": [
-    [
-     110,
-     5,
-     14,
-     26,
-     15
-    ],
-    [
-     110,
-     5,
-     14,
-     26,
-     15
-    ]
-   ],
-   "ex02 report reference week differs from reference week": [
-    true,
-    true
-   ],
    "reference identity: week_start": [
     "2026-03-30",
     "2026-03-30"
    ],
-   "report template section count": [
-    7,
-    7
+   "ex02 report reference week differs from reference week": [
+    true,
+    true
    ],
    "report template sections": [
     [
@@ -2098,90 +2748,92 @@
      "security",
      "cost"
     ]
+   ],
+   "report template section count": [
+    7,
+    7
+   ],
+   "Book 1 practice-week reference totals (attended, booked, cancelled, did_not_attend, rescheduled), from silver status counts": [
+    [
+     110,
+     5,
+     14,
+     26,
+     15
+    ],
+    [
+     110,
+     5,
+     14,
+     26,
+     15
+    ]
    ]
   },
   "22": {
    "ADLS zone paths (container-relative) dev / prod": [
     {
      "dev": {
-      "bronze": "dev/bronze/",
-      "gold": "dev/gold/",
       "landing": "dev/landing/",
-      "silver": "dev/silver/"
+      "bronze": "dev/bronze/",
+      "silver": "dev/silver/",
+      "gold": "dev/gold/"
      },
      "prod": {
-      "bronze": "prod/bronze/",
-      "gold": "prod/gold/",
       "landing": "prod/landing/",
-      "silver": "prod/silver/"
+      "bronze": "prod/bronze/",
+      "silver": "prod/silver/",
+      "gold": "prod/gold/"
      }
     },
     {
      "dev": {
-      "bronze": "dev/bronze/",
-      "gold": "dev/gold/",
       "landing": "dev/landing/",
-      "silver": "dev/silver/"
+      "bronze": "dev/bronze/",
+      "silver": "dev/silver/",
+      "gold": "dev/gold/"
      },
      "prod": {
-      "bronze": "prod/bronze/",
-      "gold": "prod/gold/",
       "landing": "prod/landing/",
-      "silver": "prod/silver/"
+      "bronze": "prod/bronze/",
+      "silver": "prod/silver/",
+      "gold": "prod/gold/"
      }
     }
    ],
    "OneLake zone paths": [
     {
-     "bronze": "healix.Lakehouse/Files/bronze/",
-     "gold": "healix.Lakehouse/Files/gold/",
      "landing": "healix.Lakehouse/Files/landing/",
-     "silver": "healix.Lakehouse/Files/silver/"
+     "bronze": "healix.Lakehouse/Files/bronze/",
+     "silver": "healix.Lakehouse/Files/silver/",
+     "gold": "healix.Lakehouse/Files/gold/"
     },
     {
-     "bronze": "healix.Lakehouse/Files/bronze/",
-     "gold": "healix.Lakehouse/Files/gold/",
      "landing": "healix.Lakehouse/Files/landing/",
-     "silver": "healix.Lakehouse/Files/silver/"
+     "bronze": "healix.Lakehouse/Files/bronze/",
+     "silver": "healix.Lakehouse/Files/silver/",
+     "gold": "healix.Lakehouse/Files/gold/"
     }
    ],
-   "ex02: directory ACLs (path, permissions) for mi-healix-weekly-prod": [
-    [
-     [
-      "prod/bronze",
-      "r-x"
-     ],
-     [
-      "prod/gold",
-      "rwx"
-     ],
-     [
-      "prod/landing",
-      "r-x"
-     ],
-     [
-      "prod/silver",
-      "rwx"
-     ]
-    ],
-    [
-     [
-      "prod/bronze",
-      "r-x"
-     ],
-     [
-      "prod/gold",
-      "rwx"
-     ],
-     [
-      "prod/landing",
-      "r-x"
-     ],
-     [
-      "prod/silver",
-      "rwx"
-     ]
-    ]
+   "normal: mi-healix-weekly-prod read lake/prod/bronze/": [
+    "ALLOW",
+    "ALLOW"
+   ],
+   "normal: mi-healix-weekly-dev read lake/prod/bronze/": [
+    "DENY",
+    "DENY"
+   ],
+   "normal: mi-healix-weekly-prod delete lake/prod/landing/": [
+    "DENY",
+    "DENY"
+   ],
+   "normal: role assignment scopes below container level": [
+    [],
+    []
+   ],
+   "ex02: mi-healix-weekly-prod read lake/prod/bronze/": [
+    "ALLOW",
+    "ALLOW"
    ],
    "ex02: mi-healix-weekly-dev read lake/prod/bronze/": [
     "ALLOW",
@@ -2190,10 +2842,6 @@
    "ex02: mi-healix-weekly-prod delete lake/prod/landing/": [
     "DENY",
     "DENY"
-   ],
-   "ex02: mi-healix-weekly-prod read lake/prod/bronze/": [
-    "ALLOW",
-    "ALLOW"
    ],
    "ex02: role assignment scopes below container level": [
     [],
@@ -2237,24 +2885,62 @@
      ]
     ]
    ],
-   "normal: mi-healix-weekly-dev read lake/prod/bronze/": [
-    "DENY",
-    "DENY"
-   ],
-   "normal: mi-healix-weekly-prod delete lake/prod/landing/": [
-    "DENY",
-    "DENY"
-   ],
-   "normal: mi-healix-weekly-prod read lake/prod/bronze/": [
-    "ALLOW",
-    "ALLOW"
-   ],
-   "normal: role assignment scopes below container level": [
-    [],
-    []
+   "ex02: directory ACLs (path, permissions) for mi-healix-weekly-prod": [
+    [
+     [
+      "prod/bronze",
+      "r-x"
+     ],
+     [
+      "prod/gold",
+      "rwx"
+     ],
+     [
+      "prod/landing",
+      "r-x"
+     ],
+     [
+      "prod/silver",
+      "rwx"
+     ]
+    ],
+    [
+     [
+      "prod/bronze",
+      "r-x"
+     ],
+     [
+      "prod/gold",
+      "rwx"
+     ],
+     [
+      "prod/landing",
+      "r-x"
+     ],
+     [
+      "prod/silver",
+      "rwx"
+     ]
+    ]
    ]
   },
   "23": {
+   "synapse and fabric input paths equal": [
+    true,
+    true
+   ],
+   "synapse and fabric output paths equal": [
+    true,
+    true
+   ],
+   "synapse and fabric parameter lists equal": [
+    true,
+    true
+   ],
+   "ex02 fabric input differs from normal fabric input": [
+    true,
+    true
+   ],
    "ex02 fabric default lakehouse differs": [
     true,
     true
@@ -2268,41 +2954,9 @@
      "Files/landing-archive/",
      "healix-other"
     ]
-   ],
-   "ex02 fabric input differs from normal fabric input": [
-    true,
-    true
-   ],
-   "synapse and fabric input paths equal": [
-    true,
-    true
-   ],
-   "synapse and fabric output paths equal": [
-    true,
-    true
-   ],
-   "synapse and fabric parameter lists equal": [
-    true,
-    true
    ]
   },
   "24": {
-   "ex02 note: facts marked not cited": [
-    [
-     "X9"
-    ],
-    [
-     "X9"
-    ]
-   ],
-   "ex02 note: facts without a source in the source list": [
-    [
-     "X9"
-    ],
-    [
-     "X9"
-    ]
-   ],
    "normal note: facts / facts without a source in the source list": [
     [
      2,
@@ -2321,6 +2975,22 @@
     [
      "S1",
      "S2"
+    ]
+   ],
+   "ex02 note: facts without a source in the source list": [
+    [
+     "X9"
+    ],
+    [
+     "X9"
+    ]
+   ],
+   "ex02 note: facts marked not cited": [
+    [
+     "X9"
+    ],
+    [
+     "X9"
     ]
    ],
    "note facts whose text matches the source list": [
@@ -2343,21 +3013,39 @@
    ]
   },
   "25": {
+   "zone URIs": [
+    {
+     "dev": {
+      "landing": "gs://healix-lake-dev/landing/",
+      "bronze": "gs://healix-lake-dev/bronze/",
+      "silver": "gs://healix-lake-dev/silver/",
+      "gold": "gs://healix-lake-dev/gold/"
+     },
+     "prod": {
+      "landing": "gs://healix-lake-prod/landing/",
+      "bronze": "gs://healix-lake-prod/bronze/",
+      "silver": "gs://healix-lake-prod/silver/",
+      "gold": "gs://healix-lake-prod/gold/"
+     }
+    },
+    {
+     "dev": {
+      "landing": "gs://healix-lake-dev/landing/",
+      "bronze": "gs://healix-lake-dev/bronze/",
+      "silver": "gs://healix-lake-dev/silver/",
+      "gold": "gs://healix-lake-dev/gold/"
+     },
+     "prod": {
+      "landing": "gs://healix-lake-prod/landing/",
+      "bronze": "gs://healix-lake-prod/bronze/",
+      "silver": "gs://healix-lake-prod/silver/",
+      "gold": "gs://healix-lake-prod/gold/"
+     }
+    }
+   ],
    "dev and prod use different buckets": [
     true,
     true
-   ],
-   "ex02 repository contains a service-account key file with a private key": [
-    true,
-    true
-   ],
-   "normal repository job config contains no key": [
-    false,
-    false
-   ],
-   "request delete gs://healix-lake-prod/bronze/x.csv": [
-    "DENY",
-    "DENY"
    ],
    "request read gs://healix-lake-prod/bronze/x.csv": [
     "ALLOW",
@@ -2371,41 +3059,37 @@
     "DENY",
     "DENY"
    ],
-   "zone URIs": [
-    {
-     "dev": {
-      "bronze": "gs://healix-lake-dev/bronze/",
-      "gold": "gs://healix-lake-dev/gold/",
-      "landing": "gs://healix-lake-dev/landing/",
-      "silver": "gs://healix-lake-dev/silver/"
-     },
-     "prod": {
-      "bronze": "gs://healix-lake-prod/bronze/",
-      "gold": "gs://healix-lake-prod/gold/",
-      "landing": "gs://healix-lake-prod/landing/",
-      "silver": "gs://healix-lake-prod/silver/"
-     }
-    },
-    {
-     "dev": {
-      "bronze": "gs://healix-lake-dev/bronze/",
-      "gold": "gs://healix-lake-dev/gold/",
-      "landing": "gs://healix-lake-dev/landing/",
-      "silver": "gs://healix-lake-dev/silver/"
-     },
-     "prod": {
-      "bronze": "gs://healix-lake-prod/bronze/",
-      "gold": "gs://healix-lake-prod/gold/",
-      "landing": "gs://healix-lake-prod/landing/",
-      "silver": "gs://healix-lake-prod/silver/"
-     }
-    }
+   "request delete gs://healix-lake-prod/bronze/x.csv": [
+    "DENY",
+    "DENY"
+   ],
+   "ex02 repository contains a service-account key file with a private key": [
+    true,
+    true
+   ],
+   "normal repository job config contains no key": [
+    false,
+    false
    ]
   },
   "26": {
-   "ex02 cluster timezone differs from UTC": [
-    true,
-    true
+   "settings that differ: serverless vs cluster": [
+    [
+     "cluster_size",
+     "run_type"
+    ],
+    [
+     "cluster_size",
+     "run_type"
+    ]
+   ],
+   "settings that differ: cluster vs ex02 cluster": [
+    [
+     "session_timezone"
+    ],
+    [
+     "session_timezone"
+    ]
    ],
    "session timezone serverless / cluster / ex02": [
     [
@@ -2419,29 +3103,25 @@
      "Australia/Sydney"
     ]
    ],
-   "settings that differ: cluster vs ex02 cluster": [
-    [
-     "session_timezone"
-    ],
-    [
-     "session_timezone"
-    ]
-   ],
-   "settings that differ: serverless vs cluster": [
-    [
-     "cluster_size",
-     "run_type"
-    ],
-    [
-     "cluster_size",
-     "run_type"
-    ]
+   "ex02 cluster timezone differs from UTC": [
+    true,
+    true
    ]
   },
   "27": {
-   "by-key reconciliation: matching rows": [
-    2,
-    2
+   "pack total attended / warehouse total attended": [
+    [
+     110,
+     110
+    ],
+    [
+     110,
+     110
+    ]
+   ],
+   "totals-only reconciliation finds a difference": [
+    false,
+    false
    ],
    "by-key reconciliation: mismatched rows (clinic, week, pack, warehouse)": [
     [
@@ -2473,38 +3153,40 @@
      ]
     ]
    ],
-   "ex02 method": [
-    "totals only",
-    "totals only"
+   "by-key reconciliation: matching rows": [
+    2,
+    2
    ],
    "keys only in one side": [
     [],
     []
    ],
-   "pack total attended / warehouse total attended": [
-    [
-     110,
-     110
-    ],
-    [
-     110,
-     110
-    ]
-   ],
-   "totals-only reconciliation finds a difference": [
-    false,
-    false
+   "ex02 method": [
+    "totals only",
+    "totals only"
    ]
   },
   "28": {
-   "ex02 outputs edited by hand and cause left in place": [
+   "run log events": [
+    4,
+    4
+   ],
+   "run log shows input rows read = 0": [
+    true,
+    true
+   ],
+   "run log final status": [
+    "success",
+    "success"
+   ],
+   "incident: run status / cause": [
     [
-     true,
-     true
+     "success",
+     "input path pointed at an empty folder"
     ],
     [
-     true,
-     true
+     "success",
+     "input path pointed at an empty folder"
     ]
    ],
    "incident evidence items": [
@@ -2517,16 +3199,6 @@
      "run log",
      "input listing",
      "output listing"
-    ]
-   ],
-   "incident: run status / cause": [
-    [
-     "success",
-     "input path pointed at an empty folder"
-    ],
-    [
-     "success",
-     "input path pointed at an empty folder"
     ]
    ],
    "record template sections / count": [
@@ -2559,988 +3231,1226 @@
      9
     ]
    ],
-   "run log events": [
-    4,
-    4
+   "ex02 outputs edited by hand and cause left in place": [
+    [
+     true,
+     true
+    ],
+    [
+     true,
+     true
+    ]
    ],
-   "run log final status": [
-    "success",
-    "success"
+   "lifecycle stages": [
+    7,
+    7
    ],
-   "run log shows input rows read = 0": [
-    true,
-    true
+   "acceptance criteria": [
+    12,
+    12
+   ],
+   "post-incident report questions": [
+    7,
+    7
    ]
   },
   "29": {
-   "Book 1 extract header": [
-    [
-     "appointment_id",
-     "patient_id",
-     "facility_code",
-     "scheduled_start_utc",
-     "status",
-     "source_sequence",
-     "extracted_at_utc"
-    ],
-    [
-     "appointment_id",
-     "patient_id",
-     "facility_code",
-     "scheduled_start_utc",
-     "status",
-     "source_sequence",
-     "extracted_at_utc"
-    ]
-   ],
-   "F1 header": [
-    [
-     "appointment_id",
-     "patient_id",
-     "facility_code",
-     "scheduled_start_utc",
-     "status",
-     "source_sequence"
-    ],
-    [
-     "appointment_id",
-     "patient_id",
-     "facility_code",
-     "scheduled_start_utc",
-     "status",
-     "source_sequence"
-    ]
-   ],
-   "F1 header differs from Book 1 extract header: missing / extra": [
-    [
-     [
-      "extracted_at_utc"
-     ],
-     []
-    ],
-    [
-     [
-      "extracted_at_utc"
-     ],
-     []
-    ]
-   ],
-   "F2 duplicated keys": [
-    [
-     [
-      "A12-002",
-      "202"
-     ]
-    ],
-    [
-     [
-      "A12-002",
-      "202"
-     ]
-    ]
-   ],
-   "F2 rows / distinct (appointment_id, seq)": [
-    [
-     3,
-     2
-    ],
-    [
-     3,
-     2
-    ]
-   ],
-   "F3 job needs list on bronze (Chapter 2 normal request)": [
-    [
-     "bronze/appointments/",
-     "list"
-    ],
-    [
-     "bronze/appointments/",
-     "list"
-    ]
-   ],
-   "F3 remaining grants": [
-    [
-     [
-      "bronze/appointments/",
-      "read"
-     ],
-     [
-      "gold/weekly_pack/",
-      "write"
-     ],
-     [
-      "silver/appointments/",
-      "write"
-     ]
-    ],
-    [
-     [
-      "bronze/appointments/",
-      "read"
-     ],
-     [
-      "gold/weekly_pack/",
-      "write"
-     ],
-     [
-      "silver/appointments/",
-      "write"
-     ]
-    ]
-   ],
-   "F3 removed grant absent from remaining grants": [
+   "F1 part-1: header equals the contract": [
     true,
     true
    ],
-   "F4 target / catalog, catalog matches target": [
+   "F1 part-2: contract columns that are missing": [
     [
-     "prod",
-     "healix_dev",
-     false
+     "status"
     ],
     [
-     "prod",
-     "healix_dev",
-     false
+     "status"
     ]
    ],
-   "expected diagnoses (fixture's own labels)": [
-    {
-     "F1": "schema change in extract",
-     "F2": "duplicate change records",
-     "F3": "permission removed",
-     "F4": "prod target points at dev"
-    },
-    {
-     "F1": "schema change in extract",
-     "F2": "duplicate change records",
-     "F3": "permission removed",
-     "F4": "prod target points at dev"
-    }
-   ]
-  },
-  "3": {
-   "N0 manifest valid": [
+   "F1 part-2: columns that the contract does not have": [
+    [
+     "appointment_status",
+     "booking_channel"
+    ],
+    [
+     "appointment_status",
+     "booking_channel"
+    ]
+   ],
+   "F1 part-2: rows / rows whose sequence is not a whole number": [
+    [
+     17,
+     17
+    ],
+    [
+     17,
+     17
+    ]
+   ],
+   "F1 recovery: rows from part-1 / mapped from part-2 / held in quarantine": [
+    [
+     17,
+     15,
+     2
+    ],
+    [
+     17,
+     15,
+     2
+    ]
+   ],
+   "F1 rows in quarantine": [
+    [
+     "A34-0040",
+     "A34-0043"
+    ],
+    [
+     "A34-0040",
+     "A34-0043"
+    ]
+   ],
+   "F1 recovered extract: SHA-256": [
+    "4cfd32028047345be871cb3717f45a364c0cb569cf6f4182f7fc0609be987340",
+    "4cfd32028047345be871cb3717f45a364c0cb569cf6f4182f7fc0609be987340"
+   ],
+   "F1 recovered extract equals the reference extract of Book 1": [
     true,
     true
    ],
-   "N1 blocked run-time dependencies (normal)": [
+   "F1 week: scheduled / attended after the failed night": [
+    [
+     170,
+     102
+    ],
+    [
+     170,
+     102
+    ]
+   ],
+   "F1 week: scheduled / attended with two rows in quarantine": [
+    [
+     170,
+     109
+    ],
+    [
+     170,
+     109
+    ]
+   ],
+   "F1 week: scheduled / attended after the resend": [
+    [
+     170,
+     110
+    ],
+    [
+     170,
+     110
+    ]
+   ],
+   "F2 events delivered / distinct event_id": [
+    [
+     13,
+     10
+    ],
+    [
+     13,
+     10
+    ]
+   ],
+   "F2 event_id delivered more than once": [
+    [
+     "C-9001",
+     "C-9002",
+     "C-9003"
+    ],
+    [
+     "C-9001",
+     "C-9002",
+     "C-9003"
+    ]
+   ],
+   "F2 changes that arrived after a newer one": [
+    [
+     "C-9004",
+     "C-9006",
+     "C-9008"
+    ],
+    [
+     "C-9004",
+     "C-9006",
+     "C-9008"
+    ]
+   ],
+   "F2 appointments with more than one genuine change": [
+    [
+     "A12-002",
+     "A12-003",
+     "A12-005",
+     "A12-013"
+    ],
+    [
+     "A12-002",
+     "A12-003",
+     "A12-005",
+     "A12-013"
+    ]
+   ],
+   "F2 table when changes are applied in arrival order": [
+    [
+     [
+      "A12-001",
+      "booked"
+     ],
+     [
+      "A12-002",
+      "attended"
+     ],
+     [
+      "A12-003",
+      "attended"
+     ],
+     [
+      "A12-004",
+      "booked"
+     ],
+     [
+      "A12-005",
+      "rescheduled"
+     ],
+     [
+      "A12-006",
+      "booked"
+     ],
+     [
+      "A12-013",
+      "booked"
+     ],
+     [
+      "A12-014",
+      "booked"
+     ]
+    ],
+    [
+     [
+      "A12-001",
+      "booked"
+     ],
+     [
+      "A12-002",
+      "attended"
+     ],
+     [
+      "A12-003",
+      "attended"
+     ],
+     [
+      "A12-004",
+      "booked"
+     ],
+     [
+      "A12-005",
+      "rescheduled"
+     ],
+     [
+      "A12-006",
+      "booked"
+     ],
+     [
+      "A12-013",
+      "booked"
+     ],
+     [
+      "A12-014",
+      "booked"
+     ]
+    ]
+   ],
+   "F2 table after the ordered apply: id, clinic, status, last sequence, deleted": [
+    [
+     [
+      "A12-001",
+      "HX-BLK",
+      "booked",
+      201,
+      false
+     ],
+     [
+      "A12-002",
+      "HX-CBD",
+      "attended",
+      215,
+      false
+     ],
+     [
+      "A12-003",
+      "HX-PAR",
+      "booked",
+      221,
+      true
+     ],
+     [
+      "A12-004",
+      "HX-BNE",
+      "booked",
+      195,
+      false
+     ],
+     [
+      "A12-005",
+      "HX-BNE",
+      "cancelled",
+      219,
+      false
+     ],
+     [
+      "A12-006",
+      "HX-CBD",
+      "attended",
+      230,
+      false
+     ],
+     [
+      "A12-013",
+      "HX-BLK",
+      "attended",
+      224,
+      false
+     ],
+     [
+      "A12-014",
+      "HX-PAR",
+      "booked",
+      226,
+      false
+     ]
+    ],
+    [
+     [
+      "A12-001",
+      "HX-BLK",
+      "booked",
+      201,
+      false
+     ],
+     [
+      "A12-002",
+      "HX-CBD",
+      "attended",
+      215,
+      false
+     ],
+     [
+      "A12-003",
+      "HX-PAR",
+      "booked",
+      221,
+      true
+     ],
+     [
+      "A12-004",
+      "HX-BNE",
+      "booked",
+      195,
+      false
+     ],
+     [
+      "A12-005",
+      "HX-BNE",
+      "cancelled",
+      219,
+      false
+     ],
+     [
+      "A12-006",
+      "HX-CBD",
+      "attended",
+      230,
+      false
+     ],
+     [
+      "A12-013",
+      "HX-BLK",
+      "attended",
+      224,
+      false
+     ],
+     [
+      "A12-014",
+      "HX-PAR",
+      "booked",
+      226,
+      false
+     ]
+    ]
+   ],
+   "F2 replay of the same batch changes nothing": [
+    true,
+    true
+   ],
+   "F2 contradiction file: one sequence with two different contents": [
+    true,
+    true
+   ],
+   "F3 required but not granted": [
+    [
+     [
+      "healix_prod.gold.files",
+      "WRITE VOLUME"
+     ]
+    ],
+    [
+     [
+      "healix_prod.gold.files",
+      "WRITE VOLUME"
+     ]
+    ]
+   ],
+   "F3 forbidden privileges that the identity holds": [
     [],
     []
    ],
-   "deployment-phase dependencies not on allow-list (allowed at deployment)": [
+   "F3 completed stages / failed stage": [
     [
-     "packages.example.invalid"
+     [
+      "sign-in",
+      "extract",
+      "silver"
+     ],
+     [
+      "publish"
+     ]
     ],
     [
-     "packages.example.invalid"
+     [
+      "sign-in",
+      "extract",
+      "silver"
+     ],
+     [
+      "publish"
+     ]
     ]
    ],
-   "ex02 blocked start-up download sources": [
+   "F3 change that touched the identity": [
     [
-     "packages.example.invalid"
+     [
+      "SEC-118",
+      "REVOKE",
+      "WRITE VOLUME"
+     ]
     ],
     [
-     "packages.example.invalid"
+     [
+      "SEC-118",
+      "REVOKE",
+      "WRITE VOLUME"
+     ]
     ]
+   ],
+   "F4 catalog in the prod target / catalog after the runner's environment": [
+    [
+     "healix_prod",
+     "healix_dev"
+    ],
+    [
+     "healix_prod",
+     "healix_dev"
+    ]
+   ],
+   "F4 dev tables written by the prod identity: table, version, rows": [
+    [
+     [
+      "healix_dev.gold.clinic_week",
+      58,
+      4
+     ],
+     [
+      "healix_dev.gold.weekly_summary",
+      57,
+      140
+     ],
+     [
+      "healix_dev.silver.appointments",
+      81,
+      171
+     ]
+    ],
+    [
+     [
+      "healix_dev.gold.clinic_week",
+      58,
+      4
+     ],
+     [
+      "healix_dev.gold.weekly_summary",
+      57,
+      140
+     ],
+     [
+      "healix_dev.silver.appointments",
+      81,
+      171
+     ]
+    ]
+   ],
+   "F4 newest prod write": [
+    "2026-03-30T06:06:00Z",
+    "2026-03-30T06:06:00Z"
+   ],
+   "F4 dev tables with later valid writes (no plain restore)": [
+    [
+     "healix_dev.silver.appointments"
+    ],
+    [
+     "healix_dev.silver.appointments"
+    ]
+   ],
+   "F4 people who read contaminated dev tables": [
+    [
+     "contractor-07",
+     "dev-arun"
+    ],
+    [
+     "contractor-07",
+     "dev-arun"
+    ]
+   ],
+   "lab b2-ch29, full pack: pack": [
+    "pack-1530d1fc922d",
+    "pack-1530d1fc922d"
+   ],
+   "lab b2-ch29, full pack: manifest_sha256": [
+    "1530d1fc922d5f1ee2e11d981394418292486819d9a49bcc8c3e95c810a6ed65",
+    "1530d1fc922d5f1ee2e11d981394418292486819d9a49bcc8c3e95c810a6ed65"
+   ],
+   "lab b2-ch29, full pack: counts": [
+    {
+     "appointments": 170,
+     "duplicates": 40,
+     "lines": 382,
+     "outside_week": 1,
+     "quarantined": {
+      "columns": 1,
+      "id": 1,
+      "facility": 1,
+      "timestamp": 1,
+      "status": 1,
+      "sequence": 1
+     },
+     "superseded": 165
+    },
+    {
+     "appointments": 170,
+     "lines": 382,
+     "duplicates": 40,
+     "outside_week": 1,
+     "superseded": 165,
+     "quarantined": {
+      "columns": 1,
+      "id": 1,
+      "facility": 1,
+      "timestamp": 1,
+      "status": 1,
+      "sequence": 1
+     }
+    }
+   ],
+   "lab b2-ch29, full pack: attended": [
+    110,
+    110
+   ],
+   "lab b2-ch29, early pack, without extract-2026-04-05.csv: pack": [
+    "pack-db87dae171f9",
+    "pack-db87dae171f9"
+   ],
+   "lab b2-ch29, early pack, without extract-2026-04-05.csv: manifest_sha256": [
+    "db87dae171f96eb33055c2307221c0e38308e9b7812d2c2459a3e6ada0c4ff38",
+    "db87dae171f96eb33055c2307221c0e38308e9b7812d2c2459a3e6ada0c4ff38"
+   ],
+   "lab b2-ch29, early pack, without extract-2026-04-05.csv: counts": [
+    {
+     "appointments": 170,
+     "duplicates": 34,
+     "lines": 360,
+     "outside_week": 0,
+     "quarantined": {
+      "columns": 1,
+      "id": 1,
+      "facility": 1,
+      "timestamp": 1,
+      "status": 1,
+      "sequence": 0
+     },
+     "superseded": 151
+    },
+    {
+     "appointments": 170,
+     "lines": 360,
+     "duplicates": 34,
+     "outside_week": 0,
+     "superseded": 151,
+     "quarantined": {
+      "columns": 1,
+      "id": 1,
+      "facility": 1,
+      "timestamp": 1,
+      "status": 1,
+      "sequence": 0
+     }
+    }
+   ],
+   "lab b2-ch29, early pack, without extract-2026-04-05.csv: attended": [
+    98,
+    98
    ]
   },
   "30": {
-   "F5 events arriving after the pack was built": [
+   "F5 late events of the week inside the watermark delay": [
     [
-     "E102",
-     "E103"
+     "E220",
+     "E221",
+     "E223"
     ],
     [
-     "E102",
-     "E103"
+     "E220",
+     "E221",
+     "E223"
     ]
    ],
-   "F5 events arriving before the pack was built": [
+   "F5 late events of the week beyond the watermark delay": [
     [
-     "E101"
+     "E224",
+     "E225",
+     "E226"
     ],
     [
-     "E101"
+     "E224",
+     "E225",
+     "E226"
     ]
    ],
-   "F6 checkpoint state": [
-    "missing",
-    "missing"
-   ],
-   "F7 overlapping run pairs": [
+   "F5 late events outside the reported week": [
     [
-     [
-      "A",
-      "B"
-     ]
+     "E222"
     ],
     [
-     [
-      "A",
-      "B"
-     ]
+     "E222"
     ]
    ],
-   "F8 leftover staging entries": [
+   "F5 events delivered twice": [
     [
-     "staging/run-003/part-1",
-     "staging/run-003/part-2"
+     "E210",
+     "E225"
     ],
     [
-     "staging/run-003/part-1",
-     "staging/run-003/part-2"
+     "E210",
+     "E225"
     ]
    ],
-   "expected diagnoses (fixture's own labels)": [
-    {
-     "F5": "late events",
-     "F6": "checkpoint lost or corrupted",
-     "F7": "overlapping runs",
-     "F8": "leftover staging data"
-    },
-    {
-     "F5": "late events",
-     "F6": "checkpoint lost or corrupted",
-     "F7": "overlapping runs",
-     "F8": "leftover staging data"
-    }
-   ]
-  },
-  "4": {
-   "Book 1 healix-pipeline file README.md sha256": [
-    "8de455d01a285eb4ac3e0795c665e2596f4b4dfb296e48efc070503ddda7a10d",
-    "8de455d01a285eb4ac3e0795c665e2596f4b4dfb296e48efc070503ddda7a10d"
-   ],
-   "Book 1 healix-pipeline file conf/dev.toml sha256": [
-    "68df6a2e7cc7403a341f0dd08ab4060a3aabe002f53439326d64f21138f92920",
-    "68df6a2e7cc7403a341f0dd08ab4060a3aabe002f53439326d64f21138f92920"
-   ],
-   "Book 1 healix-pipeline file conf/empty.toml sha256": [
-    "ee46898bafe059c8d10dc2214c3f6632615f7c506fc01973ffb3b4b1739a8821",
-    "ee46898bafe059c8d10dc2214c3f6632615f7c506fc01973ffb3b4b1739a8821"
-   ],
-   "Book 1 healix-pipeline file conf/mutation.toml sha256": [
-    "ca6af910a450078ba74fca04ee25c9e5045d19bdd61288e6f7d6ea5599ac844b",
-    "ca6af910a450078ba74fca04ee25c9e5045d19bdd61288e6f7d6ea5599ac844b"
-   ],
-   "Book 1 healix-pipeline file conf/test.toml sha256": [
-    "659ce647c553757ff5c55cc44b0c7517d1f8577e2d7607dff3075848ec69a44c",
-    "659ce647c553757ff5c55cc44b0c7517d1f8577e2d7607dff3075848ec69a44c"
-   ],
-   "Book 1 healix-pipeline file pyproject.toml sha256": [
-    "c91dd1e6f9320ec818089f532a68bd77801730efe1525017af66e12f45fa283a",
-    "c91dd1e6f9320ec818089f532a68bd77801730efe1525017af66e12f45fa283a"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/__init__.py sha256": [
-    "ce5a7fb6a5304a4c262956d1c52ba260fefeb81abce198946047249f07104974",
-    "ce5a7fb6a5304a4c262956d1c52ba260fefeb81abce198946047249f07104974"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/__main__.py sha256": [
-    "a3af1e071618671fb984e962346737c765e995c84c99ed75d1735f7f4a39f7fd",
-    "a3af1e071618671fb984e962346737c765e995c84c99ed75d1735f7f4a39f7fd"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/cli.py sha256": [
-    "1aa9accadfe143a6e60d18b0b1e777c100ce68a718723f7561ea72596fbf1d74",
-    "1aa9accadfe143a6e60d18b0b1e777c100ce68a718723f7561ea72596fbf1d74"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/config.py sha256": [
-    "452846cf65b99feb5963916627a75509c06685d0520208fa85da4250258795cc",
-    "452846cf65b99feb5963916627a75509c06685d0520208fa85da4250258795cc"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/contract.py sha256": [
-    "d2873e40043d36ba2c139a59db4b60645e4ba485f68e829404b6489227b8f9bd",
-    "d2873e40043d36ba2c139a59db4b60645e4ba485f68e829404b6489227b8f9bd"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/defaults.toml sha256": [
-    "351bfb9f4bdf827ac78c3733d7a393af5b99882a7b43a7c80f685fc396daaac6",
-    "351bfb9f4bdf827ac78c3733d7a393af5b99882a7b43a7c80f685fc396daaac6"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/jobs/__init__.py sha256": [
-    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/jobs/hourly.py sha256": [
-    "7d79065776119413eb37dbd0bbcc2a6978f9ef0156bada2b2d430f314c6aa705",
-    "7d79065776119413eb37dbd0bbcc2a6978f9ef0156bada2b2d430f314c6aa705"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/manifest.py sha256": [
-    "3f481f1d17e10b2eb566be735a5900b818f2ef114b3f31a9dbfc3c8cb35249af",
-    "3f481f1d17e10b2eb566be735a5900b818f2ef114b3f31a9dbfc3c8cb35249af"
-   ],
-   "Book 1 healix-pipeline file src/healix_pipeline/transforms.py sha256": [
-    "e180eb7acd14768c58a97a2ab69597ff9ff6eb67c68c160e3c39a4ff30d16d1a",
-    "e180eb7acd14768c58a97a2ab69597ff9ff6eb67c68c160e3c39a4ff30d16d1a"
-   ],
-   "ex02 unpinned dependency differs": [
-    true,
-    true
-   ],
-   "pins": [
-    {
-     "delta-spark": "4.3.1",
-     "pyspark": "4.1.1"
-    },
-    {
-     "delta-spark": "4.3.1",
-     "pyspark": "4.1.1"
-    }
-   ]
-  },
-  "5": {
-   "silver.appointments contents: rows": [
-    170,
-    170
-   ],
-   "silver.appointments rows by clinic": [
+   "F5 attended as published": [
     [
      [
       "HX-BLK",
-      42
-     ],
-     [
-      "HX-BNE",
-      43
-     ],
-     [
-      "HX-CBD",
-      43
-     ],
-     [
-      "HX-PAR",
-      42
-     ]
-    ],
-    [
-     [
-      "HX-BLK",
-      42
-     ],
-     [
-      "HX-BNE",
-      43
-     ],
-     [
-      "HX-CBD",
-      43
-     ],
-     [
-      "HX-PAR",
-      42
-     ]
-    ]
-   ],
-   "silver.appointments rows by status": [
-    [
-     [
-      "attended",
-      110
-     ],
-     [
-      "booked",
       5
      ],
      [
-      "cancelled",
-      14
+      "HX-BNE",
+      2
      ],
      [
-      "did_not_attend",
-      26
-     ],
-     [
-      "rescheduled",
-      15
-     ]
-    ],
-    [
-     [
-      "attended",
-      110
-     ],
-     [
-      "booked",
+      "HX-CBD",
       5
      ],
      [
-      "cancelled",
-      14
-     ],
-     [
-      "did_not_attend",
-      26
-     ],
-     [
-      "rescheduled",
-      15
-     ]
-    ]
-   ]
-  },
-  "6": {
-   "ex02 publish writes mode / fails first attempt": [
-    [
-     "append",
-     true
-    ],
-    [
-     "append",
-     true
-    ]
-   ],
-   "normal run: log (task, attempt, state)": [
-    [
-     [
-      "ingest",
-      1,
-      "success"
-     ],
-     [
-      "validate",
-      1,
-      "success"
-     ],
-     [
-      "transform",
-      1,
-      "success"
-     ],
-     [
-      "publish",
-      1,
-      "success"
+      "HX-PAR",
+      4
      ]
     ],
     [
      [
-      "ingest",
-      1,
-      "success"
+      "HX-BLK",
+      5
      ],
      [
-      "validate",
-      1,
-      "success"
+      "HX-BNE",
+      2
      ],
      [
-      "transform",
-      1,
-      "success"
+      "HX-CBD",
+      5
      ],
      [
-      "publish",
-      1,
-      "success"
+      "HX-PAR",
+      4
      ]
     ]
    ],
-   "normal run: task states": [
-    {
-     "ingest": "success",
-     "publish": "success",
-     "transform": "success",
-     "validate": "success"
-    },
-    {
-     "ingest": "success",
-     "publish": "success",
-     "transform": "success",
-     "validate": "success"
-    }
-   ],
-   "task order (dependencies respected)": [
-    [
-     "ingest",
-     "validate",
-     "transform",
-     "publish"
-    ],
-    [
-     "ingest",
-     "validate",
-     "transform",
-     "publish"
-    ]
-   ],
-   "transform fails first attempt then retry: log": [
-    [
-     [
-      "ingest",
-      1,
-      "success"
-     ],
-     [
-      "validate",
-      1,
-      "success"
-     ],
-     [
-      "transform",
-      1,
-      "failed"
-     ],
-     [
-      "transform",
-      2,
-      "success"
-     ],
-     [
-      "publish",
-      1,
-      "success"
-     ]
-    ],
-    [
-     [
-      "ingest",
-      1,
-      "success"
-     ],
-     [
-      "validate",
-      1,
-      "success"
-     ],
-     [
-      "transform",
-      1,
-      "failed"
-     ],
-     [
-      "transform",
-      2,
-      "success"
-     ],
-     [
-      "publish",
-      1,
-      "success"
-     ]
-    ]
-   ],
-   "validate fails (0 retries): states of later tasks": [
-    {
-     "ingest": "success",
-     "publish": "skipped",
-     "transform": "skipped",
-     "validate": "failed"
-    },
-    {
-     "ingest": "success",
-     "publish": "skipped",
-     "transform": "skipped",
-     "validate": "failed"
-    }
-   ],
-   "validate fails: log": [
-    [
-     [
-      "ingest",
-      1,
-      "success"
-     ],
-     [
-      "validate",
-      1,
-      "failed"
-     ],
-     [
-      "transform",
-      0,
-      "skipped"
-     ],
-     [
-      "publish",
-      0,
-      "skipped"
-     ]
-    ],
-    [
-     [
-      "ingest",
-      1,
-      "success"
-     ],
-     [
-      "validate",
-      1,
-      "failed"
-     ],
-     [
-      "transform",
-      0,
-      "skipped"
-     ],
-     [
-      "publish",
-      0,
-      "skipped"
-     ]
-    ]
-   ]
-  },
-  "7": {
-   "ex02 cleanup reports": [
-    "success",
-    "success"
-   ],
-   "ex02 leftovers after cleanup that reports success": [
-    [
-     "staging/run-001/",
-     "staging/run-002/"
-    ],
-    [
-     "staging/run-001/",
-     "staging/run-002/"
-    ]
-   ],
-   "leftovers after correct cleanup (keep=no removed)": [
-    [],
-    []
-   ],
-   "resources in lab list": [
-    8,
-    8
-   ],
-   "to keep (keep=yes)": [
-    [
-     "bronze/",
-     "gold/",
-     "healix_gold.weekly_pack",
-     "landing/",
-     "silver/"
-    ],
-    [
-     "bronze/",
-     "gold/",
-     "healix_gold.weekly_pack",
-     "landing/",
-     "silver/"
-    ]
-   ],
-   "to remove (keep=no)": [
-    [
-     "compute-interactive",
-     "staging/run-001/",
-     "staging/run-002/"
-    ],
-    [
-     "compute-interactive",
-     "staging/run-001/",
-     "staging/run-002/"
-    ]
-   ]
-  },
-  "8": {
-   "Book 1 laptop config keys": [
-    [
-     "input_dir",
-     "output_dir",
-     "week_start"
-    ],
-    [
-     "input_dir",
-     "output_dir",
-     "week_start"
-    ]
-   ],
-   "dev config keys": [
-    [
-     "bronze",
-     "gold",
-     "lake_root",
-     "landing",
-     "silver",
-     "week_start"
-    ],
-    [
-     "bronze",
-     "gold",
-     "lake_root",
-     "landing",
-     "silver",
-     "week_start"
-    ]
-   ],
-   "ex02 dev config keys not in the normal dev config (laptop paths)": [
-    [
-     "input_dir"
-    ],
-    [
-     "input_dir"
-    ]
-   ],
-   "ex02 laptop path present": [
+   "F5 published report equals the events known at the cut-off": [
     true,
     true
    ],
-   "keys that differ between dev and prod": [
-    [
-     "lake_root"
-    ],
-    [
-     "lake_root"
-    ]
-   ],
-   "lake_root dev / prod": [
-    [
-     "output/b2-ch08/dev/lake",
-     "output/b2-ch08/prod/lake"
-    ],
-    [
-     "output/b2-ch08/dev/lake",
-     "output/b2-ch08/prod/lake"
-    ]
-   ],
-   "resolved dev paths (lake_root/zone)": [
-    {
-     "bronze": "output/b2-ch08/dev/lake/bronze/appointments",
-     "gold": "output/b2-ch08/dev/lake/gold/weekly_pack",
-     "landing": "output/b2-ch08/dev/lake/landing/appointments",
-     "silver": "output/b2-ch08/dev/lake/silver/appointments"
-    },
-    {
-     "bronze": "output/b2-ch08/dev/lake/bronze/appointments",
-     "gold": "output/b2-ch08/dev/lake/gold/weekly_pack",
-     "landing": "output/b2-ch08/dev/lake/landing/appointments",
-     "silver": "output/b2-ch08/dev/lake/silver/appointments"
-    }
-   ],
-   "zone paths identical in dev and prod (relative to lake_root)": [
-    [
-     true,
-     true,
-     true,
-     true
-    ],
-    [
-     true,
-     true,
-     true,
-     true
-    ]
-   ]
-  },
-  "9": {
-   "canonical content SHA-256 of the loaded rows (not a Spark checksum)": [
-    "0de63f2dafe9822955188861c98f2f7eebe24cf2c97df23aae14649a42882c7c",
-    "0de63f2dafe9822955188861c98f2f7eebe24cf2c97df23aae14649a42882c7c"
-   ],
-   "cumulative rows after each night (append model)": [
-    [
-     12,
-     24,
-     36,
-     48,
-     60,
-     72,
-     84,
-     96,
-     108,
-     120,
-     132,
-     144,
-     156,
-     168
-    ],
-    [
-     12,
-     24,
-     36,
-     48,
-     60,
-     72,
-     84,
-     96,
-     108,
-     120,
-     132,
-     144,
-     156,
-     168
-    ]
-   ],
-   "distinct appointment ids": [
-    168,
-    168
-   ],
-   "maintenance settings: retention days (normal / ex02)": [
-    [
-     7,
-     0
-    ],
-    [
-     7,
-     0
-    ]
-   ],
-   "nightly loads: rows / distinct nights": [
-    [
-     168,
-     14
-    ],
-    [
-     168,
-     14
-    ]
-   ],
-   "rows by clinic": [
+   "F5 attended, corrected": [
     [
      [
       "HX-BLK",
-      42
+      6
      ],
      [
       "HX-BNE",
-      42
+      4
      ],
      [
       "HX-CBD",
-      42
+      7
      ],
      [
       "HX-PAR",
-      42
+      5
      ]
     ],
     [
      [
       "HX-BLK",
-      42
+      6
      ],
      [
       "HX-BNE",
-      42
+      4
      ],
      [
       "HX-CBD",
-      42
+      7
      ],
      [
       "HX-PAR",
-      42
+      5
      ]
     ]
    ],
-   "rows per night": [
+   "F5 attended if every delivered line were counted": [
     [
      [
-      "2026-03-23",
-      12
+      "HX-BLK",
+      6
      ],
      [
-      "2026-03-24",
-      12
+      "HX-BNE",
+      5
      ],
      [
-      "2026-03-25",
-      12
+      "HX-CBD",
+      8
      ],
      [
-      "2026-03-26",
-      12
+      "HX-PAR",
+      5
+     ]
+    ],
+    [
+     [
+      "HX-BLK",
+      6
      ],
      [
-      "2026-03-27",
-      12
+      "HX-BNE",
+      5
      ],
      [
-      "2026-03-28",
-      12
+      "HX-CBD",
+      8
      ],
      [
-      "2026-03-29",
-      12
+      "HX-PAR",
+      5
+     ]
+    ]
+   ],
+   "F6 last committed batch / rows committed": [
+    [
+     2,
+     12
+    ],
+    [
+     2,
+     12
+    ]
+   ],
+   "F6 landing files with no row in the table": [
+    [
+     "events-04.json",
+     "events-05.json"
+    ],
+    [
+     "events-04.json",
+     "events-05.json"
+    ]
+   ],
+   "F6 landing: lines / distinct events": [
+    [
+     20,
+     19
+    ],
+    [
+     20,
+     19
+    ]
+   ],
+   "F6 rows after a fresh start with a plain append": [
+    32,
+    32
+   ],
+   "F6 events lost if the stream starts only at new files": [
+    7,
+    7
+   ],
+   "F6 rows after the recovery": [
+    19,
+    19
+   ],
+   "F6 rows after events-06.json": [
+    22,
+    22
+   ],
+   "F7 overlapping runs and shared minutes": [
+    [
+     [
+      "R-0600",
+      "R-0700",
+      20
+     ]
+    ],
+    [
+     [
+      "R-0600",
+      "R-0700",
+      20
+     ]
+    ]
+   ],
+   "F7 last writer / its input version / newest input version": [
+    [
+     "R-0600",
+     41,
+     42
+    ],
+    [
+     "R-0600",
+     41,
+     42
+    ]
+   ],
+   "F7 attended in the table now / with the newest input": [
+    [
+     107,
+     110
+    ],
+    [
+     107,
+     110
+    ]
+   ],
+   "F7 ledger: rows / sum for one partition": [
+    [
+     2,
+     217
+    ],
+    [
+     2,
+     217
+    ]
+   ],
+   "F8 staging files by state: runs, files, rows": [
+    [
+     [
+      "committed",
+      [
+       "run-021"
+      ],
+      2,
+      165
      ],
      [
-      "2026-03-30",
-      12
+      "live",
+      [
+       "cdc-118"
+      ],
+      2,
+      14
      ],
      [
-      "2026-03-31",
-      12
+      "orphaned",
+      [
+       "run-022",
+       "run-023"
+      ],
+      4,
+      256
+     ]
+    ],
+    [
+     [
+      "committed",
+      [
+       "run-021"
+      ],
+      2,
+      165
      ],
      [
-      "2026-04-01",
-      12
+      "live",
+      [
+       "cdc-118"
+      ],
+      2,
+      14
      ],
      [
-      "2026-04-02",
-      12
+      "orphaned",
+      [
+       "run-022",
+       "run-023"
+      ],
+      4,
+      256
+     ]
+    ]
+   ],
+   "F8 rows of run-022 / run-023 / read by run-023": [
+    [
+     86,
+     170,
+     256
+    ],
+    [
+     86,
+     170,
+     256
+    ]
+   ],
+   "F9 rows read / without a record type / test rows": [
+    [
+     174,
+     48,
+     4
+    ],
+    [
+     174,
+     48,
+     4
+    ]
+   ],
+   "F9 report as published: clinic, scheduled, attended": [
+    [
+     [
+      "HX-BLK",
+      42,
+      28
      ],
      [
-      "2026-04-03",
-      12
+      "HX-BNE",
+      19,
+      13
      ],
      [
-      "2026-04-04",
-      12
+      "HX-CBD",
+      43,
+      29
      ],
      [
-      "2026-04-05",
+      "HX-PAR",
+      18,
       12
      ]
     ],
     [
      [
-      "2026-03-23",
-      12
+      "HX-BLK",
+      42,
+      28
      ],
      [
-      "2026-03-24",
-      12
+      "HX-BNE",
+      19,
+      13
      ],
      [
-      "2026-03-25",
-      12
+      "HX-CBD",
+      43,
+      29
      ],
      [
-      "2026-03-26",
-      12
-     ],
-     [
-      "2026-03-27",
-      12
-     ],
-     [
-      "2026-03-28",
-      12
-     ],
-     [
-      "2026-03-29",
-      12
-     ],
-     [
-      "2026-03-30",
-      12
-     ],
-     [
-      "2026-03-31",
-      12
-     ],
-     [
-      "2026-04-01",
-      12
-     ],
-     [
-      "2026-04-02",
-      12
-     ],
-     [
-      "2026-04-03",
-      12
-     ],
-     [
-      "2026-04-04",
-      12
-     ],
-     [
-      "2026-04-05",
+      "HX-PAR",
+      18,
       12
      ]
     ]
+   ],
+   "F9 report after recovery": [
+    [
+     [
+      "HX-BLK",
+      42,
+      28
+     ],
+     [
+      "HX-BNE",
+      43,
+      29
+     ],
+     [
+      "HX-CBD",
+      43,
+      29
+     ],
+     [
+      "HX-PAR",
+      42,
+      24
+     ]
+    ],
+    [
+     [
+      "HX-BLK",
+      42,
+      28
+     ],
+     [
+      "HX-BNE",
+      43,
+      29
+     ],
+     [
+      "HX-CBD",
+      43,
+      29
+     ],
+     [
+      "HX-PAR",
+      42,
+      24
+     ]
+    ]
+   ],
+   "F9 totals published / recovered: scheduled, attended": [
+    [
+     [
+      122,
+      82
+     ],
+     [
+      170,
+      110
+     ]
+    ],
+    [
+     [
+      122,
+      82
+     ],
+     [
+      170,
+      110
+     ]
+    ]
+   ],
+   "F9 recovered report equals the front-desk totals": [
+    true,
+    true
+   ],
+   "F10 week 1: pings / largest device / its share in percent": [
+    [
+     1000000,
+     25000,
+     2.5
+    ],
+    [
+     1000000,
+     25000,
+     2.5
+    ]
+   ],
+   "F10 week 1: pings for each clinic": [
+    [
+     [
+      "HX-BLK",
+      250000
+     ],
+     [
+      "HX-BNE",
+      250000
+     ],
+     [
+      "HX-CBD",
+      250000
+     ],
+     [
+      "HX-PAR",
+      250000
+     ]
+    ],
+    [
+     [
+      "HX-BLK",
+      250000
+     ],
+     [
+      "HX-BNE",
+      250000
+     ],
+     [
+      "HX-CBD",
+      250000
+     ],
+     [
+      "HX-PAR",
+      250000
+     ]
+    ]
+   ],
+   "F10 week 2: pings / largest device / its share in percent": [
+    [
+     1000000,
+     805000,
+     80.5
+    ],
+    [
+     1000000,
+     805000,
+     80.5
+    ]
+   ],
+   "F10 week 2: pings for each clinic": [
+    [
+     [
+      "HX-BLK",
+      50000
+     ],
+     [
+      "HX-BNE",
+      850000
+     ],
+     [
+      "HX-CBD",
+      50000
+     ],
+     [
+      "HX-PAR",
+      50000
+     ]
+    ],
+    [
+     [
+      "HX-BLK",
+      50000
+     ],
+     [
+      "HX-BNE",
+      850000
+     ],
+     [
+      "HX-CBD",
+      50000
+     ],
+     [
+      "HX-PAR",
+      50000
+     ]
+    ]
+   ],
+   "F10 week 2: rows for each salt of the largest device, 16 salts, at most": [
+    50313,
+    50313
    ]
   }
+ },
+ "p": {
+  "5": [
+   [
+    "history rows (versions, operations)",
+    "history is written by Delta commits; plain Python and SQLite cannot reproduce Delta transaction-log semantics"
+   ],
+   [
+    "what dropping a managed vs external table leaves behind",
+    "depends on Delta/Spark DROP TABLE behavior and file layout, recorded from the real run"
+   ]
+  ],
+  "6": [
+   [
+    "gold counts and SHA-256 after rerun/retry",
+    "outputs are written by Spark; the Book 1 Chapter 34 agreed pack values can be cited as the reference, but byte-level SHA-256 of Spark-written Parquet is not derivable"
+   ]
+  ],
+  "9": [
+   [
+    "file counts before/after compaction, history versions, VACUUM effects, time travel",
+    "depend on Delta write layout, OPTIMIZE and VACUUM behavior; recorded from the run"
+   ]
+  ],
+  "11": [
+   [
+    "enforcement of row filters, masks and views on the platform",
+    "the model derives what each role should see; whether the platform enforces it is shown only by the real platform run"
+   ]
+  ],
+  "15": [
+   [
+    "actual GitHub Actions run results, approval prompts, logs",
+    "recorded by the real platform run"
+   ]
+  ],
+  "16": [
+   [
+    "terraform plan/apply output, state contents",
+    "recorded by the real platform run"
+   ]
+  ],
+  "17": [
+   [
+    "streaming checkpoint contents, restart and exactly-once behavior, output file layout",
+    "depend on Spark Structured Streaming semantics; recorded from the run"
+   ]
+  ],
+  "19": [
+   [
+    "actual S3/IAM enforcement and error texts on AWS",
+    "recorded by the real platform run"
+   ]
+  ],
+  "20": [
+   [
+    "output hashes of the Glue-written pack",
+    "written by Spark on Glue; recorded from the run"
+   ]
+  ],
+  "21": [
+   [
+    "comparison of EMR outputs with the reference pack",
+    "outputs are produced by the EMR run; recorded from the run"
+   ]
+  ],
+  "22": [
+   [
+    "actual Azure RBAC and ACL enforcement and error texts",
+    "recorded by the real platform run"
+   ]
+  ],
+  "23": [
+   [
+    "outputs of Synapse and Fabric runs",
+    "recorded by the real platform run"
+   ]
+  ],
+  "25": [
+   [
+    "actual Cloud Storage/IAM enforcement and error texts",
+    "recorded by the real platform run"
+   ]
+  ],
+  "26": [
+   [
+    "effect of session time zone on dates computed by Spark, and runtime/cost comparisons",
+    "needs Spark session time-zone semantics and real runs; recorded from the run"
+   ]
+  ]
  }
 }
